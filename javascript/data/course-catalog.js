@@ -1636,7 +1636,7 @@ export const catalogItems = [
     kicker: "E1 Transmitting data",
     title: "Encryption and data compression",
     summary:
-      "A live revision lesson on simple ciphers, symmetric and public key encryption, and the trade-offs between lossy and lossless compression.",
+      "Learn how ciphers and encryption keys protect data, then apply compression to file transfers and choose suitable methods for real scenarios.",
     badges: ["Subject area: Data transmission"],
     keywords: [
       "encryption",
