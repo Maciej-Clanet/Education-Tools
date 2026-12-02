@@ -10,6 +10,31 @@
   margin-bottom: 0;
 }
 
+.glossary-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.95rem;
+}
+
+.glossary-nav a,
+.glossary-nav [aria-current="page"] {
+  padding: 0.45rem 0.7rem;
+  border-radius: 0.65rem;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.glossary-nav [aria-current="page"] {
+  border: 1px solid var(--line);
+  background: rgba(105, 200, 232, 0.15);
+}
+
+body.a11y-high-contrast .glossary-nav [aria-current="page"] {
+  background: #fff;
+}
+
 .glossary-controls,
 .glossary-empty {
   padding: clamp(1rem, 3vw, 1.5rem);
@@ -66,6 +91,16 @@
 .glossary-source-note {
   margin: 0.9rem 0 1.15rem;
   font-size: 0.92rem;
+}
+
+.glossary-source-note summary {
+  width: fit-content;
+  padding-block: 0.25rem;
+  cursor: pointer;
+}
+
+.glossary-source-note p {
+  margin: 0.45rem 0 0;
 }
 
 .glossary-group {

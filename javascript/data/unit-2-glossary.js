@@ -1,3 +1,4 @@
+import { formatGlossaryExam } from "./glossary-exam.js"
 import { unit2GlossaryExamples } from "./unit-2-glossary-examples.js"
 import { btecLevel3Unit2ProgressData } from "./unit-progress-data.js"
 
@@ -323,21 +324,8 @@ const sections = {
   ],
 }
 
-const months = { "01": "January", "06": "June" }
 const revisionBookExtensions = new Set(["Logic gate", "Exclusive OR (XOR)", "NAND", "NOR"])
 const topicTitles = new Map(btecLevel3Unit2ProgressData.sections.map(({ id, title }) => [id, title]))
-
-function formatExam(id, optionalPoint) {
-  if (!id) return null
-  const [year, month, ref] = id.split("-")
-  return {
-    id,
-    series: `${months[month]} ${year}`,
-    question: `Q${ref.replace(/^(\d+)([a-z])/, "$1($2)")}`,
-    prompt: unit2GlossaryExamples[id],
-    optionalPoint,
-  }
-}
 
 function formatLesson(reference) {
   if (!reference) return null
@@ -357,9 +345,11 @@ export const unit2GlossaryEntries = Object.entries(sections).flatMap(([section, 
     topic: topicTitles.get(section),
     area: section[0],
     areaTitle: unit2GlossaryAreas[section[0]],
-    revisionBookExtension: revisionBookExtensions.has(term),
+    scopeNote: revisionBookExtensions.has(term)
+      ? "Extra vocabulary from the revision book. Unit 2 questions focus on Boolean rules and truth tables, not gate circuits."
+      : undefined,
     aliases,
     lesson: formatLesson(lesson),
-    exam: formatExam(exam, optionalPoint),
+    exam: formatGlossaryExam(unit2GlossaryExamples, exam, optionalPoint),
   }))
 )

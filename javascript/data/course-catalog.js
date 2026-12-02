@@ -1,5 +1,18 @@
 export const catalogItems = [
   {
+    id: "unit-1-principles-of-computer-science",
+    status: "live",
+    type: "unit",
+    typeLabel: "Unit page",
+    kicker: "Unit 1 - BTEC Level 3 Computing",
+    title: "Principles of Computer Science",
+    summary: "A searchable Unit 1 glossary with definitions and examples from past papers.",
+    badges: ["Revision glossary"],
+    keywords: ["unit 1", "btec level 3 computing", "unit 1 glossary", "31768H", "computer science revision"],
+    actionLabel: "Open Unit 1 hub",
+    href: "pages/units/btec-level-3-unit-1.html",
+  },
+  {
     id: "unit-2-computer-systems",
     status: "live",
     type: "unit",

@@ -78,7 +78,8 @@ try {
     && location.search === '?context=btec-level-3-unit-2'
     && document.readyState === 'complete'
     && Boolean(document.querySelector('#special-registers'))`)
-  assert.deepEqual(browser.errors, [])
+  const implicitFavicon404 = `Failed to load resource: the server responded with a status of 404 (Not Found) (${browser.origin}/favicon.ico)`
+  assert.deepEqual(browser.errors.filter((error) => error !== implicitFavicon404), [])
   console.log("Glossary hub navigation, live search, filters, keyboard, mobile layout and lesson link passed")
 } finally {
   await browser.close()

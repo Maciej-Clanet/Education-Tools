@@ -7,8 +7,9 @@ composition belongs in [lesson authoring](lesson_authoring.md).
 
 Educational tutorials and mini-tools, served as a static site without accounts.
 Lightweight work and progress stay in the browser. BTEC Computing Unit 2 and the
-separate Web Development resource hub are supported teaching areas; the structure
-must allow reusable topics to serve other units and qualifications.
+separate Web Development resource hub are supported teaching areas. Unit 1 has a
+glossary-only hub. The structure must allow reusable topics to serve other units
+and qualifications.
 
 ## Discovery and page roles
 
@@ -23,10 +24,12 @@ must allow reusable topics to serve other units and qualifications.
 - Unit hubs are ordered schemes of work grouped by specification headings, with
   direct lesson links. Resource hubs reuse that layout with generic labels such
   as “Overview”. Both make the main course/search route easy to reach.
-- Unit 2's Other tools section links to its glossary. Entries group vocabulary
-  from the specification and revision book by area, with paraphrased question
-  examples from the local Exam Atlas. Label credited alternatives and leave
-  unmatched examples or lesson links blank in the data rather than guessing.
+- Each Computing unit's Other tools section links to its glossary. Both
+  glossaries link to each other and support search by specification topic.
+  Entries group vocabulary from the specification and revision sources by
+  area, with paraphrased questions from the matching unit in the local Exam
+  Atlas. Label credited alternatives and leave unmatched examples blank.
+  Unit 2 links to verified lesson sections. Unit 1 has no lesson links.
 - Topic pages are the main teaching/search destinations. Keep their content and
   catalogue descriptions unit-agnostic where possible; pass unit context through
   links/parameters for appropriate back and previous/next navigation.

@@ -3,6 +3,7 @@ export function normaliseGlossaryText(text) {
     .normalize("NFD")
     .replace(/\p{M}/gu, "")
     .replace(/['’]/g, "")
+    .replace(/\bc#(?![a-z0-9])/g, "csharp")
     .replace(/[^a-z0-9]+/g, " ")
     .trim()
 }
