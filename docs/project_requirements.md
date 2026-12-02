@@ -23,6 +23,10 @@ must allow reusable topics to serve other units and qualifications.
 - Unit hubs are ordered schemes of work grouped by specification headings, with
   direct lesson links. Resource hubs reuse that layout with generic labels such
   as “Overview”. Both make the main course/search route easy to reach.
+- Unit 2's Other tools section links to its glossary. Entries group vocabulary
+  from the specification and revision book by area, with paraphrased question
+  examples from the local Exam Atlas. Label credited alternatives and leave
+  unmatched examples or lesson links blank in the data rather than guessing.
 - Topic pages are the main teaching/search destinations. Keep their content and
   catalogue descriptions unit-agnostic where possible; pass unit context through
   links/parameters for appropriate back and previous/next navigation.
