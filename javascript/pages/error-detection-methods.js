@@ -1,5 +1,5 @@
 import { initLessonPage } from "../core/lesson-shell.js"
-import { readStorage, writeStorage } from "../core/storage.js"
+import { parityBit, parityPasses, additiveChecksum, crcRemainder, flipBits } from "../core/error-detection-model.js"
 
 const lessonConfig = {
   lessonId: "error-detection-methods",
@@ -24,366 +24,156 @@ const lessonConfig = {
     },
   },
   quiz: {
-    storageKey: "lesson-error-detection-methods-quiz",
-    passScore: 4,
-    version: 1,
+    storageKey: "lesson-error-detection-methods-quiz-v2",
+    passScore: 6,
+    version: 2,
   },
   examPractice: {
     storageKey: "lesson-error-detection-methods-exam-practice",
   },
 }
 
-const PARITY_STORAGE_KEY = "lesson-error-detection-parity-lab"
-const CHECKSUM_STORAGE_KEY = "lesson-error-detection-checksum-lab"
-const DEFAULT_PARITY_STATE = {
-  mode: "even",
-  bits: [1, 0, 1, 1, 0, 0, 1],
-  receivedFrame: null,
-}
-const DEFAULT_CHECKSUM_STATE = {
-  message: "HELLO",
-  receivedMessage: "HELLO",
+// Demonstrations reset on reload. Saved written answers use the lesson shell.
+const SENT_BITS = "10110010"
+const SENT_BYTES = [100, 90, 80]
+
+function enableDemo(root) {
+  root.querySelectorAll("[data-demo-controls]").forEach(element => { element.hidden = false })
+  root.querySelectorAll("button, input").forEach(element => { element.disabled = false })
 }
 
-function createElement(tagName, className, textContent) {
-  const element = document.createElement(tagName)
-
-  if (className) {
-    element.className = className
-  }
-
-  if (textContent !== undefined) {
-    element.textContent = textContent
-  }
-
-  return element
-}
-
-function setText(root, role, text) {
-  const element = root.querySelector(`[data-role='${role}']`)
-
-  if (element) {
-    element.textContent = text
-  }
-}
-
-function normaliseBit(value) {
-  return Number(value) === 1 ? 1 : 0
-}
-
-function normaliseBits(bits) {
-  if (!Array.isArray(bits) || bits.length !== DEFAULT_PARITY_STATE.bits.length) {
-    return [...DEFAULT_PARITY_STATE.bits]
-  }
-
-  return bits.map(normaliseBit)
-}
-
-function normaliseParityMode(value) {
-  return value === "odd" ? "odd" : "even"
-}
-
-function countOnes(bits) {
-  return bits.reduce((total, bit) => total + normaliseBit(bit), 0)
-}
-
-function getParityBit(bits, mode) {
-  const ones = countOnes(bits)
-  const needsOddTotal = mode === "odd"
-
-  if (needsOddTotal) {
-    return ones % 2 === 0 ? 1 : 0
-  }
-
-  return ones % 2 === 0 ? 0 : 1
-}
-
-function getSentFrame(bits, mode) {
-  return [...bits, getParityBit(bits, mode)]
-}
-
-function getFrameStatus(receivedFrame, mode) {
-  const ones = countOnes(receivedFrame)
-  const passes = mode === "even" ? ones % 2 === 0 : ones % 2 === 1
-
-  return { ones, passes }
-}
-
-function renderBitRow(container, bits, options = {}) {
-  container.replaceChildren()
-
-  bits.forEach((bit, index) => {
-    const button = createElement("button", "bit-cell", String(bit))
-    button.type = "button"
-    button.dataset.bit = String(bit)
-
-    if (options.parityIndex === index) {
-      button.classList.add("bit-cell--parity")
-      button.title = "Parity bit"
-    }
-
-    if (options.onToggle) {
-      button.addEventListener("click", () => options.onToggle(index))
-    } else {
-      button.disabled = true
-    }
-
-    container.append(button)
+function showBits(cells, value, original = SENT_BITS, parity = false) {
+  const group = cells[0]?.parentElement
+  if (group?.hasAttribute("aria-label")) group.setAttribute("aria-label", value)
+  cells.forEach((cell, index) => {
+    const changed = value[index] !== original[index]
+    cell.textContent = value[index]
+    cell.classList.toggle("ed-changed", changed)
+    if (cell.tagName !== "BUTTON") return
+    const name = parity && index === 7 ? "parity bit" : `data bit ${index + 1}`
+    cell.setAttribute("aria-label", `Flip ${name}; current value ${value[index]}${changed ? `; changed from ${original[index]}` : ""}`)
+    cell.setAttribute("aria-pressed", String(changed))
   })
 }
 
-function renderParityLab(tool, state) {
-  const mode = normaliseParityMode(state.mode)
-  const bits = normaliseBits(state.bits)
-  const sentFrame = getSentFrame(bits, mode)
-  const receivedFrame =
-    Array.isArray(state.receivedFrame) &&
-    state.receivedFrame.length === sentFrame.length
-      ? state.receivedFrame.map(normaliseBit)
-      : [...sentFrame]
-  const frameChanged = sentFrame.join("") !== receivedFrame.join("")
-  const status = getFrameStatus(receivedFrame, mode)
-
-  state.mode = mode
-  state.bits = bits
-  state.receivedFrame = receivedFrame
-
-  tool.querySelectorAll("[data-parity-mode]").forEach((button) => {
-    const isSelected = button.dataset.parityMode === mode
-    button.classList.toggle("is-selected", isSelected)
-    button.setAttribute("aria-pressed", String(isSelected))
-  })
-
-  renderBitRow(tool.querySelector("[data-role='sender-bits']"), bits, {
-    onToggle(index) {
-      state.bits[index] = state.bits[index] ? 0 : 1
-      state.receivedFrame = getSentFrame(state.bits, state.mode)
-      saveAndRenderParityLab(tool, state)
-    },
-  })
-  renderBitRow(tool.querySelector("[data-role='sent-frame']"), sentFrame, {
-    parityIndex: sentFrame.length - 1,
-  })
-  renderBitRow(
-    tool.querySelector("[data-role='received-frame']"),
-    receivedFrame,
-    {
-      parityIndex: receivedFrame.length - 1,
-      onToggle(index) {
-        state.receivedFrame[index] = state.receivedFrame[index] ? 0 : 1
-        saveAndRenderParityLab(tool, state)
-      },
-    }
-  )
-
-  setText(tool, "parity-expected", `${mode === "even" ? "Even" : "Odd"} 1s`)
-  setText(tool, "parity-ones", String(status.ones))
-  setText(
-    tool,
-    "parity-result",
-    status.passes ? "Check passes" : "Mismatch detected"
-  )
-  setText(tool, "parity-status", status.passes ? "Pass" : "Error")
-  let note =
-    "The received frame does not match the expected parity, so the receiver " +
-    "should reject it or request a resend."
-
-  if (status.passes && frameChanged) {
-    note =
-      "The frame changed, but parity still passes. This can happen when an " +
-      "even number of bits changes."
-  } else if (status.passes) {
-    note =
-      "The received frame matches the expected parity. This does not prove " +
-      "the data is perfect, but no parity mismatch was found."
-  }
-
-  setText(tool, "parity-note", note)
-}
-
-function saveAndRenderParityLab(tool, state) {
-  writeStorage(PARITY_STORAGE_KEY, state)
-  renderParityLab(tool, state)
+function setStatus(element, text, state) {
+  element.textContent = text
+  element.dataset.state = state
 }
 
 function initParityLab() {
-  const tool = document.querySelector("[data-role='parity-lab']")
-
-  if (!tool) {
-    return
+  const root = document.querySelector("[data-parity-lab]")
+  const cells = root.querySelectorAll("button[data-bit-index]")
+  let received = SENT_BITS
+  const render = () => {
+    showBits(cells, received, SENT_BITS, true)
+    const ones = [...received].filter(bit => bit === "1").length
+    const changed = [...received].filter((bit, index) => bit !== SENT_BITS[index]).length
+    const passes = parityPasses(received)
+    const result = !passes ? "Odd total. Error detected." : changed ? "Even total. No error detected, although the bits changed." : "Even total. No error detected."
+    setStatus(root.querySelector("[data-parity-status]"), `${ones} ones · ${changed} changed ${changed === 1 ? "bit" : "bits"}. ${result}`, !passes ? "detected" : changed ? "missed" : "unchanged")
   }
-
-  const state = {
-    ...DEFAULT_PARITY_STATE,
-    ...readStorage(PARITY_STORAGE_KEY, DEFAULT_PARITY_STATE),
-  }
-
-  tool.querySelectorAll("[data-parity-mode]").forEach((button) => {
-    button.addEventListener("click", () => {
-      state.mode = button.dataset.parityMode
-      state.receivedFrame = getSentFrame(state.bits, state.mode)
-      saveAndRenderParityLab(tool, state)
-    })
-  })
-
-  tool
-    .querySelector("[data-action='random-parity-data']")
-    ?.addEventListener("click", () => {
-      state.bits = state.bits.map(() => (Math.random() > 0.5 ? 1 : 0))
-      state.receivedFrame = getSentFrame(state.bits, state.mode)
-      saveAndRenderParityLab(tool, state)
-    })
-
-  tool
-    .querySelector("[data-action='flip-received-bit']")
-    ?.addEventListener("click", () => {
-      const frame = state.receivedFrame ?? getSentFrame(state.bits, state.mode)
-      const index = Math.floor(Math.random() * frame.length)
-      frame[index] = frame[index] ? 0 : 1
-      state.receivedFrame = frame
-      saveAndRenderParityLab(tool, state)
-    })
-
-  tool
-    .querySelector("[data-action='reset-parity-error']")
-    ?.addEventListener("click", () => {
-      state.receivedFrame = getSentFrame(state.bits, state.mode)
-      saveAndRenderParityLab(tool, state)
-    })
-
-  renderParityLab(tool, state)
-}
-
-function getByteValues(message) {
-  return String(message ?? "")
-    .slice(0, 18)
-    .split("")
-    .map((character) => character.charCodeAt(0))
-}
-
-function getChecksum(bytes) {
-  return bytes.reduce((total, byte) => total + byte, 0) % 256
-}
-
-function renderByteStrip(container, bytes) {
-  container.replaceChildren()
-
-  if (!bytes.length) {
-    container.textContent = "Type a message to create bytes."
-    return
-  }
-
-  bytes.forEach((byte) => {
-    const cell = createElement("span", "byte-cell")
-    cell.append(
-      createElement(
-        "strong",
-        "",
-        byte.toString(16).padStart(2, "0").toUpperCase()
-      ),
-      createElement("em", "", String(byte))
-    )
-    container.append(cell)
-  })
-}
-
-function renderChecksumLab(tool, state) {
-  const message = String(state.message ?? "").slice(0, 18)
-  const receivedMessage = String(state.receivedMessage ?? message).slice(0, 18)
-  const senderBytes = getByteValues(message)
-  const receiverBytes = getByteValues(receivedMessage)
-  const senderChecksum = getChecksum(senderBytes)
-  const receiverChecksum = getChecksum(receiverBytes)
-  const matches = senderChecksum === receiverChecksum
-  const input = tool.querySelector("[data-role='checksum-message']")
-
-  state.message = message
-  state.receivedMessage = receivedMessage
-
-  if (input && input.value !== message) {
-    input.value = message
-  }
-
-  renderByteStrip(tool.querySelector("[data-role='sender-bytes']"), senderBytes)
-  renderByteStrip(
-    tool.querySelector("[data-role='receiver-bytes']"),
-    receiverBytes
-  )
-
-  setText(tool, "sender-checksum", senderChecksum.toString())
-  setText(tool, "receiver-checksum", receiverChecksum.toString())
-  setText(tool, "checksum-result", matches ? "Match" : "Mismatch")
-  setText(tool, "checksum-status", matches ? "Pass" : "Error")
-  setText(
-    tool,
-    "checksum-note",
-    matches
-      ? "The recalculated checksum matches the transmitted checksum, so no " +
-          "checksum error is detected."
-      : "The recalculated checksum is different, so the receiver should " +
-          "treat the data as corrupted."
-  )
-}
-
-function saveAndRenderChecksumLab(tool, state) {
-  writeStorage(CHECKSUM_STORAGE_KEY, state)
-  renderChecksumLab(tool, state)
-}
-
-function corruptMessage(message) {
-  if (!message) {
-    return "X"
-  }
-
-  const characters = message.split("")
-  const index = Math.min(1, characters.length - 1)
-  characters[index] =
-    characters[index] === "Z"
-      ? "A"
-      : String.fromCharCode(characters[index].charCodeAt(0) + 1)
-
-  return characters.join("")
+  cells.forEach(cell => cell.addEventListener("click", () => {
+    received = flipBits(received, [Number(cell.dataset.bitIndex)])
+    render()
+  }))
+  root.querySelectorAll("[data-parity-preset]").forEach(button => button.addEventListener("click", () => {
+    const preset = button.dataset.parityPreset
+    received = flipBits(SENT_BITS, preset === "one" ? [2] : preset === "two" ? [2, 3] : [])
+    render()
+  }))
+  render()
+  enableDemo(root)
 }
 
 function initChecksumLab() {
-  const tool = document.querySelector("[data-role='checksum-lab']")
-
-  if (!tool) {
-    return
+  const root = document.querySelector("[data-checksum-lab]")
+  const inputs = [...root.querySelectorAll("[data-checksum-byte]")]
+  const status = root.querySelector("[data-checksum-status]")
+  const calculation = root.querySelector("[data-checksum-calculation]")
+  const render = () => {
+    const bytes = inputs.map(input => Number(input.value))
+    let invalid = false
+    inputs.forEach((input, index) => {
+      const valid = input.value !== "" && input.validity.valid && Number.isInteger(bytes[index])
+      input.setAttribute("aria-invalid", String(!valid))
+      input.classList.toggle("ed-changed", valid && bytes[index] !== SENT_BYTES[index])
+      invalid ||= !valid
+    })
+    if (invalid) {
+      calculation.textContent = "Each byte must be a whole number from 0 to 255."
+      setStatus(status, "Enter three valid bytes to check the data.", "invalid")
+      return
+    }
+    const sum = bytes.reduce((total, byte) => total + byte, 0)
+    const checksum = additiveChecksum(bytes)
+    const sentChecksum = additiveChecksum(SENT_BYTES)
+    const changed = bytes.some((byte, index) => byte !== SENT_BYTES[index])
+    const passes = checksum === sentChecksum
+    calculation.textContent = `${bytes.join(" + ")} = ${sum} → remainder ${checksum}`
+    const result = !passes ? "Error detected." : changed ? "No error detected, although the data changed." : "No error detected."
+    setStatus(status, `${checksum} ${passes ? "=" : "≠"} ${sentChecksum}. ${result}`, !passes ? "detected" : changed ? "missed" : "unchanged")
   }
+  inputs.forEach(input => input.addEventListener("input", render))
+  root.querySelectorAll("[data-checksum-preset]").forEach(button => button.addEventListener("click", () => {
+    const preset = button.dataset.checksumPreset
+    const bytes = preset === "one" ? [101, 90, 80] : preset === "cancel" ? [101, 89, 80] : SENT_BYTES
+    inputs.forEach((input, index) => { input.value = bytes[index] })
+    render()
+  }))
+  render()
+  enableDemo(root)
+}
 
-  const state = {
-    ...DEFAULT_CHECKSUM_STATE,
-    ...readStorage(CHECKSUM_STORAGE_KEY, DEFAULT_CHECKSUM_STATE),
+function initRepetitionLab() {
+  const root = document.querySelector("[data-repetition-lab]")
+  const rows = [...root.querySelectorAll(".ed-bit-row")].map(row => row.querySelectorAll(".ed-bit"))
+  const changed = flipBits(SENT_BITS, [2])
+  root.querySelectorAll("[data-repetition-preset]").forEach(button => button.addEventListener("click", () => {
+    const preset = button.dataset.repetitionPreset
+    const first = preset === "both" ? changed : SENT_BITS
+    const second = preset === "reset" ? SENT_BITS : changed
+    showBits(rows[0], first)
+    showBits(rows[1], second)
+    const text = first !== second ? "The copies differ. An error is detected, but this comparison cannot tell which copy is correct." : first !== SENT_BITS ? "Both copies have the same changed bit. They match, so no error is detected." : "The copies match. No error detected. The data is unchanged."
+    setStatus(root.querySelector("[data-repetition-status]"), text, first !== second ? "detected" : first !== SENT_BITS ? "missed" : "unchanged")
+  }))
+  root.querySelector("[data-repetition-status]").dataset.state = "detected"
+  enableDemo(root)
+}
+
+function initCrcLab() {
+  const root = document.querySelector("[data-crc-lab]")
+  const cells = root.querySelectorAll("button[data-bit-index]")
+  const sentCrc = crcRemainder(SENT_BITS)
+  const sentParity = parityBit(SENT_BITS)
+  let received = SENT_BITS
+  const render = () => {
+    showBits(cells, received)
+    const receivedCrc = crcRemainder(received)
+    const receivedParity = parityBit(received)
+    const changed = [...received].filter((bit, index) => bit !== SENT_BITS[index]).length
+    root.querySelector("[data-crc-parity-value]").textContent = `Sent bit: ${sentParity} · calculated bit: ${receivedParity}`
+    root.querySelector("[data-crc-value]").textContent = `Sent CRC: ${sentCrc} · calculated CRC: ${receivedCrc}`
+    for (const [selector, matches] of [["[data-crc-parity-result]", sentParity === receivedParity], ["[data-crc-result]", sentCrc === receivedCrc]]) {
+      setStatus(root.querySelector(selector), !matches ? "Mismatch: error detected" : changed ? "Match: error missed" : "Match: no error detected", !matches ? "detected" : changed ? "missed" : "unchanged")
+    }
+    root.querySelector("[data-crc-note]").textContent = `${changed} changed ${changed === 1 ? "bit" : "bits"}.`
   }
-
-  tool
-    .querySelector("[data-role='checksum-message']")
-    ?.addEventListener("input", (event) => {
-      state.message = event.target.value
-      state.receivedMessage = event.target.value
-      saveAndRenderChecksumLab(tool, state)
-    })
-
-  tool
-    .querySelector("[data-action='corrupt-checksum-message']")
-    ?.addEventListener("click", () => {
-      state.receivedMessage = corruptMessage(
-        state.receivedMessage ?? state.message
-      )
-      saveAndRenderChecksumLab(tool, state)
-    })
-
-  tool
-    .querySelector("[data-action='reset-checksum-message']")
-    ?.addEventListener("click", () => {
-      state.receivedMessage = state.message
-      saveAndRenderChecksumLab(tool, state)
-    })
-
-  renderChecksumLab(tool, state)
+  cells.forEach(cell => cell.addEventListener("click", () => {
+    received = flipBits(received, [Number(cell.dataset.bitIndex)])
+    render()
+  }))
+  root.querySelectorAll("[data-crc-preset]").forEach(button => button.addEventListener("click", () => {
+    received = flipBits(SENT_BITS, button.dataset.crcPreset === "burst" ? [2, 3] : [])
+    render()
+  }))
+  render()
+  enableDemo(root)
 }
 
 initLessonPage(lessonConfig)
 initParityLab()
 initChecksumLab()
+initRepetitionLab()
+initCrcLab()

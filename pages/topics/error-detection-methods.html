@@ -54,11 +54,11 @@
           <div>
             <h1>Error detection methods</h1>
             <p class="lesson-hero-text">
-              Learn how parity schemes, checksum, repetition schemes, and CRC
-              help systems spot corrupted transmitted data before it is used.
+              Flip bits, check data blocks, and compare four ways to detect
+              transmission errors: parity, checksum, repetition and CRC.
             </p>
             <p class="lesson-hero-support">
-              In the current lesson context, this sits inside
+              Part of
               <span data-role="context-label"
                 >BTEC Level 3 Computing Unit 2</span
               >.
@@ -110,898 +110,250 @@
         <aside class="lesson-sidebar panel">
           <p class="eyebrow">Jump To</p>
           <nav class="section-nav" aria-label="Lesson sections">
-            <a href="#overview" data-section-link>Overview</a>
+            <a href="#overview" data-section-link>The problem</a>
             <a href="#parity" data-section-link>Parity schemes</a>
-            <a href="#checksums" data-section-link>Checksum and repetition</a>
+            <a href="#parity-practice" data-section-link>Try parity</a>
+            <a href="#checksums" data-section-link>Checksums</a>
+            <a href="#checksum-practice" data-section-link>Try a checksum</a>
+            <a href="#repetition" data-section-link>Repetition schemes</a>
             <a href="#crc" data-section-link>CRC</a>
-            <a href="#compare" data-section-link>Compare and choose</a>
-            <a href="#mistakes" data-section-link>Common mistakes</a>
+            <a href="#crc-at-work" data-section-link>CRC at work</a>
+            <a href="#compare" data-section-link>Compare methods</a>
+            <a href="#mistakes" data-section-link>Detection and correction</a>
             <a href="#quiz" data-section-link>Quick quiz</a>
-            <a href="#exam-practice" data-section-link>Exam-style practice</a>
+            <a href="#exam-practice" data-section-link>Written practice</a>
           </nav>
         </aside>
 
         <main class="lesson-main" data-role="lesson-main">
-          <section
-            id="overview"
-            class="lesson-section lesson-section--overview panel"
-            data-lesson-section
-          >
-            <p class="eyebrow">Overview</p>
-            <h2>What you should know by the end of this lesson</h2>
-            <p class="lesson-section-copy">
-              Error detection does not fix damaged data by itself. Its job is
-              to warn the system that something changed during transmission so
-              the data can be checked, rejected, or sent again.
-            </p>
+<template data-teacher-opener>
+ <h2>Error detection methods</h2>
+ <p>How can a receiver tell that data has changed?</p>
+ <ul><li>Use parity, checksum, repetition and CRC checks.</li><li>Explain the errors each method can miss.</li><li>Choose a method for a given situation.</li></ul>
+</template>
+<section id="overview" class="lesson-section panel" data-lesson-section>
+ <p class="eyebrow">The problem</p>
+ <h2>One changed bit can change the message</h2>
 
-            <div class="detection-map">
-              <article class="detection-card detection-card--send">
-                <span class="detection-icon detection-icon--send" aria-hidden="true"></span>
-                <h3>Sender adds evidence</h3>
-                <p>
-                  Extra information such as a parity bit, checksum, or CRC
-                  value is sent with the data.
-                </p>
-              </article>
+ <p>A room sensor sends a temperature reading. Electrical interference changes one bit on the link.</p>
+ <div class="ed-transmission">
+  <article class="ed-device"><span>Sensor sends</span><strong class="ed-reading">24<span>°C</span></strong><div class="ed-bits" role="group" aria-label="00011000"><span class="ed-bit">0</span><span class="ed-bit">0</span><span class="ed-bit">0</span><span class="ed-bit">1</span><span class="ed-bit">1</span><span class="ed-bit">0</span><span class="ed-bit">0</span><span class="ed-bit">0</span></div></article>
+  <div class="ed-link"><span aria-hidden="true">→</span><strong>One bit changes</strong><code>1 → 0</code></div>
+  <article class="ed-device ed-device--error"><span>Display receives</span><strong class="ed-reading">16<span>°C</span></strong><div class="ed-bits" role="group" aria-label="00010000"><span class="ed-bit">0</span><span class="ed-bit">0</span><span class="ed-bit">0</span><span class="ed-bit">1</span><span class="ed-bit ed-changed">0</span><span class="ed-bit">0</span><span class="ed-bit">0</span><span class="ed-bit">0</span></div></article>
+ </div>
+ <p class="ed-key">The received number looks valid. The receiver needs a way to check it.</p>
+</section>
+<section id="check-message" class="lesson-section panel" data-lesson-section>
+ <p class="eyebrow">The idea</p>
+ <h2>Send extra information to check the data</h2>
 
-              <article class="detection-card detection-card--check">
-                <span class="detection-icon detection-icon--check" aria-hidden="true"></span>
-                <h3>Receiver checks again</h3>
-                <p>
-                  The receiver repeats the check and compares its result with
-                  the value that arrived.
-                </p>
-              </article>
+ <div class="ed-process">
+  <article><span class="ed-step">1</span><h3>Prepare</h3><p>The sender calculates a check value from the data.</p><div class="ed-packet"><span>Data</span><strong>Check</strong></div></article>
+  <article><span class="ed-step">2</span><h3>Transmit</h3><p>The data and check value travel together.</p><div class="ed-wire" aria-hidden="true">────────→</div></article>
+  <article><span class="ed-step">3</span><h3>Check</h3><p>The receiver applies the same rule to test the data.</p><div class="ed-result-label">Does the check pass?</div></article>
+ </div>
+ <p class="ed-key"><strong>Error detection</strong> finds signs that data changed. It does not repair the data.</p>
+ <p>Parity, checksums and CRC use check values. Repetition sends another copy for comparison.</p>
+</section>
+<template data-teacher-divider><h2>Parity: count the 1s</h2></template>
+<section id="parity" class="lesson-section panel" data-lesson-section>
+ <p class="eyebrow">Parity · sender</p>
+ <h2>Even parity needs an even total of 1s</h2>
 
-              <article class="detection-card detection-card--respond">
-                <span class="detection-icon detection-icon--respond" aria-hidden="true"></span>
-                <h3>The system responds</h3>
-                <p>
-                  If the values do not match, the data should not be trusted.
-                  The next step is usually reject, request resend, or correct.
-                </p>
-              </article>
-            </div>
+ <p>A <strong>parity bit</strong> is one extra bit. Count all the 1s, including this bit.</p>
+ <div class="ed-board">
+  <div class="ed-bit-row"><strong>Data: 7 bits</strong><div class="ed-bits" role="group" aria-label="1011001"><span class="ed-bit">1</span><span class="ed-bit">0</span><span class="ed-bit">1</span><span class="ed-bit">1</span><span class="ed-bit">0</span><span class="ed-bit">0</span><span class="ed-bit">1</span></div></div>
+  <div class="ed-calculation"><span>Four 1s in the data</span><span aria-hidden="true">→</span><span>Already even</span><span aria-hidden="true">→</span><strong>Add 0</strong></div>
+  <div class="ed-bit-row"><strong>Send: data + parity</strong><div class="ed-bits" role="group" aria-label="10110010"><span class="ed-bit">1</span><span class="ed-bit">0</span><span class="ed-bit">1</span><span class="ed-bit">1</span><span class="ed-bit">0</span><span class="ed-bit">0</span><span class="ed-bit">1</span><span class="ed-bit ed-check">0</span></div></div>
+  <div class="ed-caption">The outlined last bit is the parity bit. Total: <strong>4 ones</strong>.</div>
+ </div>
+ <p class="ed-key">An even total can be 0, 2, 4, 6, 8, and so on.</p>
+</section>
+<section id="odd-parity" class="lesson-section panel" data-lesson-section>
+ <p class="eyebrow">Parity · sender</p>
+ <h2>Odd parity uses the same idea</h2>
 
-            <div class="lesson-intro-grid">
-              <article class="model-answer-card">
-                <h3>Learning goals</h3>
-                <ul class="lesson-list">
-                  <li>Explain how parity schemes detect simple bit errors.</li>
-                  <li>Describe checksum and repetition schemes clearly.</li>
-                  <li>Explain what CRC is used for.</li>
-                  <li>
-                    Compare the strengths and limits of different methods.
-                  </li>
-                </ul>
-              </article>
+ <p>The sender and receiver must agree on <strong>even</strong> or <strong>odd</strong> parity.</p>
+ <div class="ed-board">
+  <div class="ed-bit-row"><strong>Same data: four 1s</strong><div class="ed-bits" role="group" aria-label="1011001"><span class="ed-bit">1</span><span class="ed-bit">0</span><span class="ed-bit">1</span><span class="ed-bit">1</span><span class="ed-bit">0</span><span class="ed-bit">0</span><span class="ed-bit">1</span></div></div>
+  <div class="ed-bit-row"><strong>Even parity: add 0</strong><div class="ed-bits" role="group" aria-label="10110010"><span class="ed-bit">1</span><span class="ed-bit">0</span><span class="ed-bit">1</span><span class="ed-bit">1</span><span class="ed-bit">0</span><span class="ed-bit">0</span><span class="ed-bit">1</span><span class="ed-bit ed-check">0</span></div></div>
+  <div class="ed-bit-row"><strong>Odd parity: add 1</strong><div class="ed-bits" role="group" aria-label="10110011"><span class="ed-bit">1</span><span class="ed-bit">0</span><span class="ed-bit">1</span><span class="ed-bit">1</span><span class="ed-bit">0</span><span class="ed-bit">0</span><span class="ed-bit">1</span><span class="ed-bit ed-check">1</span></div></div>
+ </div>
+ <div class="ed-two"><p class="ed-key"><strong>Even parity</strong><br>4 + 0 = 4 ones</p><p class="ed-key"><strong>Odd parity</strong><br>4 + 1 = 5 ones</p></div>
+ <p>The rule is about the number of 1s. It is not about the denary value.</p>
+</section>
+<section id="parity-lab" class="lesson-section panel" data-lesson-section>
+ <p class="eyebrow">Parity · receiver</p>
+ <h2>Will the receiver detect the change?</h2>
 
-              <article class="lesson-card">
-                <h3>Quick memory hooks</h3>
-                <ul class="memory-list">
-                  <li><strong>Detection:</strong> spots a problem.</li>
-                  <li><strong>Parity:</strong> checks odd or even bit count.</li>
-                  <li><strong>Checksum:</strong> compares a calculated value.</li>
-                  <li><strong>CRC:</strong> strong patterned error checking.</li>
-                </ul>
-              </article>
+ <p>Use even parity. Flip one bit, then flip a second bit. Count the 1s after each change.</p>
+ <div class="ed-board" data-parity-lab data-no-slide-advance>
+  <div class="ed-bit-row"><strong>Sent: four 1s</strong><div class="ed-bits" role="group" aria-label="10110010"><span class="ed-bit">1</span><span class="ed-bit">0</span><span class="ed-bit">1</span><span class="ed-bit">1</span><span class="ed-bit">0</span><span class="ed-bit">0</span><span class="ed-bit">1</span><span class="ed-bit ed-check">0</span></div></div>
+  <div class="ed-bit-row"><strong>Received</strong><div class="ed-bits" data-parity-bits><button type="button" class="ed-bit" data-bit-index="0" aria-label="Flip data bit 1; current value 1" aria-pressed="false" disabled>1</button><button type="button" class="ed-bit" data-bit-index="1" aria-label="Flip data bit 2; current value 0" aria-pressed="false" disabled>0</button><button type="button" class="ed-bit" data-bit-index="2" aria-label="Flip data bit 3; current value 1" aria-pressed="false" disabled>1</button><button type="button" class="ed-bit" data-bit-index="3" aria-label="Flip data bit 4; current value 1" aria-pressed="false" disabled>1</button><button type="button" class="ed-bit" data-bit-index="4" aria-label="Flip data bit 5; current value 0" aria-pressed="false" disabled>0</button><button type="button" class="ed-bit" data-bit-index="5" aria-label="Flip data bit 6; current value 0" aria-pressed="false" disabled>0</button><button type="button" class="ed-bit" data-bit-index="6" aria-label="Flip data bit 7; current value 1" aria-pressed="false" disabled>1</button><button type="button" class="ed-bit ed-check" data-bit-index="7" aria-label="Flip parity bit; current value 0" aria-pressed="false" disabled>0</button></div></div>
+  <div class="ed-caption">Select any received bit to switch 0 ↔ 1. An underline marks each changed bit.</div>
+  <div class="ed-controls" data-demo-controls hidden><button type="button" class="lesson-secondary-action" data-parity-preset="one">One changed bit</button><button type="button" class="lesson-secondary-action" data-parity-preset="two">Two changed bits</button><button type="button" class="lesson-secondary-action" data-parity-preset="reset">Reset bits</button></div>
+  <p class="ed-status" data-parity-status role="status">4 ones. Even parity passes. No error detected.</p>
+ </div>
+ <noscript><p>With bit 3 changed, the received frame is <code>10010010</code>: three 1s, so an error is detected. With bits 3 and 4 changed, it is <code>10000010</code>: two 1s, so the check misses the error.</p></noscript>
+ <p class="ed-key">Parity detects an odd number of bit changes. An even number of changes passes the check.</p>
+</section>
+<section id="parity-practice" class="lesson-section panel" data-lesson-section>
+ <p class="eyebrow">Your turn</p>
+ <h2>Choose the parity bit</h2>
 
-              <article class="model-answer-card fullrow">
-                <h3>Why this matters</h3>
-                <p>
-                  If a network or storage system cannot tell that data changed,
-                  it may pass on corrupted information as if it were valid.
-                  Detection methods give systems a chance to notice faults
-                  before the data is trusted.
-                </p>
-              </article>
-            </div>
-          </section>
+ <p>Use this new data. Write the parity bit for each rule.</p>
+ <div class="ed-board"><div class="ed-bit-row"><strong>Data</strong><div class="ed-bits" role="group" aria-label="1100101"><span class="ed-bit">1</span><span class="ed-bit">1</span><span class="ed-bit">0</span><span class="ed-bit">0</span><span class="ed-bit">1</span><span class="ed-bit">0</span><span class="ed-bit">1</span></div></div></div>
+ <div class="ed-two" data-no-slide-advance><label class="ed-answer" for="parity-even-1100101">Even parity bit<input id="parity-even-1100101" data-exam-response="parity-even-1100101" type="text" autocomplete="off" /></label><label class="ed-answer" for="parity-odd-1100101">Odd parity bit<input id="parity-odd-1100101" data-exam-response="parity-odd-1100101" type="text" autocomplete="off" /></label></div>
+ <p>With even parity, the receiver gets <code class="ed-inline-bits">11000010</code>. Does the check pass? Explain why.</p>
+ <label class="ed-answer" for="parity-received-11000010">Check result and reason<input id="parity-received-11000010" data-exam-response="parity-received-11000010" type="text" autocomplete="off" /></label>
+ <details class="exam-guidance" data-no-slide-advance><summary>Show answer guide</summary><div class="exam-guidance-body"><p>The data has four 1s. Even parity adds <strong>0</strong>. Odd parity adds <strong>1</strong>.</p><p>The received frame has three 1s. It fails the even parity check, so an error is detected.</p></div></details>
+ <p class="exam-response-note">Your answers save in this browser.</p>
+</section>
+<template data-teacher-divider><h2>Checksums: calculate a value</h2></template>
+<section id="checksums" class="lesson-section panel" data-lesson-section>
+ <p class="eyebrow">Checksum · sender</p>
+ <h2>Add the values, then keep a check value</h2>
 
-          <section
-            id="parity"
-            class="lesson-section lesson-section--parity panel"
-            data-lesson-section
-          >
-            <p class="eyebrow">Parity</p>
-            <h2>Parity schemes count the 1 bits to look for a mismatch</h2>
-            <p class="lesson-section-copy">
-              A parity bit is added so the total number of 1s becomes either
-              even or odd, depending on the chosen scheme. When the data
-              arrives, the system counts the 1s again. If the count no longer
-              matches the expected parity, an error is detected.
-            </p>
+ <p>A <strong>checksum</strong> is calculated from a block of data. This example uses a simple 8-bit checksum.</p>
+ <div class="ed-board">
+  <p class="ed-label">Three data bytes, shown in denary</p>
+  <div class="ed-sum"><span>100</span><b>+</b><span>90</span><b>+</b><span>80</span><b>=</b><strong>270</strong></div>
+  <div class="ed-calculation"><span>Divide the total by 256</span><span aria-hidden="true">→</span><span>270 = 1 × 256 + <strong>14</strong></span></div>
+  <p>Keep the remainder: <strong>14</strong>. This keeps the checksum in the range 0–255.</p>
+  <div class="ed-packet"><span>100</span><span>90</span><span>80</span><strong>Checksum: 14</strong></div>
+ </div>
+ <p class="ed-key">Send the data and checksum. The receiver calculates the checksum again.</p>
+ <p>Other checksum schemes use different calculations. Both ends must use the same rule.</p>
+</section>
+<section id="checksum-lab" class="lesson-section panel" data-lesson-section>
+ <p class="eyebrow">Checksum · receiver</p>
+ <h2>Compare the two checksum values</h2>
 
-            <div class="example-strip" aria-label="Parity summary">
-              <span class="example-chip"><strong>Even parity</strong> total 1s should be even</span>
-              <span class="example-chip"><strong>Odd parity</strong> total 1s should be odd</span>
-              <span class="example-chip"><strong>Bit flip</strong> parity can reveal the change</span>
-            </div>
+ <p>Change the received bytes. The checksum sent with the data stays at <strong>14</strong>.</p>
+ <div class="ed-board" data-checksum-lab data-no-slide-advance>
+  <div class="ed-packet"><span>Sent: 100</span><span>90</span><span>80</span><strong>Checksum: 14</strong></div>
+  <div class="ed-byte-inputs"><label>Received byte 1<input type="number" min="0" max="255" step="1" value="100" data-checksum-byte="0" disabled /></label><label>Received byte 2<input type="number" min="0" max="255" step="1" value="90" data-checksum-byte="1" disabled /></label><label>Received byte 3<input type="number" min="0" max="255" step="1" value="80" data-checksum-byte="2" disabled /></label></div>
+  <div class="ed-controls" data-demo-controls hidden><button type="button" class="lesson-secondary-action" data-checksum-preset="one">Add 1 to byte 1</button><button type="button" class="lesson-secondary-action" data-checksum-preset="cancel">Add 1, subtract 1</button><button type="button" class="lesson-secondary-action" data-checksum-preset="reset">Reset bytes</button></div>
+  <p class="ed-equation" data-checksum-calculation>100 + 90 + 80 = 270 → remainder 14</p>
+  <p class="ed-status" data-checksum-status role="status">14 = 14. No error detected.</p>
+ </div>
+ <p class="ed-key">Some changes cancel out. For example, 101 + 89 + 80 still gives a checksum of 14.</p>
+</section>
+<section id="checksum-practice" class="lesson-section panel" data-lesson-section>
+ <p class="eyebrow">Your turn</p>
+ <h2>Calculate, then check</h2>
 
-            <article
-              class="parity-lab"
-              data-role="parity-lab"
-              aria-labelledby="parity-lab-heading"
-            >
-              <div class="tool-heading">
-                <div>
-                  <p class="eyebrow">Parity Lab</p>
-                  <h3 id="parity-lab-heading">Watch the parity check</h3>
-                </div>
-                <span class="tool-pill" data-role="parity-status">Ready</span>
-              </div>
+ <p>Use the same rule: add the byte values, divide by 256, and keep the remainder.</p>
+ <div class="ed-two"><article class="ed-board"><h3>Sender</h3><div class="ed-sum ed-sum--small"><span>72</span><b>+</b><span>94</span><b>+</b><span>95</span></div><label class="ed-answer" for="checksum-72-94-95">Checksum to send<input id="checksum-72-94-95" data-exam-response="checksum-72-94-95" type="text" autocomplete="off" /></label></article><article class="ed-board"><h3>Receiver</h3><div class="ed-sum ed-sum--small"><span>72</span><b>+</b><span>93</span><b>+</b><span>95</span></div><label class="ed-answer" for="checksum-72-93-95">Checksum calculated again<input id="checksum-72-93-95" data-exam-response="checksum-72-93-95" type="text" autocomplete="off" /></label></article></div>
+ <label class="ed-answer" for="checksum-detect-72-93-95">Does this check detect an error? Explain why.<input id="checksum-detect-72-93-95" data-exam-response="checksum-detect-72-93-95" type="text" autocomplete="off" /></label>
+ <details class="exam-guidance" data-no-slide-advance><summary>Show answer guide</summary><div class="exam-guidance-body"><p>Sender: 72 + 94 + 95 = 261. The remainder is <strong>5</strong>.</p><p>Receiver: 72 + 93 + 95 = 260. The remainder is <strong>4</strong>.</p><p>4 does not match the transmitted checksum of 5. An error is detected.</p></div></details>
+ <p class="exam-response-note">Your answers save in this browser.</p>
+</section>
+<template data-teacher-divider><h2>Repetition: compare copies</h2></template>
+<section id="repetition" class="lesson-section panel" data-lesson-section>
+ <p class="eyebrow">Repetition schemes</p>
+ <h2>Send the data more than once</h2>
 
-              <div class="parity-controls">
-                <div
-                  class="segmented-control"
-                  role="group"
-                  aria-label="Parity mode"
-                >
-                  <button
-                    type="button"
-                    data-parity-mode="even"
-                    aria-pressed="true"
-                  >
-                    Even parity
-                  </button>
-                  <button
-                    type="button"
-                    data-parity-mode="odd"
-                    aria-pressed="false"
-                  >
-                    Odd parity
-                  </button>
-                </div>
-                <div class="tool-actions">
-                  <button
-                    type="button"
-                    class="lesson-secondary-action"
-                    data-action="random-parity-data"
-                  >
-                    Random data
-                  </button>
-                  <button
-                    type="button"
-                    class="lesson-secondary-action"
-                    data-action="flip-received-bit"
-                  >
-                    Flip received bit
-                  </button>
-                  <button
-                    type="button"
-                    class="lesson-secondary-action"
-                    data-action="reset-parity-error"
-                  >
-                    Reset received
-                  </button>
-                </div>
-              </div>
+ <p>A repetition scheme sends copies of the same data. The receiver compares the copies.</p>
+ <div class="ed-board" data-repetition-lab data-no-slide-advance>
+  <p>Sender transmits <code>10110010</code> twice.</p>
+  <div class="ed-bit-row"><strong>Received copy 1</strong><div class="ed-bits" role="group" aria-label="10110010"><span class="ed-bit">1</span><span class="ed-bit">0</span><span class="ed-bit">1</span><span class="ed-bit">1</span><span class="ed-bit">0</span><span class="ed-bit">0</span><span class="ed-bit">1</span><span class="ed-bit">0</span></div></div>
+  <div class="ed-bit-row"><strong>Received copy 2</strong><div class="ed-bits" role="group" aria-label="10010010"><span class="ed-bit">1</span><span class="ed-bit">0</span><span class="ed-bit ed-changed">0</span><span class="ed-bit">1</span><span class="ed-bit">0</span><span class="ed-bit">0</span><span class="ed-bit">1</span><span class="ed-bit">0</span></div></div>
+  <div class="ed-controls" data-demo-controls hidden><button type="button" class="lesson-secondary-action" data-repetition-preset="one">Change one copy</button><button type="button" class="lesson-secondary-action" data-repetition-preset="both">Same change in both</button><button type="button" class="lesson-secondary-action" data-repetition-preset="reset">Reset copies</button></div>
+  <p class="ed-status" data-repetition-status role="status">The copies differ. An error is detected, but this comparison cannot tell which copy is correct.</p>
+ </div>
+ <p class="ed-key">If both copies change in the same way, they still match. The error is missed.</p>
+</section>
+<section id="repetition-cost" class="lesson-section panel" data-lesson-section>
+ <p class="eyebrow">Repetition · cost</p>
+ <h2>Extra copies use extra transmission capacity</h2>
 
-              <div class="parity-lab-grid">
-                <article>
-                  <h4>Sender data bits</h4>
-                  <div class="bit-row" data-role="sender-bits"></div>
-                  <p>
-                    Toggle the data bits. The parity bit is recalculated
-                    automatically.
-                  </p>
-                </article>
+ <p>A device sends a 1,000-bit data block. Compare the amount sent, before any other overhead.</p>
+ <div class="ed-cost-chart">
+  <div><strong>One copy</strong><div class="ed-cost-track"><span>1,000 bits</span></div><b>1,000 bits sent</b></div>
+  <div><strong>Two copies</strong><div class="ed-cost-track"><span>1,000 bits</span><span>1,000 bits</span></div><b>2,000 bits sent</b></div>
+ </div>
+ <p class="ed-key">At the same link speed, two copies take twice as long to send.</p>
+ <p>Repetition is simple to compare for a short message. Repeating large blocks leaves less capacity for other data.</p>
+</section>
+<template data-teacher-divider><h2>CRC: check the bit pattern</h2></template>
+<section id="crc" class="lesson-section panel" data-lesson-section>
+ <p class="eyebrow">Cyclic redundancy check</p>
+ <h2>Use a division remainder as the check value</h2>
 
-                <article>
-                  <h4>Frame sent</h4>
-                  <div class="bit-row" data-role="sent-frame"></div>
-                  <p>
-                    The final bit is the parity bit added to the data.
-                  </p>
-                </article>
+ <p><strong>CRC</strong> stands for <strong>cyclic redundancy check</strong>. It uses a binary calculation that depends on the bit pattern and order.</p>
+ <div class="ed-process ed-process--crc">
+  <article><span class="ed-step">1</span><h3>Calculate</h3><p>Apply an agreed binary division rule to the data. Keep the remainder.</p><code>Data → CRC</code></article>
+  <article><span class="ed-step">2</span><h3>Attach</h3><p>Send the CRC value with the data block.</p><div class="ed-packet"><span>Data</span><strong>CRC</strong></div></article>
+  <article><span class="ed-step">3</span><h3>Check</h3><p>The receiver checks the received data and CRC using the same rule.</p><div class="ed-result-label">Mismatch → error</div></article>
+ </div>
+ <p class="ed-key">The calculation uses XOR binary division, not ordinary denary division.</p>
+ <p>Example: append three zeros to <code>110100</code>, divide by <code>1011</code> using XOR, and keep the remainder <code>100</code>.</p>
+</section>
+<section id="crc-lab" class="lesson-section panel" data-lesson-section>
+ <p class="eyebrow">CRC · test a burst</p>
+ <h2>Several nearby bits can change together</h2>
 
-                <article>
-                  <h4>Frame received</h4>
-                  <div class="bit-row" data-role="received-frame"></div>
-                  <p>
-                    Click a received bit or use the button to simulate a
-                    transmission error.
-                  </p>
-                </article>
-              </div>
+ <p>A <strong>burst error</strong> affects a span of bits. Try the same two adjacent bit changes with parity and CRC.</p>
+ <div class="ed-board" data-crc-lab data-no-slide-advance>
+  <div class="ed-bit-row"><strong>Sent data</strong><div class="ed-bits" role="group" aria-label="10110010"><span class="ed-bit">1</span><span class="ed-bit">0</span><span class="ed-bit">1</span><span class="ed-bit">1</span><span class="ed-bit">0</span><span class="ed-bit">0</span><span class="ed-bit">1</span><span class="ed-bit">0</span></div></div>
+  <div class="ed-bit-row"><strong>Received data</strong><div class="ed-bits"><button type="button" class="ed-bit" data-bit-index="0" aria-label="Flip data bit 1; current value 1" aria-pressed="false" disabled>1</button><button type="button" class="ed-bit" data-bit-index="1" aria-label="Flip data bit 2; current value 0" aria-pressed="false" disabled>0</button><button type="button" class="ed-bit" data-bit-index="2" aria-label="Flip data bit 3; current value 1" aria-pressed="false" disabled>1</button><button type="button" class="ed-bit" data-bit-index="3" aria-label="Flip data bit 4; current value 1" aria-pressed="false" disabled>1</button><button type="button" class="ed-bit" data-bit-index="4" aria-label="Flip data bit 5; current value 0" aria-pressed="false" disabled>0</button><button type="button" class="ed-bit" data-bit-index="5" aria-label="Flip data bit 6; current value 0" aria-pressed="false" disabled>0</button><button type="button" class="ed-bit" data-bit-index="6" aria-label="Flip data bit 7; current value 1" aria-pressed="false" disabled>1</button><button type="button" class="ed-bit" data-bit-index="7" aria-label="Flip data bit 8; current value 0" aria-pressed="false" disabled>0</button></div></div>
+  <div class="ed-controls" data-demo-controls hidden><button type="button" class="lesson-secondary-action" data-crc-preset="burst">Change two adjacent bits</button><button type="button" class="lesson-secondary-action" data-crc-preset="reset">Reset bits</button><span class="ed-caption" data-crc-note>0 changed bits.</span></div>
+  <div class="ed-two ed-check-results" aria-live="polite"><article><h3>Even parity</h3><p data-crc-parity-value>Sent bit: 0 · calculated bit: 0</p><strong data-crc-parity-result>No error detected</strong></article><article><h3>CRC</h3><p data-crc-value>Sent CRC: 110 · calculated CRC: 110</p><strong data-crc-result>No error detected</strong></article></div>
+ </div>
+ <noscript><p>Change bits 3 and 4: the received data becomes <code>10000010</code>. Its even parity bit is still 0, so parity misses the error. Its CRC is <code>101</code>, which differs from the sent CRC of <code>110</code>. CRC detects this error.</p></noscript>
+ <p class="ed-key">CRCs are designed to detect many error patterns, including short bursts. Some patterns can still pass.</p>
+ <p class="ed-caption">3-bit CRC with divisor 1011. The sent check values stay fixed. Changed bits are underlined.</p>
+</section>
+<section id="crc-at-work" class="lesson-section panel" data-lesson-section>
+ <p class="eyebrow">CRC · at work</p>
+ <h2>CRC errors can help you find a network fault</h2>
 
-              <div class="parity-summary">
-                <article>
-                  <span>Expected</span>
-                  <strong data-role="parity-expected">Even 1s</strong>
-                </article>
-                <article>
-                  <span>Received 1s</span>
-                  <strong data-role="parity-ones">0</strong>
-                </article>
-                <article>
-                  <span>Result</span>
-                  <strong data-role="parity-result">Ready</strong>
-                </article>
-              </div>
-              <p class="tool-note" data-role="parity-note"></p>
-            </article>
+ <p>A network technician investigates a link that loses data. The switch reports failed CRC checks.</p>
+ <div class="ed-network"><div class="ed-device"><strong>Computer</strong><span>Sends a frame</span></div><div class="ed-link"><span aria-hidden="true">→</span><strong>Cable</strong></div><div class="ed-device"><strong>Switch port</strong><span>Checks the frame</span></div></div>
+ <div class="ed-two"><article class="ed-board"><h3>Ethernet frame</h3><div class="ed-packet"><span>Header + data</span><strong>CRC: 32 bits</strong></div><p>The receiver can reject a frame when its check fails.</p></article><article class="ed-board"><h3>Example port report</h3><dl class="ed-port-report"><div><dt>Frames checked</dt><dd>12,000</dd></div><div><dt>CRC errors</dt><dd>24</dd></div></dl></article></div>
+ <p class="ed-key">Failed checks give a reason to investigate the cable, port or interference. They do not identify the fault by themselves.</p>
+</section>
+<section id="compare" class="lesson-section panel" data-lesson-section>
+ <p class="eyebrow">Compare the methods</p>
+ <h2>Choose the check to suit the link</h2>
 
-            <article class="model-answer-card">
-              <h3>Worked example</h3>
-              <p>
-                Suppose the data is <code>1011001</code>. It contains four
-                1s, so with even parity the parity bit would be <code>0</code>
-                because the total is already even. If one bit changes during
-                transmission and the receiver sees an odd number of 1s instead,
-                the system knows corruption happened.
-              </p>
-            </article>
+ <div class="ed-table-wrap" tabindex="0" role="region" aria-label="Comparison of error detection methods"><table class="ed-table"><thead><tr><th scope="col">Method</th><th scope="col">Extra data</th><th scope="col">Useful when…</th><th scope="col">Main limit</th></tr></thead><tbody>
+ <tr><th scope="row">Parity</th><td>One bit per checked group</td><td>A simple serial link needs a small check.</td><td>Misses an even number of bit changes.</td></tr>
+ <tr><th scope="row">Checksum</th><td>A calculated value per block</td><td>Blocks need a compact check value.</td><td>Some changes give the same value.</td></tr>
+ <tr><th scope="row">Repetition</th><td>Extra copies of the data</td><td>A short message can be repeated at low cost.</td><td>Uses more capacity; matching errors can pass.</td></tr>
+ <tr><th scope="row">CRC</th><td>A CRC value per block</td><td>Network frames need strong burst-error detection.</td><td>Needs calculation; some patterns can pass.</td></tr>
+ </tbody></table></div>
+ <p class="ed-key">In a written answer, link the method to the likely errors and the cost of the extra data.</p>
+</section>
+<section id="mistakes" class="lesson-section panel" data-lesson-section>
+ <p class="eyebrow">Detection and correction</p>
+ <h2>A failed check is the start of the response</h2>
 
-            <article class="model-answer-card">
-              <h3>What parity can and cannot do</h3>
-              <div class="compare-table-wrap">
-                <table class="compare-table">
-                  <thead>
-                    <tr>
-                      <th>Strength</th>
-                      <th>Why it helps</th>
-                      <th>Limitation</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td>Simple</td>
-                      <td>Quick to add and check</td>
-                      <td>Only gives a warning, not a repair</td>
-                    </tr>
-                    <tr>
-                      <td>Useful for single-bit problems</td>
-                      <td>A single flipped bit changes the parity count</td>
-                      <td>Some multi-bit errors can slip through</td>
-                    </tr>
-                    <tr>
-                      <td>Low overhead</td>
-                      <td>Needs very little extra data</td>
-                      <td>Less robust than stronger detection methods</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </article>
-          </section>
-
-          <section
-            id="checksums"
-            class="lesson-section lesson-section--checksums panel"
-            data-lesson-section
-          >
-            <p class="eyebrow">Checksums And Repetition</p>
-            <h2>Checksum and repetition schemes compare extra evidence with the original data</h2>
-            <p class="lesson-section-copy">
-              A checksum is a value calculated from the data before
-              transmission. The receiver calculates the checksum again and
-              compares it with the transmitted one. If they differ, the data is
-              assumed to have changed.
-            </p>
-
-            <div class="term-grid">
-              <article class="term-card">
-                <strong>Checksum</strong>
-                <span>
-                  A calculated summary value sent with the data for comparison
-                  at the destination.
-                </span>
-              </article>
-              <article class="term-card">
-                <strong>Why it helps</strong>
-                <span>
-                  The whole data block affects the check value, so a mismatch
-                  is often easy to spot.
-                </span>
-              </article>
-              <article class="term-card">
-                <strong>Repetition scheme</strong>
-                <span>
-                  The same data is sent more than once so the copies can be
-                  compared.
-                </span>
-              </article>
-              <article class="term-card">
-                <strong>Main trade-off</strong>
-                <span>
-                  Repetition increases reliability but also increases bandwidth
-                  use because more copies travel.
-                </span>
-              </article>
-            </div>
-
-            <article
-              class="checksum-lab"
-              data-role="checksum-lab"
-              aria-labelledby="checksum-lab-heading"
-            >
-              <div class="tool-heading">
-                <div>
-                  <p class="eyebrow">Checksum Lab</p>
-                  <h3 id="checksum-lab-heading">Compare the check values</h3>
-                </div>
-                <span class="tool-pill" data-role="checksum-status">Ready</span>
-              </div>
-
-              <div class="checksum-input-row">
-                <label class="tool-input-label" for="checksum-message">
-                  Message
-                  <input
-                    id="checksum-message"
-                    type="text"
-                    maxlength="18"
-                    data-role="checksum-message"
-                  />
-                </label>
-                <div class="tool-actions">
-                  <button
-                    type="button"
-                    class="lesson-secondary-action"
-                    data-action="corrupt-checksum-message"
-                  >
-                    Corrupt received copy
-                  </button>
-                  <button
-                    type="button"
-                    class="lesson-secondary-action"
-                    data-action="reset-checksum-message"
-                  >
-                    Reset received
-                  </button>
-                </div>
-              </div>
-
-              <div class="checksum-flow">
-                <article>
-                  <h4>Sender calculation</h4>
-                  <div class="byte-strip" data-role="sender-bytes"></div>
-                  <p>
-                    Add the byte values, then keep the result modulo 256.
-                  </p>
-                </article>
-
-                <article>
-                  <h4>Received copy</h4>
-                  <div class="byte-strip" data-role="receiver-bytes"></div>
-                  <p>
-                    The receiver recalculates the checksum from what arrived.
-                  </p>
-                </article>
-              </div>
-
-              <div class="checksum-summary">
-                <article>
-                  <span>Sender checksum</span>
-                  <strong data-role="sender-checksum">0</strong>
-                </article>
-                <article>
-                  <span>Receiver checksum</span>
-                  <strong data-role="receiver-checksum">0</strong>
-                </article>
-                <article>
-                  <span>Comparison</span>
-                  <strong data-role="checksum-result">Ready</strong>
-                </article>
-              </div>
-              <p class="tool-note" data-role="checksum-note"></p>
-            </article>
-
-            <article class="repetition-card">
-              <h3>When repetition helps</h3>
-              <div class="repetition-visual" aria-label="Repetition scheme example">
-                <span>101101</span>
-                <span>101101</span>
-                <span class="is-damaged">101001</span>
-              </div>
-              <p>
-                If a short control message is very important, sending it more
-                than once can reduce the chance that a single damaged copy is
-                accepted. The downside is obvious: repeating data takes longer
-                and uses more network capacity.
-              </p>
-            </article>
-          </section>
-
-          <section
-            id="crc"
-            class="lesson-section lesson-section--crc panel"
-            data-lesson-section
-          >
-            <p class="eyebrow">CRC</p>
-            <h2>Cyclic redundancy check is a stronger way to detect transmission changes</h2>
-            <p class="lesson-section-copy">
-              CRC is widely used because it is strong at spotting common error
-              patterns in blocks of transmitted data. The sender calculates a
-              check value from the message and the receiver repeats the process
-              to see whether the result still matches.
-            </p>
-
-            <div class="example-strip" aria-label="CRC summary">
-              <span class="example-chip"><strong>Calculated check value</strong> travels with the data</span>
-              <span class="example-chip"><strong>Recalculated on arrival</strong> for comparison</span>
-              <span class="example-chip"><strong>Good for blocks</strong> and patterned errors</span>
-            </div>
-
-            <div class="crc-visual-grid">
-              <article class="crc-card crc-card--calculation">
-                <h3>What travels</h3>
-                <div class="crc-flow" aria-label="CRC value travels with data">
-                  <span>Data block</span>
-                  <strong>CRC value</strong>
-                  <span>Receiver</span>
-                </div>
-                <p>
-                  The check value is calculated from the data block and sent
-                  alongside it.
-                </p>
-              </article>
-
-              <article class="crc-card crc-card--compare">
-                <h3>What is compared</h3>
-                <div class="crc-flow" aria-label="CRC comparison">
-                  <span>Arrived data</span>
-                  <strong>Recalculate</strong>
-                  <span>Match?</span>
-                </div>
-                <p>
-                  If the receiver's new CRC does not match the transmitted CRC,
-                  the block should be treated as corrupted.
-                </p>
-              </article>
-
-              <article class="crc-card crc-card--burst">
-                <h3>Why it is useful</h3>
-                <div class="burst-visual" aria-label="Burst error pattern">
-                  <span>1</span><span>0</span><span>1</span><span>1</span>
-                  <span class="is-error">0</span><span class="is-error">0</span>
-                  <span class="is-error">1</span><span>0</span>
-                </div>
-                <p>
-                  CRC is good at detecting burst errors, where a group of
-                  nearby bits is affected.
-                </p>
-              </article>
-            </div>
-
-            <article class="model-answer-card">
-              <h3>Why CRC is popular</h3>
-              <p>
-                CRC is more sophisticated than simple parity and is strong at
-                spotting burst errors, where several nearby bits change. That
-                makes it useful in many networking and storage contexts where a
-                stronger check is needed without fully correcting the data.
-              </p>
-            </article>
-          </section>
-
-          <section
-            id="compare"
-            class="lesson-section lesson-section--compare panel"
-            data-lesson-section
-          >
-            <p class="eyebrow">Compare</p>
-            <h2>Choose a detection method by balancing simplicity and strength</h2>
-            <p class="lesson-section-copy">
-              Stronger detection usually means more processing or more extra
-              data, but simple methods can miss important faults.
-            </p>
-
-            <article class="model-answer-card">
-              <h3>Method comparison</h3>
-              <div class="compare-table-wrap">
-                <table class="compare-table">
-                  <thead>
-                    <tr>
-                      <th>Method</th>
-                      <th>Best point</th>
-                      <th>Main weakness</th>
-                      <th>Typical use idea</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td>Parity</td>
-                      <td>Very simple and low overhead</td>
-                      <td>Limited error coverage</td>
-                      <td>Basic checking for small transmissions</td>
-                    </tr>
-                    <tr>
-                      <td>Checksum</td>
-                      <td>Good general block comparison</td>
-                      <td>Still only detects, not corrects</td>
-                      <td>Files or packet blocks</td>
-                    </tr>
-                    <tr>
-                      <td>Repetition</td>
-                      <td>Easy to compare multiple copies</td>
-                      <td>Uses extra bandwidth</td>
-                      <td>Important short messages</td>
-                    </tr>
-                    <tr>
-                      <td>CRC</td>
-                      <td>Strong detection for many error patterns</td>
-                      <td>More complex than parity</td>
-                      <td>Networks and storage systems</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </article>
-          </section>
-
-          <section
-            id="mistakes"
-            class="lesson-section lesson-section--mistakes panel"
-            data-lesson-section
-          >
-            <p class="eyebrow">Exam Traps</p>
-            <h2>Common mistakes with error detection</h2>
-            <p class="lesson-section-copy">
-              These questions often hinge on the difference between noticing a
-              problem and actually repairing it.
-            </p>
-
-            <div class="trap-grid">
-              <article class="trap-card">
-                <h3>Confusing detection with correction</h3>
-                <p>
-                  A detection method tells the system something went wrong. It
-                  does not automatically rebuild the correct data.
-                </p>
-                <ul class="trap-list">
-                  <li>Detection spots the fault.</li>
-                  <li>Correction fixes or replaces the damaged data.</li>
-                </ul>
-                <p class="trap-fix">
-                  <strong>Fix:</strong> Use the phrase
-                  <em>"detects an error"</em> rather than
-                  <em>"fixes an error"</em> for parity, checksum, and CRC.
-                </p>
-              </article>
-
-              <article class="trap-card">
-                <h3>Assuming parity catches every mistake</h3>
-                <p>
-                  Parity is useful, but it is limited and can miss some
-                  multiple-bit changes.
-                </p>
-                <ul class="trap-list">
-                  <li>It is strongest for simple odd or even mismatches.</li>
-                  <li>It is not a complete protection system.</li>
-                </ul>
-                <p class="trap-fix">
-                  <strong>Fix:</strong> Mention parity as a simple check, not a
-                  universal solution.
-                </p>
-              </article>
-
-              <article class="trap-card">
-                <h3>Ignoring the bandwidth cost of repetition</h3>
-                <p>
-                  Sending the same data again can increase confidence, but it
-                  also increases transmission overhead.
-                </p>
-                <ul class="trap-list">
-                  <li>More copies mean more data sent.</li>
-                  <li>That can reduce efficiency.</li>
-                </ul>
-                <p class="trap-fix">
-                  <strong>Fix:</strong> Always mention the trade-off.
-                </p>
-              </article>
-            </div>
-          </section>
-
-          <section
-            id="quiz"
-            class="lesson-section lesson-section--quiz panel"
-            data-lesson-section
-          >
-            <p class="eyebrow">Quiz</p>
-            <h2>Check your understanding</h2>
-            <p class="quiz-intro">
-              Answer all five questions, then check your score. Your choices
-              and best score save in this browser so you can revisit the lesson
-              later.
-            </p>
-
-            <form id="lesson-quiz" class="quiz-form">
-              <fieldset
-                class="quiz-question"
-                data-question="q1"
-                data-answer="b"
-                data-success="Correct. Error detection is about spotting that the data changed."
-                data-feedback="Detection warns that something is wrong rather than automatically repairing it."
-              >
-                <legend>1. What is the main purpose of error detection?</legend>
-                <ul class="quiz-answer-list">
-                  <li>
-                    <label class="quiz-answer">
-                      <input type="radio" name="q1" value="a" />
-                      <span>To permanently compress the data</span>
-                    </label>
-                  </li>
-                  <li>
-                    <label class="quiz-answer">
-                      <input type="radio" name="q1" value="b" />
-                      <span>To spot that transmitted data has changed</span>
-                    </label>
-                  </li>
-                  <li>
-                    <label class="quiz-answer">
-                      <input type="radio" name="q1" value="c" />
-                      <span>To encrypt every packet before it leaves</span>
-                    </label>
-                  </li>
-                </ul>
-                <p class="quiz-feedback-note" data-question-feedback></p>
-              </fieldset>
-
-              <fieldset
-                class="quiz-question"
-                data-question="q2"
-                data-answer="a"
-                data-success="Correct. Even parity expects an even total number of 1s."
-                data-feedback="Even parity means the full bit pattern, including the parity bit, should contain an even number of 1s."
-              >
-                <legend>2. What does even parity aim to produce?</legend>
-                <ul class="quiz-answer-list">
-                  <li>
-                    <label class="quiz-answer">
-                      <input type="radio" name="q2" value="a" />
-                      <span>An even total number of 1 bits</span>
-                    </label>
-                  </li>
-                  <li>
-                    <label class="quiz-answer">
-                      <input type="radio" name="q2" value="b" />
-                      <span>An equal number of 1s and 0s</span>
-                    </label>
-                  </li>
-                  <li>
-                    <label class="quiz-answer">
-                      <input type="radio" name="q2" value="c" />
-                      <span>Exactly one parity bit per byte of text</span>
-                    </label>
-                  </li>
-                </ul>
-                <p class="quiz-feedback-note" data-question-feedback></p>
-              </fieldset>
-
-              <fieldset
-                class="quiz-question"
-                data-question="q3"
-                data-answer="c"
-                data-success="Correct. A checksum is recalculated and compared at the receiving end."
-                data-feedback="Checksum detection works by comparing a transmitted check value with a newly calculated one."
-              >
-                <legend>3. How is a checksum used?</legend>
-                <ul class="quiz-answer-list">
-                  <li>
-                    <label class="quiz-answer">
-                      <input type="radio" name="q3" value="a" />
-                      <span>It replaces all the original data</span>
-                    </label>
-                  </li>
-                  <li>
-                    <label class="quiz-answer">
-                      <input type="radio" name="q3" value="b" />
-                      <span>It only works with full-duplex channels</span>
-                    </label>
-                  </li>
-                  <li>
-                    <label class="quiz-answer">
-                      <input type="radio" name="q3" value="c" />
-                      <span>It is recalculated and compared after transmission</span>
-                    </label>
-                  </li>
-                </ul>
-                <p class="quiz-feedback-note" data-question-feedback></p>
-              </fieldset>
-
-              <fieldset
-                class="quiz-question"
-                data-question="q4"
-                data-answer="b"
-                data-success="Correct. Repetition sends extra copies so they can be compared."
-                data-feedback="Repetition improves confidence by sending the same data more than once."
-              >
-                <legend>4. What is a repetition scheme?</legend>
-                <ul class="quiz-answer-list">
-                  <li>
-                    <label class="quiz-answer">
-                      <input type="radio" name="q4" value="a" />
-                      <span>A method that removes all repeated bytes</span>
-                    </label>
-                  </li>
-                  <li>
-                    <label class="quiz-answer">
-                      <input type="radio" name="q4" value="b" />
-                      <span>A method that sends the same data multiple times</span>
-                    </label>
-                  </li>
-                  <li>
-                    <label class="quiz-answer">
-                      <input type="radio" name="q4" value="c" />
-                      <span>A method that always corrects the data automatically</span>
-                    </label>
-                  </li>
-                </ul>
-                <p class="quiz-feedback-note" data-question-feedback></p>
-              </fieldset>
-
-              <fieldset
-                class="quiz-question"
-                data-question="q5"
-                data-answer="a"
-                data-success="Correct. CRC is widely used because it is strong at spotting patterned transmission errors."
-                data-feedback="CRC is a stronger detection approach than simple parity for many real data blocks."
-              >
-                <legend>5. Why is CRC often chosen?</legend>
-                <ul class="quiz-answer-list">
-                  <li>
-                    <label class="quiz-answer">
-                      <input type="radio" name="q5" value="a" />
-                      <span>It is strong at detecting many transmission errors</span>
-                    </label>
-                  </li>
-                  <li>
-                    <label class="quiz-answer">
-                      <input type="radio" name="q5" value="b" />
-                      <span>It uses no extra check value at all</span>
-                    </label>
-                  </li>
-                  <li>
-                    <label class="quiz-answer">
-                      <input type="radio" name="q5" value="c" />
-                      <span>It always repairs the damaged bits directly</span>
-                    </label>
-                  </li>
-                </ul>
-                <p class="quiz-feedback-note" data-question-feedback></p>
-              </fieldset>
-
-              <div class="quiz-actions">
-                <button class="primary-link" type="submit">Check score</button>
-                <button
-                  class="lesson-secondary-action"
-                  type="button"
-                  data-action="reset-quiz"
-                >
-                  Reset quiz
-                </button>
-              </div>
-
-              <p class="quiz-result" data-role="quiz-result" aria-live="polite">
-                Your answers save automatically on this device once you start.
-              </p>
-            </form>
-          </section>
-
-          <section
-            id="exam-practice"
-            class="lesson-section lesson-section--exam-practice panel"
-            data-lesson-section
-          >
-            <p class="eyebrow">Exam-Style Practice</p>
-            <h2>Try longer answers like the ones used in written papers</h2>
-            <p class="lesson-section-copy">
-              These questions need fuller explanations than the quick quiz.
-              Type your answers straight into the page, then compare your ideas
-              with the answer guide.
-            </p>
-            <p class="exam-response-note">
-              Draft answers save automatically in this browser.
-            </p>
-
-            <div class="exam-grid">
-              <article class="exam-card">
-                <div class="exam-meta">
-                  <span class="exam-pill">4 marks</span>
-                  <span class="exam-pill">Explain</span>
-                </div>
-                <h3>Question 1</h3>
-                <p>
-                  Explain how an even parity scheme can detect a simple
-                  transmission error, and why it does not tell the receiver the
-                  correct original bit pattern.
-                </p>
-                <div class="exam-response-wrap">
-                  <label class="exam-response-label" for="exam-response-1">
-                    Your answer
-                  </label>
-                  <textarea
-                    id="exam-response-1"
-                    class="exam-response"
-                    data-exam-response="question-1"
-                    placeholder="Write a short exam-style explanation here."
-                  ></textarea>
-                </div>
-                <details class="exam-guidance">
-                  <summary>Show answer guide</summary>
-                  <div class="exam-guidance-body">
-                    <p>
-                      A strong answer explains both the check and the limit.
-                    </p>
-                    <ul class="exam-points">
-                      <li>
-                        Even parity adds a parity bit so the total number of 1s
-                        should be even.
-                      </li>
-                      <li>
-                        The receiver counts the 1s again when the data arrives.
-                      </li>
-                      <li>
-                        If the total is no longer even, the system detects that
-                        an error occurred.
-                      </li>
-                      <li>
-                        Parity only signals that something changed. It does not
-                        identify the exact original data to restore.
-                      </li>
-                    </ul>
-                  </div>
-                </details>
-              </article>
-
-              <article class="exam-card">
-                <div class="exam-meta">
-                  <span class="exam-pill">5 marks</span>
-                  <span class="exam-pill">Compare and justify</span>
-                </div>
-                <h3>Question 2</h3>
-                <p>
-                  A company sends large file blocks across a busy network.
-                  Compare checksum, repetition schemes, and CRC, then justify
-                  which detection method is likely to be strongest for this
-                  situation.
-                </p>
-                <div class="exam-response-wrap">
-                  <label class="exam-response-label" for="exam-response-2">
-                    Your answer
-                  </label>
-                  <textarea
-                    id="exam-response-2"
-                    class="exam-response"
-                    data-exam-response="question-2"
-                    placeholder="Compare the three approaches and justify the strongest choice."
-                  ></textarea>
-                </div>
-                <details class="exam-guidance">
-                  <summary>Show answer guide</summary>
-                  <div class="exam-guidance-body">
-                    <p>
-                      The best answers compare reliability with overhead.
-                    </p>
-                    <ul class="exam-points">
-                      <li>
-                        Checksum provides a calculated comparison value for the
-                        whole block.
-                      </li>
-                      <li>
-                        Repetition sends extra copies but uses more bandwidth.
-                      </li>
-                      <li>
-                        CRC is strong at spotting many error patterns in block
-                        data.
-                      </li>
-                      <li>
-                        For large busy transmissions, repetition may be less
-                        efficient because of the extra data sent.
-                      </li>
-                      <li>
-                        CRC is usually the strongest justified choice because it
-                        gives strong detection without simply duplicating the
-                        full data block.
-                      </li>
-                    </ul>
-                  </div>
-                </details>
-              </article>
-            </div>
-          </section>
+ <div class="ed-process"><article><span class="ed-step">1</span><h3>Detect</h3><p>The check fails. The system knows that the received data has an error.</p></article><article><span class="ed-step">2</span><h3>Reject</h3><p>The receiver can discard the damaged data.</p></article><article><span class="ed-step">3</span><h3>Recover</h3><p>A separate method can request another copy or use extra information to recover the data.</p></article></div>
+ <p class="ed-key">“No error detected” means the check passed. It is not proof that every bit is correct.</p>
+ <p>The next lesson covers recovery with ARQ and FEC.</p>
+</section>
+<section id="quiz" class="lesson-section panel lesson-section--quiz" data-lesson-section>
+ <p class="eyebrow">Quick quiz</p>
+ <h2>Check your understanding</h2>
+ <p>Answer all eight questions, then check your score. Your choices save in this browser.</p><form id="lesson-quiz" class="quiz-form"><fieldset class="quiz-question" data-question="q1" data-answer="b" data-success="Correct. Detection finds errors. Correction is a separate task." data-feedback="Detection finds errors. Correction is a separate task."><legend>1. What is the purpose of error detection?</legend><ul class="quiz-answer-list"><li><label class="quiz-answer"><input type="radio" name="q1" value="a" /><span>To restore the original bits automatically</span></label></li><li><label class="quiz-answer"><input type="radio" name="q1" value="b" /><span>To find signs that transmitted data changed</span></label></li><li><label class="quiz-answer"><input type="radio" name="q1" value="c" /><span>To hide the data from other users</span></label></li></ul><p class="quiz-feedback-note" data-question-feedback></p></fieldset>
+<fieldset class="quiz-question" data-question="q2" data-answer="a" data-success="Correct. There are four 1s. Add 0 to keep the total even." data-feedback="There are four 1s. Add 0 to keep the total even."><legend>2. The data is 1011010. Which bit must the sender add for even parity?</legend><ul class="quiz-answer-list"><li><label class="quiz-answer"><input type="radio" name="q2" value="a" /><span>0</span></label></li><li><label class="quiz-answer"><input type="radio" name="q2" value="b" /><span>1</span></label></li><li><label class="quiz-answer"><input type="radio" name="q2" value="c" /><span>Either bit</span></label></li></ul><p class="quiz-feedback-note" data-question-feedback></p></fieldset>
+<fieldset class="quiz-question" data-question="q3" data-answer="c" data-success="Correct. Two bit changes leave the count of 1s even, so this error is not detected." data-feedback="Two bit changes leave the count of 1s even, so this error is not detected."><legend>3. Two bits change in a frame with even parity. What happens to the parity check?</legend><ul class="quiz-answer-list"><li><label class="quiz-answer"><input type="radio" name="q3" value="a" /><span>It identifies both bit positions</span></label></li><li><label class="quiz-answer"><input type="radio" name="q3" value="b" /><span>It always fails</span></label></li><li><label class="quiz-answer"><input type="radio" name="q3" value="c" /><span>It still passes despite the changes</span></label></li></ul><p class="quiz-feedback-note" data-question-feedback></p></fieldset>
+<fieldset class="quiz-question" data-question="q4" data-answer="b" data-success="Correct. 200 + 70 = 270. 270 − 256 = 14." data-feedback="200 + 70 = 270. 270 − 256 = 14."><legend>4. A simple checksum adds 200 and 70, then keeps the remainder after division by 256. What is it?</legend><ul class="quiz-answer-list"><li><label class="quiz-answer"><input type="radio" name="q4" value="a" /><span>270</span></label></li><li><label class="quiz-answer"><input type="radio" name="q4" value="b" /><span>14</span></label></li><li><label class="quiz-answer"><input type="radio" name="q4" value="c" /><span>256</span></label></li></ul><p class="quiz-feedback-note" data-question-feedback></p></fieldset>
+<fieldset class="quiz-question" data-question="q5" data-answer="a" data-success="Correct. For example, adding 1 to one byte and subtracting 1 from another leaves the sum unchanged." data-feedback="For example, adding 1 to one byte and subtracting 1 from another leaves the sum unchanged."><legend>5. Why can a simple additive checksum miss an error?</legend><ul class="quiz-answer-list"><li><label class="quiz-answer"><input type="radio" name="q5" value="a" /><span>Different data can have the same sum</span></label></li><li><label class="quiz-answer"><input type="radio" name="q5" value="b" /><span>It sends the original block twice</span></label></li><li><label class="quiz-answer"><input type="radio" name="q5" value="c" /><span>It only works with text</span></label></li></ul><p class="quiz-feedback-note" data-question-feedback></p></fieldset>
+<fieldset class="quiz-question" data-question="q6" data-answer="c" data-success="Correct. A mismatch detects an error. Two disagreeing copies do not establish which one is correct." data-feedback="A mismatch detects an error. Two disagreeing copies do not establish which one is correct."><legend>6. Two received copies differ. What does their comparison establish?</legend><ul class="quiz-answer-list"><li><label class="quiz-answer"><input type="radio" name="q6" value="a" /><span>The first copy is correct</span></label></li><li><label class="quiz-answer"><input type="radio" name="q6" value="b" /><span>The second copy is correct</span></label></li><li><label class="quiz-answer"><input type="radio" name="q6" value="c" /><span>An error occurred, but the comparison cannot select the correct copy</span></label></li></ul><p class="quiz-feedback-note" data-question-feedback></p></fieldset>
+<fieldset class="quiz-question" data-question="q7" data-answer="b" data-success="Correct. CRC uses an agreed binary division calculation and a remainder." data-feedback="CRC uses an agreed binary division calculation and a remainder."><legend>7. What is the check value in a CRC based on?</legend><ul class="quiz-answer-list"><li><label class="quiz-answer"><input type="radio" name="q7" value="a" /><span>The number of 1s only</span></label></li><li><label class="quiz-answer"><input type="radio" name="q7" value="b" /><span>A remainder from an agreed binary division rule</span></label></li><li><label class="quiz-answer"><input type="radio" name="q7" value="c" /><span>An extra full copy of the data</span></label></li></ul><p class="quiz-feedback-note" data-question-feedback></p></fieldset>
+<fieldset class="quiz-question" data-question="q8" data-answer="c" data-success="Correct. A CRC gives strong detection, including short bursts, without sending a second full data block." data-feedback="A CRC gives strong detection, including short bursts, without sending a second full data block."><legend>8. Why use CRC rather than repeat each large block on a busy link?</legend><ul class="quiz-answer-list"><li><label class="quiz-answer"><input type="radio" name="q8" value="a" /><span>CRC removes all need for error correction</span></label></li><li><label class="quiz-answer"><input type="radio" name="q8" value="b" /><span>CRC guarantees that no error will ever pass</span></label></li><li><label class="quiz-answer"><input type="radio" name="q8" value="c" /><span>CRC detects many error patterns with a short check value</span></label></li></ul><p class="quiz-feedback-note" data-question-feedback></p></fieldset>
+<div class="quiz-actions"><button class="primary-link" type="submit">Check score</button><button class="lesson-secondary-action" type="button" data-action="reset-quiz">Reset quiz</button></div><p class="quiz-result" data-role="quiz-result" aria-live="polite">Your answers save automatically on this device once you start.</p></form>
+</section>
+<section id="exam-practice" class="lesson-section panel lesson-section--exam-practice" data-lesson-section>
+ <p class="eyebrow">Written practice</p>
+ <h2>Explain and compare the methods</h2>
+ <p>These are practice questions, not past-paper questions. Draft answers save in this browser.</p><article class="exam-card"><div class="exam-meta"><span class="exam-pill">4 marks</span><span class="exam-pill">Explain</span></div><h3>Explain parity</h3><p>Explain how an even parity scheme can detect a simple transmission error, and why it does not tell the receiver the correct original bit pattern.</p><div class="exam-response-wrap"><label class="exam-response-label" for="exam-question-1">Your answer</label><textarea id="exam-question-1" class="exam-response" data-exam-response="question-1" placeholder="Write your answer here."></textarea></div><details class="exam-guidance" data-no-slide-advance><summary>Show answer guide</summary><div class="exam-guidance-body"><ul class="exam-points"><li>The sender adds a parity bit so the total number of 1s is even.</li><li>The receiver counts the 1s, including the parity bit.</li><li>An odd total shows that an error occurred.</li><li>This check does not locate the changed bit or recover the original data.</li></ul></div></details></article><div data-slide-break></div>
+<article class="exam-card"><div class="exam-meta"><span class="exam-pill">4 marks</span><span class="exam-pill">Calculate and explain</span></div><h3>Repeated data blocks</h3><p>A device sends each 1,000-bit block twice. State the total number of bits sent, before other overhead. Explain how the receiver detects an error and give one limit of the method.</p><div class="exam-response-wrap"><label class="exam-response-label" for="exam-repetition-1000-cost">Your answer</label><textarea id="exam-repetition-1000-cost" class="exam-response" data-exam-response="repetition-1000-cost" placeholder="Write your answer here."></textarea></div><details class="exam-guidance" data-no-slide-advance><summary>Show answer guide</summary><div class="exam-guidance-body"><ul class="exam-points"><li>2,000 bits are sent.</li><li>The receiver compares the received copies.</li><li>A mismatch shows that an error occurred.</li><li>Accept a relevant limit: identical changes in both copies can pass; two different copies do not identify the correct one; or twice as much data uses more transmission capacity.</li></ul></div></details></article><div data-slide-break></div>
+<article class="exam-card"><div class="exam-meta"><span class="exam-pill">6 marks</span><span class="exam-pill">Compare and justify</span></div><h3>Network sensor data</h3><p>A network sends large sensor-data blocks over a busy link. Interference can change several nearby bits. Compare a 32-bit CRC with sending every block twice. Justify a choice for this link.</p><div class="exam-response-wrap"><label class="exam-response-label" for="exam-crc-repetition-noisy-link">Your answer</label><textarea id="exam-crc-repetition-noisy-link" class="exam-response" data-exam-response="crc-repetition-noisy-link" placeholder="Write your answer here."></textarea></div><details class="exam-guidance" data-no-slide-advance><summary>Show answer guide</summary><div class="exam-guidance-body"><p>Build a comparison, then link your choice to this situation.</p><ul class="exam-points"><li>CRC calculates a check value from the data using an agreed rule.</li><li>The receiver checks the data and CRC. A mismatch detects an error.</li><li>CRC is designed to detect many patterns, including short bursts.</li><li>Repetition compares copies, but doubles the data sent before other overhead.</li><li>CRC adds 32 bits per block, so it uses much less extra capacity for large blocks on this busy link.</li><li>CRC is a suitable choice here, but it needs calculation and does not itself repair errors or guarantee that all errors are detected.</li></ul><p>An answer that only names CRC does not explain the choice.</p></div></details></article>
+</section>
         </main>
 
         <aside class="lesson-rail">
@@ -1023,7 +375,7 @@
               </div>
               <div class="glossary-item">
                 <dt>CRC</dt>
-                <dd>A cyclic redundancy check used for stronger detection.</dd>
+                <dd>A check based on a remainder from binary division.</dd>
               </div>
             </dl>
           </section>
@@ -1059,7 +411,7 @@
       <button type="button" class="slide-button" data-action="prev-slide">
         Previous
       </button>
-      <p class="slide-status" data-role="slide-status">Slide 1 of 8</p>
+      <p class="slide-status" data-role="slide-status">Slide 1</p>
       <button type="button" class="slide-button" data-action="next-slide">
         Next
       </button>

@@ -455,7 +455,7 @@ export const btecLevel3Unit2ProgressData = {
           id: "error-detection-methods",
           title: "Error detection methods",
           href: "../topics/error-detection-methods.html?context=btec-level-3-unit-2",
-          quiz: { version: 1, totalQuestions: 5, passScore: 4 },
+          quiz: { version: 2, totalQuestions: 8, passScore: 6, storageKey: "lesson-error-detection-methods-quiz-v2" },
         },
       ],
     },
