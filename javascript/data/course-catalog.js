@@ -1699,7 +1699,7 @@ export const catalogItems = [
     kicker: "E3 Error correction",
     title: "Error correction with ARQ and FEC",
     summary:
-      "A live revision lesson on automatic repeat request, forward error correction, and choosing between retransmission and added redundancy.",
+      "Follow ARQ resends and timeouts, try FEC bit repair, and choose a recovery method for a real situation.",
     badges: ["Subject area: Data transmission"],
     keywords: [
       "error correction",
