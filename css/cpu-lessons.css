@@ -1,0 +1,117 @@
+/* Shared visual language for the instruction-cycle and registers lessons. */
+.cpu-flow, .cpu-two, .cpu-three, .cpu-decode, .cpu-trace-board { display: grid; gap: 1rem; align-items: center; margin-block: 1.2rem; }
+.cpu-flow { display: flex; justify-content: center; }
+.cpu-flow > :not(.cpu-arrow) { flex: 1; }
+.cpu-two, .cpu-decode, .cpu-trace-board { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cpu-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.cpu-token, .cpu-card, .cpu-inside { min-width: 0; padding: 1.1rem; border: 1.5px solid #78948b; border-radius: 12px; background: #fffdf8; }
+.cpu-token { display: grid; gap: .5rem; text-align: center; align-content: center; }
+.cpu-token > span { font-size: .9em; font-weight: 700; }
+.cpu-token > strong { font: 750 clamp(1.6rem, 3vw, 2.7rem)/1.2 ui-monospace, monospace; overflow-wrap: anywhere; }
+.cpu-token > small { font-size: .82em; line-height: 1.4; }
+.cpu-token--address { background: #fff2cd; border-color: #a58741; }
+.cpu-token--instruction { background: #e7f1fa; border-color: #6b8ea9; }
+.cpu-token--data { background: #e6f1e9; border-color: #7a9683; }
+.cpu-inside { border: 2px solid #4c6973; background: #f2f7f6; }
+.cpu-inside h3, .cpu-card h3 { margin: 0 0 .8rem; font-size: 1.1em; }
+.cpu-inside > .cpu-token + .cpu-token { margin-top: .8rem; }
+.cpu-inside > .cpu-three { margin-bottom: 0; }
+.cpu-card { align-self: stretch; }
+.cpu-card p:last-child { margin-bottom: 0; }
+.cpu-card li + li { margin-top: .35rem; }
+.cpu-arrow { display: grid; align-content: center; justify-items: center; text-align: center; flex: 0 0 auto; max-width: 8rem; }
+.cpu-arrow b { font-size: 2rem; }
+.cpu-arrow span { font-size: .8em; font-weight: 700; }
+.cpu-key { margin-block: 1rem; border-inline-start: 4px solid #377767; background: #edf5ee; padding: .8rem 1rem; font-weight: 700; }
+.cpu-caption { color: var(--muted-ink); font-size: .82em; line-height: 1.5; }
+.cpu-program { padding: 0; list-style: none; counter-reset: command; display: grid; gap: .8rem; }
+.cpu-program li { counter-increment: command; display: grid; grid-template-columns: auto 9rem minmax(0, 1fr); align-items: center; gap: .8rem; padding: .9rem; border: 1.5px solid #6b8ea9; border-radius: 10px; background: #edf5fa; }
+.cpu-program li::before { content: counter(command); display: grid; place-items: center; width: 1.8rem; height: 1.8rem; border-radius: 50%; background: #315d70; color: white; font-weight: 700; }
+.cpu-program code { font-weight: 750; font-size: 1.15em; }
+.cpu-repeat { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; gap: 1rem; text-align: center; align-items: center; margin-block: 1.5rem; }
+.cpu-repeat > span { padding: 1.3rem .7rem; border: 2px solid #6b8ea9; border-radius: 10px; background: #e7f1fa; font-weight: 750; }
+.cpu-repeat > span:nth-of-type(2) { background: #fff2cd; border-color: #a58741; }
+.cpu-repeat > span:nth-of-type(3) { background: #e6f1e9; border-color: #7a9683; }
+.cpu-repeat > div { grid-column: 1 / -1; padding-top: .8rem; border-top: 2px dashed #4c6973; font-weight: 750; }
+.cpu-stage-track { display: flex; gap: .6rem; padding: 0; list-style: none; margin-block: .7rem; }
+.cpu-stage-track li { flex: 1; padding: .4rem .7rem; border: 1px solid #91a6a4; border-radius: 8px; text-align: center; font-size: .88em; }
+.cpu-stage-track [aria-current] { background: #dcefe8; border: 2px solid #306b5c; font-weight: 800; }
+.cpu-stage-track [aria-current]::after { content: ' · now'; }
+.cpu-trace-heading { font-size: 1.05em; }
+.cpu-trace-board { align-items: stretch; margin-block: .8rem; }
+.cpu-trace-board > div { min-width: 0; }
+.cpu-memory { width: 100%; border-collapse: separate; border-spacing: 0; font-size: .9em; background: #fffdf8; }
+.cpu-memory caption { text-align: left; font-weight: 750; margin-bottom: .4rem; }
+.cpu-memory th, .cpu-memory td { padding: .35rem .6rem; border-bottom: 1px solid #adbfb7; text-align: left; }
+.cpu-memory thead { background: #e4ece8; }
+.cpu-memory tbody th { width: 30%; font-family: ui-monospace, monospace; }
+.cpu-memory td strong { font-family: ui-monospace, monospace; }
+.cpu-memory small { float: right; padding: .1rem .3rem; font-size: .75em; background: #315d70; color: #fff; border-radius: 3px; }
+.cpu-memory tr.is-active { background: #fff0bf; outline: 2px solid #9b7928; outline-offset: -2px; }
+.cpu-register-bank { display: grid; gap: .35rem; }
+.cpu-register { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .8rem; padding: .45rem .7rem; border: 1px solid #adbfba; border-left: 4px solid #adbfba; border-radius: 6px; background: #fffdf8; }
+.cpu-register > span { font-weight: 800; }
+.cpu-register small { display: block; font-size: .7em; font-weight: 500; }
+.cpu-register > strong { font: 750 1.15em ui-monospace, monospace; }
+.cpu-register.is-active { border-color: #377767; background: #e3f2e9; }
+.cpu-alu { display: flex; justify-content: space-between; gap: 1rem; padding: .45rem .7rem; margin-top: .5rem; background: #fff0bf; border: 1px solid #9b7928; border-radius: 6px; }
+.cpu-transfer { margin-block: .8rem; padding: .65rem .85rem; border-left: 4px solid #315d70; background: #edf5fa; font-size: .95em; }
+.cpu-walkthrough [data-walkthrough-controls] { margin-bottom: 0; }
+.cpu-walkthrough [data-walkthrough-status] { font-size: .85em; }
+.cpu-reveal { padding: .8rem 1rem; border: 1.5px solid #78948b; border-radius: 8px; }
+.cpu-reveal summary { font-weight: 750; cursor: pointer; min-height: 32px; }
+.cpu-table-wrap { overflow-x: auto; margin-block: 1rem; }
+.cpu-reference { border-collapse: collapse; width: 100%; font-size: .95em; }
+.cpu-reference caption { text-align: left; padding-bottom: .7rem; font-weight: 700; }
+.cpu-reference th, .cpu-reference td { padding: .65rem; border: 1px solid #91a6a4; text-align: left; }
+.cpu-reference thead { background: #e4ece8; }
+.cpu-case h3 { margin-top: 0; font-size: 1.1em; }
+.cpu-case label { display: block; font-weight: 750; margin-bottom: .4rem; }
+.cpu-case select { width: 100%; min-width: 0; padding: .6rem; border: 1px solid #78948b; border-radius: 6px; background: #fffdf8; color: var(--page-ink); font: inherit; }
+.cpu-case-actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+.cpu-case-actions[hidden] { display: none; }
+.cpu-case [data-pair-feedback]:empty { display: none; }
+.cpu-case [data-pair-feedback] { padding: .6rem .8rem; border-left: 4px solid #377767; background: #edf5ee; font-size: .9em; }
+.cpu-walkthrough button:focus-visible, .cpu-case select:focus-visible, .cpu-table-wrap:focus-visible, .cpu-reveal summary:focus-visible { outline: 3px solid #216a93; outline-offset: 3px; }
+body.teacher-mode-active .cpu-walkthrough { margin-block: .6rem; }
+body.teacher-mode-active .cpu-trace-board .cpu-inside { padding: .75rem; }
+body.teacher-mode-active .cpu-trace-board h3 { margin-bottom: .45rem; }
+body.teacher-mode-active .cpu-register { padding: .3rem .6rem; line-height: 1.3; }
+body.teacher-mode-active .cpu-memory th, body.teacher-mode-active .cpu-memory td { padding-block: .25rem; }
+body.teacher-mode-active .cpu-trace-board .cpu-token { padding: .65rem; }
+body.teacher-mode-active .cpu-trace-board .cpu-token > strong { font-size: 1.65rem; }
+body.teacher-mode-active .lesson-section > p:last-child { margin-bottom: 0; }
+@media (max-width: 650px) {
+  .cpu-flow { flex-direction: column; align-items: stretch; }
+  .cpu-arrow { max-width: none; }
+  .cpu-arrow b { transform: rotate(90deg); }
+  .cpu-two, .cpu-three, .cpu-decode, .cpu-trace-board { grid-template-columns: 1fr; }
+  .cpu-program li { grid-template-columns: auto minmax(0, 1fr); }
+  .cpu-program li span { grid-column: 2; }
+  .cpu-token, .cpu-inside, .cpu-card { padding: .8rem; }
+  .cpu-stage-track { gap: .25rem; }
+  .cpu-stage-track li { padding: .35rem .2rem; font-size: .75em; }
+  .cpu-repeat { gap: .4rem; }
+  .cpu-repeat > span { padding: .7rem .3rem; font-size: .75em; }
+  .cpu-register > strong { font-size: 1em; }
+  .cpu-reference { min-width: 500px; }
+}
+@media (min-width: 900px) {
+  body.teacher-mode-active .cpu-walkthrough [data-walkthrough-controls] { gap: .6rem; margin-top: .6rem; }
+  body.teacher-mode-active .cpu-walkthrough [data-walkthrough-status] { flex: 1; text-align: right; }
+  body.teacher-mode-active .cpu-register > span { display: flex; align-items: baseline; gap: .6rem; }
+  body.teacher-mode-active .cpu-register small { display: inline; }
+  body.teacher-mode-active .cpu-trace-board .cpu-memory { font-size: .82em; line-height: 1.35; }
+  body.teacher-mode-active .cpu-trace-board .cpu-memory th, body.teacher-mode-active .cpu-trace-board .cpu-memory td { padding-block: .27rem; }
+  body.teacher-mode-active .cpu-trace-board .cpu-token { gap: .25rem; }
+  body.teacher-mode-active .cpu-trace-board .cpu-inside > .cpu-token + .cpu-token { margin-top: .5rem; }
+  body.teacher-mode-active .cpu-transfer { margin-block: .6rem; padding-block: .45rem; }
+  body.teacher-mode-active .cpu-walkthrough .cpu-trace-board { margin-block: .5rem; }
+}
+/* Optional modelling detail remains in the student notes. */
+body.teacher-mode-active .cpu-revision-note { display: none; }
+.cpu-stage-header { margin-block: .6rem; }
+@media (min-width: 900px) {
+  body.teacher-mode-active .cpu-stage-header { display: grid; grid-template-columns: 1fr 1.5fr; align-items: center; gap: 1rem; }
+  body.teacher-mode-active .cpu-stage-header .cpu-stage-track { margin: 0; }
+}

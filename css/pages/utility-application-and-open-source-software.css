@@ -22,3 +22,82 @@
 body.teacher-mode-active .software-visual { max-height: 38vh; }
 body.teacher-mode-active .software-table { font-size: .9em; }
 @media (max-width: 600px) { .software-card { padding: .8rem; } }
+
+/* Focus each slide on one task; keep optional practice on the same live nodes. */
+.software-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.software-card h3 { margin-bottom: .6rem; }
+.software-key { font-size: 1em; background: rgba(31, 135, 125, .07); }
+.software-caption { color: var(--muted-ink); font-size: .85em; }
+.software-jobs { list-style: none; padding-left: 0; }
+.software-project { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; margin: 1.2rem 0; }
+.software-project .software-card { display: grid; gap: .8rem; }
+.software-project h3, .software-project p { margin: 0; }
+.software-poster { display: grid; gap: .5rem; width: min(100%, 19rem); padding: 1rem 1.5rem; margin: 0 auto; border-radius: 10px; background: #244951; color: #fff7d9; }
+.software-poster > strong { font-size: 2.6rem; line-height: 1.05; }
+.software-poster > span:first-child { font-size: .8em; letter-spacing: .15em; }
+.software-copy-map { display: flex; align-items: center; justify-content: center; gap: 1rem; min-height: 11rem; }
+.software-copy-map > span { padding: 1.4rem .8rem; border: 2px solid #60827b; border-radius: 6px; background: #e3f1ed; text-align: center; font-weight: 700; }
+.software-copy-map > span:last-child { background: #fff0c8; border-color: #9d833e; }
+.software-copy-map b { font-size: 1.6em; }
+.software-source-map { display: grid; grid-template-columns: minmax(0, 1.1fr) auto minmax(0, 1fr); align-items: center; gap: 1.5rem; margin: 1.5rem 0; }
+.software-code h3 { margin: 0; color: inherit; font-size: 1em; }
+.software-code pre { font-size: 1.15em; line-height: 1.7; margin: .7rem 0 0; }
+.software-output { text-align: center; }
+.software-output > strong { font: 750 3.5rem ui-monospace, monospace; color: #295b4d; }
+.software-arrow { font-size: 2rem; }
+.software-adaptation { display: grid; grid-template-columns: minmax(0, 1fr) 12rem minmax(0, 1fr); gap: 1rem; align-items: center; margin: 1.5rem 0; }
+.software-form-preview { display: grid; gap: .6rem; }
+.software-form-preview > * { display: block; padding: .55rem .75rem; border: 1px solid #a5bcb6; border-radius: 6px; background: #fff; }
+.software-form-preview strong { background: #fff0c8; border-color: #9d833e; }
+.software-change { display: grid; gap: .6rem; text-align: center; font-size: .9em; }
+.software-change span { font-size: 2rem; }
+.software-maintenance { display: flex; align-items: center; gap: .7rem; margin: 1.5rem 0; }
+.software-maintenance span { flex: 1; padding: .75rem; border: 1px solid #78948b; border-radius: 10px; background: #e3f1ed; text-align: center; }
+.software-select-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem 1.5rem; }
+.software-select-pair > div { min-width: 0; }
+.software-scenario h3 { font-size: 1.15em; margin: 0 0 .5rem; }
+.software-scenario label { margin: .4rem 0; font-size: .9em; }
+.software-scenario [data-pair-feedback]:empty { display: none; }
+.software-scenario [data-pair-feedback] { margin: .7rem 0 0; padding: .65rem .8rem; border-left: 4px solid #487b6c; background: #edf6f2; font-size: .9em; }
+.software-pair-actions[hidden], .software-cost-controls[hidden] { display: none; }
+.software-classifier [data-walkthrough-controls] { margin-bottom: 0; }
+.software-classifier [data-walkthrough-controls] button { cursor: pointer; }
+.software-classifier [data-walkthrough-status] { font-size: .9em; }
+.software-timings { display: grid; gap: 1.5rem; margin: 1.5rem 0; }
+.software-timings > div { display: grid; gap: .4rem; }
+.software-time-track { background: #f2f3ed; border-radius: 8px; }
+.software-time-track > span { display: block; padding: .6rem; border: 1px solid #a06540; border-radius: 8px; background: #fbe8cf; font-weight: 750; text-align: center; box-sizing: border-box; }
+.software-timings > div:last-child .software-time-track > span { background: #deeeea; border-color: #648a7e; }
+.software-timings b { color: var(--muted-ink); font-size: .9em; }
+.software-cost-controls { display: flex; gap: .8rem; align-items: center; margin-top: .75rem; }
+.software-cost-controls label { font-weight: 700; }
+.software-cost-controls select { padding: .45rem .7rem; border: 1px solid #78948b; border-radius: 6px; background: #fff; color: var(--page-ink); font: inherit; }
+.software-cost-table th, .software-cost-table td { padding: .5rem .75rem; }
+.software-cost-table small { display: block; font-size: .85em; }
+.software-cost-table data { font-weight: 750; font-variant-numeric: tabular-nums; }
+.software-cost-rule { font-size: .95em; text-align: center; }
+.software-cost .software-table-wrap, .software-cost-rule, .software-cost > .software-key { margin-block: .65rem; }
+.software-cost-bars { display: grid; gap: .6rem; }
+.software-cost-bars > div { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr) 6rem; gap: .7rem; align-items: center; }
+.software-cost-bars output { text-align: right; font-weight: 750; font-variant-numeric: tabular-nums; }
+.software-cost-track { height: 1.5rem; background: #f0f2ef; border-radius: 4px; }
+.software-cost-track span { display: block; height: 100%; border: 1px solid #648a7e; border-radius: 4px; background: #b9d6ce; box-sizing: border-box; }
+.software-cost-bars > div:last-child .software-cost-track span { background: #efdba4; border-color: #9d833e; }
+.software-options td, .software-options th { padding: .65rem; }
+.software-options th:first-child { width: 22%; }
+.software-options td:nth-child(2) { width: 24%; }
+.software-table-wrap:focus-visible, .software-cost-controls select:focus-visible { outline: 3px solid #216a93; outline-offset: 3px; }
+body.teacher-mode-active .software-visual { max-height: 32vh; }
+body.teacher-mode-active .lesson-section > p:last-child { margin-bottom: 0; }
+@media (max-width: 650px) {
+  .software-cards, .software-project, .software-select-pair, .software-source-map, .software-adaptation { grid-template-columns: 1fr; }
+  .software-copy-map { gap: .5rem; }
+  .software-copy-map > span { padding: 1rem .6rem; }
+  .software-arrow { justify-self: center; transform: rotate(90deg); }
+  .software-change span { transform: rotate(90deg); }
+  .software-maintenance { flex-direction: column; }
+  .software-maintenance span { width: 100%; }
+  .software-maintenance b { transform: rotate(90deg); }
+  .software-cost-bars > div { grid-template-columns: 4rem minmax(0, 1fr) 4.5rem; gap: .4rem; font-size: .9em; }
+  .software-cost-controls { flex-wrap: wrap; }
+}

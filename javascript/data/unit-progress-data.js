@@ -275,7 +275,7 @@ export const btecLevel3Unit2ProgressData = {
           id: "instruction-cycle",
           title: "The instruction cycle",
           href: "../topics/instruction-cycle.html?context=btec-level-3-unit-2",
-          quiz: { version: 1, totalQuestions: 5, passScore: 4 },
+          quiz: { version: 2, totalQuestions: 8, passScore: 6, storageKey: "lesson-instruction-cycle-quiz-v2" },
         },
         {
           id: "cpu-performance-instruction-sets-and-cache",
@@ -305,7 +305,7 @@ export const btecLevel3Unit2ProgressData = {
           id: "registers-and-their-functions",
           title: "Registers and their functions",
           href: "../topics/registers-and-their-functions.html?context=btec-level-3-unit-2",
-          quiz: { version: 1, totalQuestions: 5, passScore: 4 },
+          quiz: { version: 2, totalQuestions: 10, passScore: 8, storageKey: "lesson-registers-and-their-functions-quiz-v2" },
         },
         {
           id: "interrupts-and-register-handling",

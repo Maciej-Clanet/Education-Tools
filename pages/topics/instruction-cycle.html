@@ -6,7 +6,7 @@
     <title>The Instruction Cycle Revision Lesson | Education Tools</title>
     <meta
       name="description"
-      content="Revise the instruction cycle with clear explanations of fetch, decode, and execute, the registers involved, exam traps, exam-style practice, and a short end-of-lesson quiz."
+      content="Follow a short program through fetch, decode and execute. See how instructions change values in the CPU and memory."
     />
     <meta
       property="og:title"
@@ -14,7 +14,7 @@
     />
     <meta
       property="og:description"
-      content="Revise the instruction cycle with clear explanations of fetch, decode, and execute, the registers involved, exam traps, exam-style practice, and a short end-of-lesson quiz."
+      content="Follow a short program through fetch, decode and execute. See how instructions change values in the CPU and memory."
     />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Education Tools" />
@@ -24,6 +24,8 @@
     <link rel="stylesheet" href="../../css/components.css" />
     <link rel="stylesheet" href="../../css/theme.css" />
     <link rel="stylesheet" href="../../css/pages/lesson.css" />
+    <link rel="stylesheet" href="../../css/lesson-walkthrough.css" />
+    <link rel="stylesheet" href="../../css/cpu-lessons.css" />
     <link rel="stylesheet" href="../../css/pages/instruction-cycle.css" />
     <link rel="stylesheet" href="../../css/accessibility.css" />
     <script type="module" src="../../javascript/accessibility.js"></script>
@@ -33,62 +35,75 @@
     ></script>
   </head>
   <body>
-    <div class="page-shell">
+<div class="page-shell">
       <header class="lesson-hero panel panel-accent">
-        <p class="eyebrow">B2 The Concepts of Microarchitecture</p>
+<p class="eyebrow">
+B2 The Concepts of Microarchitecture
+</p>
         <nav class="breadcrumb" aria-label="Breadcrumb">
-          <ol class="breadcrumb-list">
-            <li><a href="../../index.html">Home</a></li>
-            <li>
+<ol class="breadcrumb-list">
+
+<li>
+<a href="../../index.html">Home</a>
+</li>
+
+<li>
               <a
                 href="../units/btec-level-3-unit-2.html#section-b"
                 data-role="breadcrumb-unit-link"
                 >Unit 2: Computer Systems</a
               >
-            </li>
-            <li aria-current="page">The instruction cycle</li>
-          </ol>
+</li>
+
+<li aria-current="page">
+The instruction cycle
+</li>
+
+</ol>
         </nav>
 
-        <div class="lesson-header-row">
-          <div>
-            <h1>The instruction cycle</h1>
-            <p class="lesson-hero-text">
-              Revise how the CPU repeatedly fetches, decodes, and executes
-              instructions, and how the program counter, MAR, MDR, and
-              instruction register help that cycle run.
-            </p>
-            <p class="lesson-hero-support">
+<div class="lesson-header-row">
+
+<div>
+
+<h1>
+The instruction cycle
+</h1>
+
+<p class="lesson-hero-text">
+Follow a short program through fetch, decode and execute. See how instructions change values in the CPU and memory.
+</p>
+
+<p class="lesson-hero-support">
               In the current lesson context, this sits inside
               <span data-role="context-label"
                 >BTEC Level 3 Computing Unit 2</span
               >.
-            </p>
-          </div>
-        </div>
+</p>
 
-        <div class="lesson-meta-grid">
-          <article class="lesson-meta-card">
+</div>
+
+</div>
+
+<div class="lesson-meta-grid">
+
+<article class="lesson-meta-card">
             <strong>Unit area</strong>
             <span>B2 The concepts of microarchitecture</span>
-          </article>
-          <article class="lesson-meta-card">
-            <strong>Main focus</strong>
-            <span
-              >Fetch, decode, execute, and the key CPU registers involved</span
-            >
-          </article>
-          <article class="lesson-meta-card">
-            <strong>Lesson style</strong>
-            <span>Explanation, worked sequence, exam practice, and quiz</span>
-          </article>
-          <article class="lesson-meta-card">
+</article>
+
+<article class="lesson-meta-card">
+            <strong>Main focus</strong><span>Fetch, decode, execute and program flow</span>
+</article>
+
+<article class="lesson-meta-card">
             <strong>Teacher mode</strong>
             <span>Swipe or tap through full-screen slides</span>
-          </article>
-        </div>
+</article>
 
-        <div class="lesson-hero-actions">
+</div>
+
+<div class="lesson-hero-actions">
           <a class="primary-link" href="../../index.html"
             >Back to home search</a
           >
@@ -107,1112 +122,1794 @@
           >
             Teacher slides
           </button>
-        </div>
+</div>
       </header>
 
-      <noscript>
-        <p class="panel lesson-sequence">
-          Interactive quiz scoring, the simulator, and teacher slides need
-          JavaScript, but the lesson notes still work without it.
-        </p>
-      </noscript>
+<noscript>
+<p class="panel lesson-sequence">
+Quiz scoring and Teacher Slides need JavaScript. All explanations and walkthrough steps are available below.
+</p>
+</noscript>
 
-      <div class="lesson-layout">
+<div class="lesson-layout">
         <aside class="lesson-sidebar panel">
-          <p class="eyebrow">Jump To</p>
+<p class="eyebrow">
+Jump To
+</p>
           <nav class="section-nav" aria-label="Lesson sections">
-            <a href="#overview" data-section-link>Overview</a>
-            <a href="#cycle" data-section-link>The cycle</a>
-            <a href="#fetch" data-section-link>Fetch stage</a>
-            <a href="#decode-execute" data-section-link>Decode and execute</a>
-            <a href="#simulation" data-section-link>Try the simulator</a>
-            <a href="#mistakes" data-section-link>Common mistakes</a>
-            <a href="#quiz" data-section-link>Quick quiz</a>
-            <a href="#exam-practice" data-section-link>Exam-style practice</a>
-          </nav>
+<a href="#overview" data-section-link>The task</a>
+<a href="#instructions" data-section-link>Instructions and memory</a>
+<a href="#fetch" data-section-link>Fetch</a>
+<a href="#decode-execute" data-section-link>Decode</a>
+<a href="#execute" data-section-link>Execute</a>
+<a href="#cycle" data-section-link>Repeat the cycle</a>
+<a href="#simulation" data-section-link>Program walkthrough</a>
+<a href="#branches" data-section-link>Branches</a>
+<a href="#quiz" data-section-link>Quick quiz</a>
+<a href="#exam-practice" data-section-link>Written practice</a>
+</nav>
         </aside>
-
         <main class="lesson-main" data-role="lesson-main">
-          <section
-            id="overview"
-            class="lesson-section lesson-section--overview panel"
-            data-lesson-section
-          >
-            <p class="eyebrow">Overview</p>
-            <h2>What you should know by the end of this lesson</h2>
-            <p class="lesson-section-copy">
-              The instruction cycle is the repeated process the CPU uses to run
-              a program. In Unit 2, strong answers explain the stages in order
-              and name what the main registers hold while the cycle is
-              happening. The important idea is movement: the CPU is constantly
-              moving addresses, instructions, and data between registers and
-              memory.
-            </p>
+<template data-teacher-opener>
+<h2>
+The instruction cycle
+</h2>
+<p>
+How does a CPU carry out a program?
+</p>
+<ul>
+<li>
+Explain fetch, decode and execute.
+</li>
+<li>
+Trace a short program.
+</li>
+<li>
+Explain how the cycle repeats.
+</li>
+</ul>
+</template>
 
-            <div
-              class="instruction-cycle-map"
-              aria-label="Fetch decode execute cycle"
-            >
-              <article class="cycle-map-card cycle-map-card--fetch">
-                <span class="cycle-map-badge">1</span>
-                <span
-                  class="cycle-map-icon cycle-map-icon--fetch"
-                  aria-hidden="true"
-                ></span>
-                <h3>Fetch</h3>
-                <p>
-                  Use the program counter to find the next instruction in memory
-                  and bring it into the CPU.
-                </p>
-              </article>
-              <article class="cycle-map-card cycle-map-card--decode">
-                <span class="cycle-map-badge">2</span>
-                <span
-                  class="cycle-map-icon cycle-map-icon--decode"
-                  aria-hidden="true"
-                ></span>
-                <h3>Decode</h3>
-                <p>
-                  The control unit interprets the opcode and prepares the
-                  required control signals.
-                </p>
-              </article>
-              <article class="cycle-map-card cycle-map-card--execute">
-                <span class="cycle-map-badge">3</span>
-                <span
-                  class="cycle-map-icon cycle-map-icon--execute"
-                  aria-hidden="true"
-                ></span>
-                <h3>Execute</h3>
-                <p>
-                  The CPU performs the instruction, then moves on to the next
-                  address unless a branch changes the PC.
-                </p>
-              </article>
-            </div>
+<section id="overview" class="lesson-section panel" data-lesson-section>
 
-            <div data-slide-break></div>
+<p class="eyebrow">
+Start with a task
+</p>
 
-            <div class="lesson-intro-grid">
-              <article class="lesson-card">
-                <h3>Learning goals</h3>
-                <ul class="lesson-list">
-                  <li>Define the instruction cycle clearly.</li>
-                  <li>
-                    Explain what happens during fetch, decode, and execute.
-                  </li>
-                  <li>Name the key registers linked to the cycle.</li>
-                  <li>
-                    Trace a short program through PC, MAR, MDR, IR, and
-                    accumulator changes.
-                  </li>
-                  <li>Apply the sequence to short exam scenarios.</li>
-                </ul>
-              </article>
+<h2>
+How does the computer add 5 and 3?
+</h2>
 
-              <article class="lesson-card">
-                <h3>Quick memory hooks</h3>
-                <ul class="memory-list">
-                  <li><strong>PC:</strong> address of the next instruction.</li>
-                  <li>
-                    <strong>MAR:</strong> address that memory will be accessed
-                    at.
-                  </li>
-                  <li>
-                    <strong>MDR:</strong> instruction or data moving to or from
-                    memory.
-                  </li>
-                  <li>
-                    <strong>IR:</strong> current instruction being decoded or
-                    executed.
-                  </li>
-                </ul>
-              </article>
+<p>
+A program must read two values, add them and keep the result.
+</p>
 
-              <article class="lesson-card">
-                <h3>Where it appears</h3>
-                <p>
-                  Every stored-program CPU depends on the instruction cycle.
-                  When you explain any processor action, you are usually
-                  describing one part of this repeated loop. It also links
-                  forward to registers, cache, pipelining, and CPU performance.
-                </p>
-              </article>
-            </div>
-          </section>
+<div class="cpu-flow">
+<div class="cpu-token cpu-token--data">
+<span>First value</span><strong>5</strong>
+</div>
+<div class="cpu-token cpu-token--data">
+<span>Second value</span><strong>3</strong>
+</div>
+<div class="cpu-arrow">
+<b aria-hidden="true">→</b><span>Program runs</span>
+</div>
+<div class="cpu-token cpu-token--data">
+<span>Result</span><strong>8</strong>
+</div>
+</div>
 
-          <section
-            id="cycle"
-            class="lesson-section lesson-section--cycle panel"
-            data-lesson-section
-          >
-            <p class="eyebrow">The Cycle</p>
-            <h2>Fetch, decode, and execute happen again and again</h2>
-            <p class="lesson-section-copy">
-              Programs are stored as instructions in memory. The CPU works
-              through them one at a time, repeating the same broad sequence so
-              each instruction can be located, understood, and carried out.
-            </p>
+<p class="cpu-key">
+The CPU follows a sequence of small instructions.
+</p>
 
-            <div class="example-strip" aria-label="Instruction cycle stages">
-              <span class="example-chip"
-                ><strong>Fetch</strong> get the next instruction from
-                memory</span
-              >
-              <span class="example-chip"
-                ><strong>Decode</strong> work out what the instruction
-                means</span
-              >
-              <span class="example-chip"
-                ><strong>Execute</strong> carry out the required action</span
-              >
-            </div>
+</section>
 
-            <div
-              class="cycle-loop-visual"
-              aria-label="Instruction cycle loop with register involvement"
-            >
-              <article class="cycle-loop-node cycle-loop-node--fetch">
-                <strong>Fetch</strong>
-                <span>PC, MAR, MDR, IR</span>
-              </article>
-              <span class="cycle-loop-arrow">then</span>
-              <article class="cycle-loop-node cycle-loop-node--decode">
-                <strong>Decode</strong>
-                <span>IR and control unit</span>
-              </article>
-              <span class="cycle-loop-arrow">then</span>
-              <article class="cycle-loop-node cycle-loop-node--execute">
-                <strong>Execute</strong>
-                <span>ALU, registers, memory, or PC</span>
-              </article>
-              <span class="cycle-loop-return">repeat</span>
-            </div>
+<section id="instructions" class="lesson-section panel" data-lesson-section>
 
-            <div data-slide-break></div>
+<p class="eyebrow">
+One command
+</p>
 
-            <div class="compare-table-wrap">
-              <table class="compare-table">
-                <thead>
-                  <tr>
-                    <th>Stage</th>
-                    <th>What the CPU is doing</th>
-                    <th>Why it matters</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td>Fetch</td>
-                    <td>The CPU gets the next instruction from main memory.</td>
-                    <td>
-                      No instruction can run until it has been brought into the
-                      CPU.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td>Decode</td>
-                    <td>
-                      The control unit interprets the opcode and required
-                      action.
-                    </td>
-                    <td>
-                      The CPU must know whether to add, compare, jump, store, or
-                      do something else.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td>Execute</td>
-                    <td>
-                      The processor carries out the instruction, often using the
-                      ALU or memory access.
-                    </td>
-                    <td>
-                      This is where the actual work of the program happens.
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
+<h2>
+An instruction tells the CPU what to do
+</h2>
 
-            <article class="lesson-card">
-              <h3>Why exam questions like this topic</h3>
-              <p>
-                The instruction cycle links together registers, memory access,
-                buses, control signals, and processor performance. It is a good
-                test of whether you understand how separate CPU concepts fit
-                together rather than memorising register names in isolation.
-              </p>
-            </article>
-          </section>
+<p>
+This teaching program has three instructions. Each instruction has one job.
+</p>
 
-          <section
-            id="fetch"
-            class="lesson-section lesson-section--fetch panel"
-            data-lesson-section
-          >
-            <p class="eyebrow">Fetch Stage</p>
-            <h2>The fetch stage moves the next instruction into the CPU</h2>
-            <p class="lesson-section-copy">
-              Fetch questions are often about register roles. The key is to say
-              what each register holds at that moment rather than listing names
-              without explanation. The PC starts the process by identifying the
-              next instruction address, while the MAR and MDR handle the memory
-              access itself.
-            </p>
+<ol class="cpu-program">
+<li>
+<code>LOAD 12</code><span>Copy the value at address 12 into the CPU.</span>
+</li>
+<li>
+<code>ADD 13</code><span>Add the value at address 13 to the working value.</span>
+</li>
+<li>
+<code>STORE 14</code><span>Copy the result to address 14 in memory.</span>
+</li>
+</ol>
+<p class="cpu-caption">
+These names make the instructions readable. A real CPU receives instructions encoded in binary.
+</p>
 
-            <div
-              class="fetch-flow-visual"
-              aria-label="Fetch stage register flow"
-            >
-              <article class="fetch-flow-card fetch-flow-card--pc">
-                <strong>Program counter</strong>
-                <span>Holds the next instruction address.</span>
-              </article>
-              <span class="fetch-flow-arrow">copy address</span>
-              <article class="fetch-flow-card fetch-flow-card--mar">
-                <strong>MAR</strong>
-                <span>Receives the address memory should read from.</span>
-              </article>
-              <span class="fetch-flow-arrow">read memory</span>
-              <article class="fetch-flow-card fetch-flow-card--mdr">
-                <strong>MDR</strong>
-                <span>Carries the fetched instruction back to the CPU.</span>
-              </article>
-              <span class="fetch-flow-arrow">load</span>
-              <article class="fetch-flow-card fetch-flow-card--ir">
-                <strong>Instruction register</strong>
-                <span>Holds the current instruction ready for decoding.</span>
-              </article>
-            </div>
+</section>
 
-            <div data-slide-break></div>
+<section id="memory" class="lesson-section panel" data-lesson-section>
 
-            <div class="compare-table-wrap">
-              <table class="compare-table">
-                <thead>
-                  <tr>
-                    <th>Step</th>
-                    <th>Register action</th>
-                    <th>Result</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td>1</td>
-                    <td>
-                      The program counter holds the address of the next
-                      instruction.
-                    </td>
-                    <td>The CPU knows which memory location it needs next.</td>
-                  </tr>
-                  <tr>
-                    <td>2</td>
-                    <td>That address is copied into the MAR.</td>
-                    <td>
-                      Main memory can be accessed at the correct location.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td>3</td>
-                    <td>
-                      The instruction is fetched from memory through the MDR.
-                    </td>
-                    <td>The instruction enters the CPU.</td>
-                  </tr>
-                  <tr>
-                    <td>4</td>
-                    <td>
-                      The instruction is placed in the instruction register.
-                    </td>
-                    <td>The control unit can decode it.</td>
-                  </tr>
-                  <tr>
-                    <td>5</td>
-                    <td>
-                      The program counter is increased unless a branch changes
-                      it.
-                    </td>
-                    <td>
-                      The CPU is ready to fetch the next instruction later.
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
+<p class="eyebrow">
+Find the value
+</p>
 
-            <div data-slide-break></div>
+<h2>
+An address identifies a memory location
+</h2>
 
-            <div class="application-grid">
-              <article class="application-card">
-                <h3>PC</h3>
-                <p>
-                  Stores the next instruction address, not the full instruction
-                  itself.
-                </p>
-              </article>
-              <article class="application-card">
-                <h3>MAR and MDR</h3>
-                <p>
-                  MAR points to the memory location. MDR carries the value or
-                  instruction.
-                </p>
-              </article>
-              <article class="application-card">
-                <h3>Instruction register</h3>
-                <p>
-                  Holds the current instruction once it has been fetched into
-                  the CPU.
-                </p>
-              </article>
-            </div>
+<p>
+The address tells the CPU <strong>where to look</strong>. The contents tell it <strong>what is there</strong>.
+</p>
 
-            <article class="lesson-card">
-              <h3>Worked fetch example</h3>
-              <p>
-                If the next instruction is stored at memory address 205, the
-                <strong>program counter</strong> may hold 205. That value is
-                copied into the <strong>MAR</strong>, memory is read, and the
-                instruction returns through the <strong>MDR</strong>. It is then
-                loaded into the <strong>instruction register</strong> so the CPU
-                can decode it.
-              </p>
-            </article>
-          </section>
+<div class="cpu-flow">
+<div class="cpu-token cpu-token--address">
+<span>Address</span><strong>12</strong><small>Where to look</small>
+</div>
+<div class="cpu-arrow">
+<b aria-hidden="true">→</b><span>contains</span>
+</div>
+<div class="cpu-token cpu-token--data">
+<span>Contents</span><strong>5</strong><small>The value stored there</small>
+</div>
+</div>
 
-          <section
-            id="decode-execute"
-            class="lesson-section lesson-section--decode-execute panel"
-            data-lesson-section
-          >
-            <p class="eyebrow">Decode and Execute</p>
-            <h2>
-              After fetch, the CPU works out the meaning and performs the action
-            </h2>
-            <p class="lesson-section-copy">
-              The control unit decodes the instruction so the processor knows
-              which action is required. Execution may mean an arithmetic
-              calculation, a comparison, a store to memory, or a jump to a new
-              instruction address. This is where the same cycle can create many
-              different program behaviours.
-            </p>
+<p class="cpu-key">
+<code>LOAD 12</code> means load the value <strong>5</strong> from address 12. It does not mean load the value 12.
+</p>
 
-            <div
-              class="decode-execute-board"
-              aria-label="Decode and execute outcomes"
-            >
-              <article class="decode-card decode-card--decode">
-                <span class="decode-label">Decode</span>
-                <h3>Control unit reads the opcode</h3>
-                <p>
-                  It works out which operation is needed and which operands,
-                  registers, or memory addresses are involved.
-                </p>
-              </article>
-              <article class="decode-card decode-card--alu">
-                <span class="decode-label">Execute</span>
-                <h3>ALU operation</h3>
-                <p>Add, subtract, compare, or perform logic using registers.</p>
-              </article>
-              <article class="decode-card decode-card--memory">
-                <span class="decode-label">Execute</span>
-                <h3>Memory operation</h3>
-                <p>Load data from memory or store a result back to memory.</p>
-              </article>
-              <article class="decode-card decode-card--branch">
-                <span class="decode-label">Execute</span>
-                <h3>Branch operation</h3>
-                <p>
-                  Change the PC so the next fetch comes from a different
-                  address.
-                </p>
-              </article>
-            </div>
+</section>
 
-            <div data-slide-break></div>
+<template data-teacher-divider>
+<h2>
+One instruction, three stages
+</h2>
+<p>
+Fetch it. Decode it. Execute it.
+</p>
+</template>
 
-            <div class="term-grid">
-              <article class="term-card">
-                <strong>Decode</strong>
-                <span>
-                  The control unit interprets the opcode and prepares the
-                  control signals needed.
-                </span>
-              </article>
-              <article class="term-card">
-                <strong>Execute</strong>
-                <span>
-                  The CPU carries out the required action, often using the ALU,
-                  registers, or memory access.
-                </span>
-              </article>
-              <article class="term-card">
-                <strong>Accumulator link</strong>
-                <span>
-                  Arithmetic or logic work may place an intermediate result in
-                  the accumulator.
-                </span>
-              </article>
-              <article class="term-card">
-                <strong>Branch link</strong>
-                <span>
-                  Some instructions change the usual sequence by loading a new
-                  value into the program counter.
-                </span>
-              </article>
-            </div>
+<section id="fetch" class="lesson-section panel" data-lesson-section>
 
-            <article class="lesson-card">
-              <h3>Why decode is separate from execute</h3>
-              <p>
-                The CPU must first understand what the instruction means before
-                it can carry it out. Saying "the CPU fetches and does it" skips
-                an important exam mark because decoding is its own stage. In a
-                longer answer, connect decode to the control unit and execute to
-                the actual action being performed.
-              </p>
-            </article>
-          </section>
+<p class="eyebrow">
+Stage 1 · Fetch
+</p>
 
-          <section
-            id="simulation"
-            class="lesson-section lesson-section--simulation panel"
-            data-lesson-section
-          >
-            <p class="eyebrow">Simulator</p>
-            <h2>Step through a tiny fetch-decode-execute program</h2>
-            <p class="simulator-copy">
-              Use the controls to move through a small program. Watch how the
-              PC, MAR, MDR, IR, and accumulator change as each instruction is
-              fetched, decoded, and executed.
-            </p>
+<h2>
+Bring the instruction into the CPU
+</h2>
 
-            <div
-              class="simulator-grid instruction-simulator"
-              data-role="instruction-simulator"
-            >
-              <article class="simulator-card lesson-fullrow">
-                <div class="instruction-sim-header">
-                  <div>
-                    <h3>Sample program</h3>
-                    <p>
-                      The CPU will load 5, add 3, and store the result. The
-                      simulator shows the register story behind those simple
-                      program steps.
-                    </p>
-                  </div>
-                  <div
-                    class="instruction-sim-controls"
-                    aria-label="Instruction cycle simulator controls"
-                  >
-                    <button
-                      class="structure-button"
-                      type="button"
-                      data-cycle-action="previous"
-                    >
-                      Previous
-                    </button>
-                    <button
-                      class="primary-link"
-                      type="button"
-                      data-cycle-action="next"
-                    >
-                      Next step
-                    </button>
-                    <button
-                      class="lesson-secondary-action"
-                      type="button"
-                      data-cycle-action="reset"
-                    >
-                      Reset
-                    </button>
-                  </div>
-                </div>
-                <div class="instruction-sim-status-row">
-                  <span
-                    class="cycle-step-counter"
-                    data-role="cycle-step-counter"
-                    >Step 1</span
-                  >
-                  <span class="cycle-stage-pill" data-role="cycle-stage-pill"
-                    >Ready</span
-                  >
-                </div>
-                <p
-                  class="structure-status"
-                  data-role="cycle-status"
-                  aria-live="polite"
-                >
-                  The program counter points to the first instruction.
-                </p>
-                <div class="cycle-stage-track" aria-label="Current cycle stage">
-                  <span data-cycle-stage-marker="fetch">Fetch</span>
-                  <span data-cycle-stage-marker="decode">Decode</span>
-                  <span data-cycle-stage-marker="execute">Execute</span>
-                  <span data-cycle-stage-marker="complete">Complete</span>
-                </div>
-                <p class="cycle-explanation" data-role="cycle-explanation">
-                  The first fetch begins with the PC pointing at address 200.
-                </p>
-              </article>
+<p>
+The CPU uses the next instruction address to read the instruction from main memory.
+</p>
 
-              <article class="simulator-card instruction-register-card">
-                <h3>Registers</h3>
-                <div class="register-grid" aria-label="CPU register values">
-                  <article class="register-tile" data-register="pc">
-                    <strong>PC</strong>
-                    <span data-register-value="pc">200</span>
-                    <small>Next instruction address</small>
-                  </article>
-                  <article class="register-tile" data-register="mar">
-                    <strong>MAR</strong>
-                    <span data-register-value="mar">-</span>
-                    <small>Address currently accessed</small>
-                  </article>
-                  <article class="register-tile" data-register="mdr">
-                    <strong>MDR</strong>
-                    <span data-register-value="mdr">-</span>
-                    <small>Value moving to or from memory</small>
-                  </article>
-                  <article class="register-tile" data-register="ir">
-                    <strong>IR</strong>
-                    <span data-register-value="ir">-</span>
-                    <small>Current instruction</small>
-                  </article>
-                  <article class="register-tile" data-register="acc">
-                    <strong>ACC</strong>
-                    <span data-register-value="acc">0</span>
-                    <small>Accumulator result</small>
-                  </article>
-                </div>
-              </article>
+<div class="cpu-flow">
+<div class="cpu-token cpu-token--instruction">
+<span>Memory address 200</span><strong>LOAD 12</strong><small>Instruction in memory</small>
+</div>
+<div class="cpu-arrow">
+<b aria-hidden="true">→</b><span>Copy instruction</span>
+</div>
+<div class="cpu-inside">
+<h3>
+CPU
+</h3>
+<div class="cpu-token cpu-token--instruction">
+<span>Current instruction</span><strong>LOAD 12</strong>
+</div>
+</div>
+</div>
 
-              <article class="simulator-card instruction-memory-card">
-                <h3>Memory</h3>
-                <div
-                  class="cycle-memory"
-                  data-role="cycle-memory"
-                  aria-label="Program and data memory"
-                ></div>
-              </article>
-            </div>
-          </section>
+<p class="cpu-key">
+Fetch gets the instruction. It does not carry out the instruction.
+</p>
 
-          <section
-            id="mistakes"
-            class="lesson-section lesson-section--mistakes panel"
-            data-lesson-section
-          >
-            <p class="eyebrow">Exam Traps</p>
-            <h2>Common mistakes students make with the instruction cycle</h2>
-            <p class="lesson-section-copy">
-              Instruction-cycle questions often look simple, but weak answers
-              usually lose marks on register detail or the order of the stages.
-            </p>
+</section>
 
-            <div class="trap-grid">
-              <article class="trap-card">
-                <h3>Mixing up MAR and MDR</h3>
-                <p>Students often describe both as if they do the same job.</p>
-                <ul class="trap-list">
-                  <li>MAR holds the address to access.</li>
-                  <li>MDR holds the data or instruction being transferred.</li>
-                </ul>
-                <p class="trap-fix">
-                  <strong>Fix:</strong> Use the exact words
-                  <code>address</code> and <code>data</code>.
-                </p>
-              </article>
+<section id="decode-execute" class="lesson-section panel" data-lesson-section>
 
-              <article class="trap-card">
-                <h3>Forgetting decode</h3>
-                <p>Some answers jump straight from fetch to execution.</p>
-                <ul class="trap-list">
-                  <li>The CPU must interpret the opcode first.</li>
-                  <li>Decode is a separate part of the cycle.</li>
-                </ul>
-                <p class="trap-fix">
-                  <strong>Fix:</strong> Always state the full sequence as
-                  <code>fetch, decode, execute</code>.
-                </p>
-              </article>
+<p class="eyebrow">
+Stage 2 · Decode
+</p>
 
-              <article class="trap-card">
-                <h3>Confusing the PC with the current instruction</h3>
-                <p>
-                  The program counter does not store the current instruction.
-                </p>
-                <ul class="trap-list">
-                  <li>PC stores the next instruction address.</li>
-                  <li>Instruction register stores the current instruction.</li>
-                </ul>
-                <p class="trap-fix">
-                  <strong>Fix:</strong> Link the PC to the word
-                  <code>next</code> in your answer.
-                </p>
-              </article>
+<h2>
+Work out what the instruction means
+</h2>
 
-              <article class="trap-card">
-                <h3>Assuming the PC always just increases by one</h3>
-                <p>
-                  Most simple explanations say the PC increments, but branch or
-                  jump instructions can replace it with a new address.
-                </p>
-                <ul class="trap-list">
-                  <li>Normal sequence: PC moves to the next address.</li>
-                  <li>
-                    Branch sequence: PC is loaded with a different address.
-                  </li>
-                </ul>
-                <p class="trap-fix">
-                  <strong>Fix:</strong> Say
-                  <code>unless a branch changes it</code>.
-                </p>
-              </article>
-            </div>
-          </section>
+<p>
+The <strong>control unit</strong> decodes the instruction. It identifies the action and the value or address needed.
+</p>
 
-          <section
-            id="quiz"
-            class="lesson-section lesson-section--quiz panel"
-            data-lesson-section
-          >
-            <p class="eyebrow">Quiz</p>
-            <h2>Check your understanding</h2>
-            <p class="quiz-intro">
-              Answer all five questions, then check your score. Your choices and
-              best score save in this browser so you can revisit the lesson
-              later.
-            </p>
+<div class="cpu-decode">
+<div class="cpu-token cpu-token--instruction">
+<span>Operation code (opcode)</span><strong>LOAD</strong><small>The action: copy a value</small>
+</div>
+<div class="cpu-token cpu-token--address">
+<span>Operand</span><strong>12</strong><small>The address to read in this example</small>
+</div>
+</div>
+<p class="cpu-key">
+The control unit prepares the control signals needed to carry out the action.
+</p>
 
-            <form id="lesson-quiz" class="quiz-form">
-              <fieldset
-                class="quiz-question"
-                data-question="q1"
-                data-answer="b"
-                data-success="Correct. The instruction cycle is the repeated fetch-decode-execute process used by the CPU."
-                data-feedback="The instruction cycle is the repeated process used to fetch, decode, and execute instructions."
-              >
-                <legend>1. What is the instruction cycle?</legend>
-                <ul class="quiz-answer-list">
-                  <li>
-                    <label class="quiz-answer">
-                      <input type="radio" name="q1" value="a" />
-                      <span
-                        >A one-time startup routine that only runs when the
-                        computer is switched on</span
-                      >
-                    </label>
-                  </li>
-                  <li>
-                    <label class="quiz-answer">
-                      <input type="radio" name="q1" value="b" />
-                      <span
-                        >The repeated fetch, decode, and execute process used by
-                        the CPU</span
-                      >
-                    </label>
-                  </li>
-                  <li>
-                    <label class="quiz-answer">
-                      <input type="radio" name="q1" value="c" />
-                      <span>A method of storing files on a hard disk</span>
-                    </label>
-                  </li>
-                </ul>
-                <p class="quiz-feedback-note" data-question-feedback></p>
-              </fieldset>
+</section>
 
-              <fieldset
-                class="quiz-question"
-                data-question="q2"
-                data-answer="a"
-                data-success="Correct. The program counter holds the address of the next instruction."
-                data-feedback="The program counter stores the address of the next instruction to fetch."
-              >
-                <legend>
-                  2. Which register holds the address of the next instruction?
-                </legend>
-                <ul class="quiz-answer-list">
-                  <li>
-                    <label class="quiz-answer">
-                      <input type="radio" name="q2" value="a" />
-                      <span>Program counter</span>
-                    </label>
-                  </li>
-                  <li>
-                    <label class="quiz-answer">
-                      <input type="radio" name="q2" value="b" />
-                      <span>Instruction register</span>
-                    </label>
-                  </li>
-                  <li>
-                    <label class="quiz-answer">
-                      <input type="radio" name="q2" value="c" />
-                      <span>Accumulator</span>
-                    </label>
-                  </li>
-                </ul>
-                <p class="quiz-feedback-note" data-question-feedback></p>
-              </fieldset>
+<section id="execute" class="lesson-section panel" data-lesson-section>
 
-              <fieldset
-                class="quiz-question"
-                data-question="q3"
-                data-answer="c"
-                data-success="Correct. The MAR stores the memory address being accessed."
-                data-feedback="The MAR holds the address to read from or write to, not the data itself."
-              >
-                <legend>3. During fetch, what does the MAR store?</legend>
-                <ul class="quiz-answer-list">
-                  <li>
-                    <label class="quiz-answer">
-                      <input type="radio" name="q3" value="a" />
-                      <span>The current instruction being decoded</span>
-                    </label>
-                  </li>
-                  <li>
-                    <label class="quiz-answer">
-                      <input type="radio" name="q3" value="b" />
-                      <span>The data value being transferred</span>
-                    </label>
-                  </li>
-                  <li>
-                    <label class="quiz-answer">
-                      <input type="radio" name="q3" value="c" />
-                      <span>The memory address that needs to be accessed</span>
-                    </label>
-                  </li>
-                </ul>
-                <p class="quiz-feedback-note" data-question-feedback></p>
-              </fieldset>
+<p class="eyebrow">
+Stage 3 · Execute
+</p>
 
-              <fieldset
-                class="quiz-question"
-                data-question="q4"
-                data-answer="b"
-                data-success="Correct. Decode means the control unit works out what the instruction means."
-                data-feedback="In the decode stage, the control unit interprets the opcode so the instruction can be carried out."
-              >
-                <legend>4. What happens during the decode stage?</legend>
-                <ul class="quiz-answer-list">
-                  <li>
-                    <label class="quiz-answer">
-                      <input type="radio" name="q4" value="a" />
-                      <span
-                        >The instruction is permanently saved to secondary
-                        storage</span
-                      >
-                    </label>
-                  </li>
-                  <li>
-                    <label class="quiz-answer">
-                      <input type="radio" name="q4" value="b" />
-                      <span
-                        >The control unit interprets the instruction and
-                        prepares the required action</span
-                      >
-                    </label>
-                  </li>
-                  <li>
-                    <label class="quiz-answer">
-                      <input type="radio" name="q4" value="c" />
-                      <span
-                        >The CPU automatically restarts the whole program</span
-                      >
-                    </label>
-                  </li>
-                </ul>
-                <p class="quiz-feedback-note" data-question-feedback></p>
-              </fieldset>
+<h2>
+Carry out the instruction
+</h2>
 
-              <fieldset
-                class="quiz-question"
-                data-question="q5"
-                data-answer="a"
-                data-success="Correct. The strongest answer separates next instruction address, address in use, transferred data, and current instruction."
-                data-feedback="A full answer should distinguish the roles of the PC, MAR, MDR, and instruction register."
-              >
-                <legend>5. Which explanation is strongest?</legend>
-                <ul class="quiz-answer-list">
-                  <li>
-                    <label class="quiz-answer">
-                      <input type="radio" name="q5" value="a" />
-                      <span
-                        >The PC stores the next instruction address, the MAR
-                        stores the address being accessed, the MDR carries the
-                        transferred value, and the instruction register stores
-                        the current instruction</span
-                      >
-                    </label>
-                  </li>
-                  <li>
-                    <label class="quiz-answer">
-                      <input type="radio" name="q5" value="b" />
-                      <span
-                        >All registers do roughly the same job, but at different
-                        speeds</span
-                      >
-                    </label>
-                  </li>
-                  <li>
-                    <label class="quiz-answer">
-                      <input type="radio" name="q5" value="c" />
-                      <span
-                        >The MAR stores the data and the MDR stores the address
-                        because both are related to memory</span
-                      >
-                    </label>
-                  </li>
-                </ul>
-                <p class="quiz-feedback-note" data-question-feedback></p>
-              </fieldset>
+<p>
+For <code>LOAD 12</code>, the CPU reads address 12 and copies its value into working storage.
+</p>
 
-              <div class="quiz-actions">
-                <button class="primary-link" type="submit">Check score</button>
-                <button
-                  class="lesson-secondary-action"
-                  type="button"
-                  data-action="reset-quiz"
-                >
-                  Reset quiz
-                </button>
-              </div>
+<div class="cpu-flow">
+<div class="cpu-token cpu-token--data">
+<span>Memory address 12</span><strong>5</strong>
+</div>
+<div class="cpu-arrow">
+<b aria-hidden="true">→</b><span>Copy value</span>
+</div>
+<div class="cpu-inside">
+<h3>
+CPU
+</h3>
+<div class="cpu-token cpu-token--data">
+<span>Working value</span><strong>5</strong>
+</div>
+</div>
+</div>
 
-              <p class="quiz-result" data-role="quiz-result" aria-live="polite">
-                Your answers save automatically on this device once you start.
-              </p>
-            </form>
-          </section>
+<p class="cpu-key">
+The action depends on the instruction. Here, execute copies data.
+</p>
 
-          <section
-            id="exam-practice"
-            class="lesson-section lesson-section--exam-practice panel"
-            data-lesson-section
-          >
-            <p class="eyebrow">Exam-Style Practice</p>
-            <h2>Try longer answers like the ones used in written papers</h2>
-            <p class="lesson-section-copy">
-              These questions need fuller explanations than the quick quiz. Type
-              your answers straight into the page, then compare your ideas with
-              the answer guide.
-            </p>
-            <p class="exam-response-note">
-              Draft answers save automatically in this browser.
-            </p>
+</section>
 
-            <div class="exam-grid">
-              <article class="exam-card">
-                <div class="exam-meta">
-                  <span class="exam-pill">4 marks</span>
-                  <span class="exam-pill">Explain</span>
-                </div>
-                <h3>Question 1</h3>
-                <p>
-                  Explain the role of the program counter, MAR, MDR, and
-                  instruction register during the fetch stage.
-                </p>
-                <div class="exam-response-wrap">
-                  <label
-                    class="exam-response-label"
-                    for="instruction-cycle-exam-1"
-                  >
-                    Your answer
-                  </label>
-                  <textarea
-                    id="instruction-cycle-exam-1"
-                    class="exam-response"
-                    data-exam-response="question-1"
-                    placeholder="Write a short exam-style explanation here."
-                  ></textarea>
-                </div>
-                <details class="exam-guidance">
-                  <summary>Show answer guide</summary>
-                  <div class="exam-guidance-body">
-                    <p>A strong answer explains what each register holds.</p>
-                    <ul class="exam-points">
-                      <li>
-                        The program counter stores the address of the next
-                        instruction.
-                      </li>
-                      <li>
-                        That address is copied into the MAR so memory can be
-                        accessed.
-                      </li>
-                      <li>
-                        The instruction is fetched from memory through the MDR.
-                      </li>
-                      <li>
-                        The instruction is then placed in the instruction
-                        register ready for decoding.
-                      </li>
-                    </ul>
-                  </div>
-                </details>
-              </article>
+<section id="cycle" class="lesson-section panel" data-lesson-section>
 
-              <article class="exam-card">
-                <div class="exam-meta">
-                  <span class="exam-pill">6 marks</span>
-                  <span class="exam-pill">Explain and apply</span>
-                </div>
-                <h3>Question 2</h3>
-                <p>
-                  A CPU is executing an addition instruction. Explain how the
-                  instruction cycle allows that instruction to be fetched,
-                  decoded, and executed, and include at least one implication if
-                  the next instruction address were not updated correctly.
-                </p>
-                <div class="exam-response-wrap">
-                  <label
-                    class="exam-response-label"
-                    for="instruction-cycle-exam-2"
-                  >
-                    Your answer
-                  </label>
-                  <textarea
-                    id="instruction-cycle-exam-2"
-                    class="exam-response"
-                    data-exam-response="question-2"
-                    placeholder="Explain the full cycle clearly and link it to correct program flow."
-                  ></textarea>
-                </div>
-                <details class="exam-guidance">
-                  <summary>Show answer guide</summary>
-                  <div class="exam-guidance-body">
-                    <p>
-                      The best answers follow the sequence and then explain the
-                      consequence.
-                    </p>
-                    <ul class="exam-points">
-                      <li>
-                        The CPU fetches the instruction using the PC, MAR, MDR,
-                        and instruction register.
-                      </li>
-                      <li>
-                        The control unit decodes the opcode to identify that an
-                        addition is required.
-                      </li>
-                      <li>
-                        The execute stage carries out the addition, often using
-                        the ALU and registers such as the accumulator.
-                      </li>
-                      <li>
-                        The program counter is then ready to point to the next
-                        instruction unless a jump changes it.
-                      </li>
-                      <li>
-                        If the next address were wrong, the CPU could fetch the
-                        wrong instruction or repeat the same one.
-                      </li>
-                    </ul>
-                  </div>
-                </details>
-              </article>
-            </div>
-          </section>
-        </main>
+<p class="eyebrow">
+Repeat
+</p>
 
+<h2>
+Run the cycle for each instruction
+</h2>
+
+<ol class="cpu-stage-track" aria-label="Instruction cycle stages">
+<li>
+1. Fetch
+</li>
+<li>
+2. Decode
+</li>
+<li>
+3. Execute
+</li>
+</ol>
+<p>
+After one instruction finishes, the CPU fetches the next instruction. The cycle repeats while the program runs.
+</p>
+
+<div class="cpu-repeat">
+<span>FETCH</span><b aria-hidden="true">→</b><span>DECODE</span><b aria-hidden="true">→</b><span>EXECUTE</span>
+<div>
+↶ Repeat for the next instruction
+</div>
+</div>
+<p class="cpu-caption">
+This simple model follows one instruction at a time. Later, pipelining shows how stages can overlap.
+</p>
+
+</section>
+
+<section id="addition" class="lesson-section panel" data-lesson-section>
+
+<p class="eyebrow">
+Execute an addition
+</p>
+
+<h2>
+The ALU calculates the result
+</h2>
+
+<p>
+The next instruction is <code>ADD 13</code>. The working value is 5 and address 13 contains 3.
+</p>
+
+<div class="cpu-flow">
+<div class="cpu-token cpu-token--data">
+<span>Working value</span><strong>5</strong>
+</div>
+<div class="cpu-arrow">
+<b aria-hidden="true">→</b><span>+</span>
+</div>
+<div class="cpu-token cpu-token--data">
+<span>Memory address 13</span><strong>3</strong>
+</div>
+<div class="cpu-arrow">
+<b aria-hidden="true">→</b><span>ALU adds</span>
+</div>
+<div class="cpu-token cpu-token--data">
+<span>New working value</span><strong>8</strong>
+</div>
+</div>
+
+<p class="cpu-key">
+The arithmetic logic unit (ALU) performs arithmetic and logic operations.
+</p>
+
+</section>
+
+<section id="store" class="lesson-section panel" data-lesson-section>
+
+<p class="eyebrow">
+Execute a store
+</p>
+
+<h2>
+Copy the result back to memory
+</h2>
+
+<p>
+The final instruction is <code>STORE 14</code>. It copies the working value to memory address 14.
+</p>
+
+<div class="cpu-flow">
+<div class="cpu-inside">
+<h3>
+CPU
+</h3>
+<div class="cpu-token cpu-token--data">
+<span>Working value</span><strong>8</strong>
+</div>
+</div>
+<div class="cpu-arrow">
+<b aria-hidden="true">→</b><span>Copy value</span>
+</div>
+<div class="cpu-token cpu-token--data">
+<span>Memory address 14</span><strong>8</strong><small>Result stored in RAM</small>
+</div>
+</div>
+
+<p class="cpu-key">
+A store changes memory. It does not perform an addition.
+</p>
+
+</section>
+
+<template data-teacher-divider>
+<h2>
+Follow the program
+</h2>
+<p>
+Watch the values change, one stage at a time.
+</p>
+</template>
+
+<section id="simulation" class="lesson-section panel" data-lesson-section>
+
+<p class="eyebrow">
+Try the sequence
+</p>
+
+<h2>
+Trace all three instructions
+</h2>
+
+<p>
+Before each step, predict whether the instruction, working value or memory will change.
+</p>
+
+<div class="cpu-walkthrough" id="program-trace" data-lesson-walkthrough data-no-slide-advance>
+
+<div data-walkthrough-step="LOAD 12 · Fetch">
+
+<div class="cpu-stage-header">
+<div class="cpu-trace-heading">
+<strong>Instruction 1 of 3 · LOAD 12</strong>
+</div>
+<ol class="cpu-stage-track" aria-label="Instruction cycle stages">
+<li aria-current="step">
+1. Fetch
+</li>
+<li>
+2. Decode
+</li>
+<li>
+3. Execute
+</li>
+</ol>
+</div>
+<div class="cpu-trace-board">
+<div>
+<table class="cpu-memory">
+<caption>
+Main memory (RAM)
+</caption>
+<thead>
+<tr>
+<th scope="col">
+Address
+</th>
+<th scope="col">
+Contents
+</th>
+</tr>
+</thead>
+<tbody>
+<tr class="is-active">
+<th scope="row">
+200
+</th>
+<td>
+<strong>LOAD 12</strong><small>Read</small>
+</td>
+</tr>
+<tr>
+<th scope="row">
+201
+</th>
+<td>
+<strong>ADD 13</strong>
+</td>
+</tr>
+<tr>
+<th scope="row">
+202
+</th>
+<td>
+<strong>STORE 14</strong>
+</td>
+</tr>
+<tr>
+<th scope="row">
+12
+</th>
+<td>
+<strong>5</strong>
+</td>
+</tr>
+<tr>
+<th scope="row">
+13
+</th>
+<td>
+<strong>3</strong>
+</td>
+</tr>
+<tr>
+<th scope="row">
+14
+</th>
+<td>
+<strong>Not set</strong>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="cpu-inside">
+<h3>
+Inside the CPU
+</h3>
+<div class="cpu-token cpu-token--instruction">
+<span>Current instruction</span><strong>LOAD 12</strong>
+</div>
+<div class="cpu-token cpu-token--data">
+<span>Working value</span><strong>0</strong>
+</div>
+</div>
+</div>
+<p class="cpu-transfer">
+Fetch: copy LOAD 12 from address 200 into the CPU. The working value stays at 0.
+</p>
+
+</div>
+
+<div data-walkthrough-step="LOAD 12 · Decode">
+
+<div class="cpu-stage-header">
+<div class="cpu-trace-heading">
+<strong>Instruction 1 of 3 · LOAD 12</strong>
+</div>
+<ol class="cpu-stage-track" aria-label="Instruction cycle stages">
+<li>
+1. Fetch
+</li>
+<li aria-current="step">
+2. Decode
+</li>
+<li>
+3. Execute
+</li>
+</ol>
+</div>
+<div class="cpu-trace-board">
+<div>
+<table class="cpu-memory">
+<caption>
+Main memory (RAM)
+</caption>
+<thead>
+<tr>
+<th scope="col">
+Address
+</th>
+<th scope="col">
+Contents
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">
+200
+</th>
+<td>
+<strong>LOAD 12</strong>
+</td>
+</tr>
+<tr>
+<th scope="row">
+201
+</th>
+<td>
+<strong>ADD 13</strong>
+</td>
+</tr>
+<tr>
+<th scope="row">
+202
+</th>
+<td>
+<strong>STORE 14</strong>
+</td>
+</tr>
+<tr>
+<th scope="row">
+12
+</th>
+<td>
+<strong>5</strong>
+</td>
+</tr>
+<tr>
+<th scope="row">
+13
+</th>
+<td>
+<strong>3</strong>
+</td>
+</tr>
+<tr>
+<th scope="row">
+14
+</th>
+<td>
+<strong>Not set</strong>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="cpu-inside">
+<h3>
+Inside the CPU
+</h3>
+<div class="cpu-token cpu-token--instruction">
+<span>Current instruction</span><strong>LOAD 12</strong>
+</div>
+<div class="cpu-token cpu-token--data">
+<span>Working value</span><strong>0</strong>
+</div>
+</div>
+</div>
+<p class="cpu-transfer">
+Decode: the control unit identifies LOAD and address 12. No value has been loaded yet.
+</p>
+
+</div>
+
+<div data-walkthrough-step="LOAD 12 · Execute">
+
+<div class="cpu-stage-header">
+<div class="cpu-trace-heading">
+<strong>Instruction 1 of 3 · LOAD 12</strong>
+</div>
+<ol class="cpu-stage-track" aria-label="Instruction cycle stages">
+<li>
+1. Fetch
+</li>
+<li>
+2. Decode
+</li>
+<li aria-current="step">
+3. Execute
+</li>
+</ol>
+</div>
+<div class="cpu-trace-board">
+<div>
+<table class="cpu-memory">
+<caption>
+Main memory (RAM)
+</caption>
+<thead>
+<tr>
+<th scope="col">
+Address
+</th>
+<th scope="col">
+Contents
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">
+200
+</th>
+<td>
+<strong>LOAD 12</strong>
+</td>
+</tr>
+<tr>
+<th scope="row">
+201
+</th>
+<td>
+<strong>ADD 13</strong>
+</td>
+</tr>
+<tr>
+<th scope="row">
+202
+</th>
+<td>
+<strong>STORE 14</strong>
+</td>
+</tr>
+<tr class="is-active">
+<th scope="row">
+12
+</th>
+<td>
+<strong>5</strong><small>Read</small>
+</td>
+</tr>
+<tr>
+<th scope="row">
+13
+</th>
+<td>
+<strong>3</strong>
+</td>
+</tr>
+<tr>
+<th scope="row">
+14
+</th>
+<td>
+<strong>Not set</strong>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="cpu-inside">
+<h3>
+Inside the CPU
+</h3>
+<div class="cpu-token cpu-token--instruction">
+<span>Current instruction</span><strong>LOAD 12</strong>
+</div>
+<div class="cpu-token cpu-token--data">
+<span>Working value</span><strong>5</strong>
+</div>
+</div>
+</div>
+<p class="cpu-transfer">
+Execute: copy 5 from address 12 into working storage.
+</p>
+
+</div>
+
+<div data-walkthrough-step="ADD 13 · Fetch">
+
+<div class="cpu-stage-header">
+<div class="cpu-trace-heading">
+<strong>Instruction 2 of 3 · ADD 13</strong>
+</div>
+<ol class="cpu-stage-track" aria-label="Instruction cycle stages">
+<li aria-current="step">
+1. Fetch
+</li>
+<li>
+2. Decode
+</li>
+<li>
+3. Execute
+</li>
+</ol>
+</div>
+<div class="cpu-trace-board">
+<div>
+<table class="cpu-memory">
+<caption>
+Main memory (RAM)
+</caption>
+<thead>
+<tr>
+<th scope="col">
+Address
+</th>
+<th scope="col">
+Contents
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">
+200
+</th>
+<td>
+<strong>LOAD 12</strong>
+</td>
+</tr>
+<tr class="is-active">
+<th scope="row">
+201
+</th>
+<td>
+<strong>ADD 13</strong><small>Read</small>
+</td>
+</tr>
+<tr>
+<th scope="row">
+202
+</th>
+<td>
+<strong>STORE 14</strong>
+</td>
+</tr>
+<tr>
+<th scope="row">
+12
+</th>
+<td>
+<strong>5</strong>
+</td>
+</tr>
+<tr>
+<th scope="row">
+13
+</th>
+<td>
+<strong>3</strong>
+</td>
+</tr>
+<tr>
+<th scope="row">
+14
+</th>
+<td>
+<strong>Not set</strong>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="cpu-inside">
+<h3>
+Inside the CPU
+</h3>
+<div class="cpu-token cpu-token--instruction">
+<span>Current instruction</span><strong>ADD 13</strong>
+</div>
+<div class="cpu-token cpu-token--data">
+<span>Working value</span><strong>5</strong>
+</div>
+</div>
+</div>
+<p class="cpu-transfer">
+Fetch: copy ADD 13 from address 201 into the CPU. The working value stays at 5.
+</p>
+
+</div>
+
+<div data-walkthrough-step="ADD 13 · Decode">
+
+<div class="cpu-stage-header">
+<div class="cpu-trace-heading">
+<strong>Instruction 2 of 3 · ADD 13</strong>
+</div>
+<ol class="cpu-stage-track" aria-label="Instruction cycle stages">
+<li>
+1. Fetch
+</li>
+<li aria-current="step">
+2. Decode
+</li>
+<li>
+3. Execute
+</li>
+</ol>
+</div>
+<div class="cpu-trace-board">
+<div>
+<table class="cpu-memory">
+<caption>
+Main memory (RAM)
+</caption>
+<thead>
+<tr>
+<th scope="col">
+Address
+</th>
+<th scope="col">
+Contents
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">
+200
+</th>
+<td>
+<strong>LOAD 12</strong>
+</td>
+</tr>
+<tr>
+<th scope="row">
+201
+</th>
+<td>
+<strong>ADD 13</strong>
+</td>
+</tr>
+<tr>
+<th scope="row">
+202
+</th>
+<td>
+<strong>STORE 14</strong>
+</td>
+</tr>
+<tr>
+<th scope="row">
+12
+</th>
+<td>
+<strong>5</strong>
+</td>
+</tr>
+<tr>
+<th scope="row">
+13
+</th>
+<td>
+<strong>3</strong>
+</td>
+</tr>
+<tr>
+<th scope="row">
+14
+</th>
+<td>
+<strong>Not set</strong>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="cpu-inside">
+<h3>
+Inside the CPU
+</h3>
+<div class="cpu-token cpu-token--instruction">
+<span>Current instruction</span><strong>ADD 13</strong>
+</div>
+<div class="cpu-token cpu-token--data">
+<span>Working value</span><strong>5</strong>
+</div>
+</div>
+</div>
+<p class="cpu-transfer">
+Decode: the control unit identifies ADD and address 13. The addition has not happened yet.
+</p>
+
+</div>
+
+<div data-walkthrough-step="ADD 13 · Execute">
+
+<div class="cpu-stage-header">
+<div class="cpu-trace-heading">
+<strong>Instruction 2 of 3 · ADD 13</strong>
+</div>
+<ol class="cpu-stage-track" aria-label="Instruction cycle stages">
+<li>
+1. Fetch
+</li>
+<li>
+2. Decode
+</li>
+<li aria-current="step">
+3. Execute
+</li>
+</ol>
+</div>
+<div class="cpu-trace-board">
+<div>
+<table class="cpu-memory">
+<caption>
+Main memory (RAM)
+</caption>
+<thead>
+<tr>
+<th scope="col">
+Address
+</th>
+<th scope="col">
+Contents
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">
+200
+</th>
+<td>
+<strong>LOAD 12</strong>
+</td>
+</tr>
+<tr>
+<th scope="row">
+201
+</th>
+<td>
+<strong>ADD 13</strong>
+</td>
+</tr>
+<tr>
+<th scope="row">
+202
+</th>
+<td>
+<strong>STORE 14</strong>
+</td>
+</tr>
+<tr>
+<th scope="row">
+12
+</th>
+<td>
+<strong>5</strong>
+</td>
+</tr>
+<tr class="is-active">
+<th scope="row">
+13
+</th>
+<td>
+<strong>3</strong><small>Read</small>
+</td>
+</tr>
+<tr>
+<th scope="row">
+14
+</th>
+<td>
+<strong>Not set</strong>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="cpu-inside">
+<h3>
+Inside the CPU
+</h3>
+<div class="cpu-token cpu-token--instruction">
+<span>Current instruction</span><strong>ADD 13</strong>
+</div>
+<div class="cpu-token cpu-token--data">
+<span>Working value</span><strong>8</strong>
+</div>
+</div>
+</div>
+<p class="cpu-transfer">
+Execute: read 3 from address 13. The ALU adds 5 + 3 and the working value becomes 8.
+</p>
+
+</div>
+
+<div data-walkthrough-step="STORE 14 · Fetch">
+
+<div class="cpu-stage-header">
+<div class="cpu-trace-heading">
+<strong>Instruction 3 of 3 · STORE 14</strong>
+</div>
+<ol class="cpu-stage-track" aria-label="Instruction cycle stages">
+<li aria-current="step">
+1. Fetch
+</li>
+<li>
+2. Decode
+</li>
+<li>
+3. Execute
+</li>
+</ol>
+</div>
+<div class="cpu-trace-board">
+<div>
+<table class="cpu-memory">
+<caption>
+Main memory (RAM)
+</caption>
+<thead>
+<tr>
+<th scope="col">
+Address
+</th>
+<th scope="col">
+Contents
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">
+200
+</th>
+<td>
+<strong>LOAD 12</strong>
+</td>
+</tr>
+<tr>
+<th scope="row">
+201
+</th>
+<td>
+<strong>ADD 13</strong>
+</td>
+</tr>
+<tr class="is-active">
+<th scope="row">
+202
+</th>
+<td>
+<strong>STORE 14</strong><small>Read</small>
+</td>
+</tr>
+<tr>
+<th scope="row">
+12
+</th>
+<td>
+<strong>5</strong>
+</td>
+</tr>
+<tr>
+<th scope="row">
+13
+</th>
+<td>
+<strong>3</strong>
+</td>
+</tr>
+<tr>
+<th scope="row">
+14
+</th>
+<td>
+<strong>Not set</strong>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="cpu-inside">
+<h3>
+Inside the CPU
+</h3>
+<div class="cpu-token cpu-token--instruction">
+<span>Current instruction</span><strong>STORE 14</strong>
+</div>
+<div class="cpu-token cpu-token--data">
+<span>Working value</span><strong>8</strong>
+</div>
+</div>
+</div>
+<p class="cpu-transfer">
+Fetch: copy STORE 14 from address 202 into the CPU. The working value stays at 8.
+</p>
+
+</div>
+
+<div data-walkthrough-step="STORE 14 · Decode">
+
+<div class="cpu-stage-header">
+<div class="cpu-trace-heading">
+<strong>Instruction 3 of 3 · STORE 14</strong>
+</div>
+<ol class="cpu-stage-track" aria-label="Instruction cycle stages">
+<li>
+1. Fetch
+</li>
+<li aria-current="step">
+2. Decode
+</li>
+<li>
+3. Execute
+</li>
+</ol>
+</div>
+<div class="cpu-trace-board">
+<div>
+<table class="cpu-memory">
+<caption>
+Main memory (RAM)
+</caption>
+<thead>
+<tr>
+<th scope="col">
+Address
+</th>
+<th scope="col">
+Contents
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">
+200
+</th>
+<td>
+<strong>LOAD 12</strong>
+</td>
+</tr>
+<tr>
+<th scope="row">
+201
+</th>
+<td>
+<strong>ADD 13</strong>
+</td>
+</tr>
+<tr>
+<th scope="row">
+202
+</th>
+<td>
+<strong>STORE 14</strong>
+</td>
+</tr>
+<tr>
+<th scope="row">
+12
+</th>
+<td>
+<strong>5</strong>
+</td>
+</tr>
+<tr>
+<th scope="row">
+13
+</th>
+<td>
+<strong>3</strong>
+</td>
+</tr>
+<tr>
+<th scope="row">
+14
+</th>
+<td>
+<strong>Not set</strong>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="cpu-inside">
+<h3>
+Inside the CPU
+</h3>
+<div class="cpu-token cpu-token--instruction">
+<span>Current instruction</span><strong>STORE 14</strong>
+</div>
+<div class="cpu-token cpu-token--data">
+<span>Working value</span><strong>8</strong>
+</div>
+</div>
+</div>
+<p class="cpu-transfer">
+Decode: the control unit identifies STORE and address 14. Memory has not changed yet.
+</p>
+
+</div>
+
+<div data-walkthrough-step="STORE 14 · Execute">
+
+<div class="cpu-stage-header">
+<div class="cpu-trace-heading">
+<strong>Instruction 3 of 3 · STORE 14</strong>
+</div>
+<ol class="cpu-stage-track" aria-label="Instruction cycle stages">
+<li>
+1. Fetch
+</li>
+<li>
+2. Decode
+</li>
+<li aria-current="step">
+3. Execute
+</li>
+</ol>
+</div>
+<div class="cpu-trace-board">
+<div>
+<table class="cpu-memory">
+<caption>
+Main memory (RAM)
+</caption>
+<thead>
+<tr>
+<th scope="col">
+Address
+</th>
+<th scope="col">
+Contents
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">
+200
+</th>
+<td>
+<strong>LOAD 12</strong>
+</td>
+</tr>
+<tr>
+<th scope="row">
+201
+</th>
+<td>
+<strong>ADD 13</strong>
+</td>
+</tr>
+<tr>
+<th scope="row">
+202
+</th>
+<td>
+<strong>STORE 14</strong>
+</td>
+</tr>
+<tr>
+<th scope="row">
+12
+</th>
+<td>
+<strong>5</strong>
+</td>
+</tr>
+<tr>
+<th scope="row">
+13
+</th>
+<td>
+<strong>3</strong>
+</td>
+</tr>
+<tr class="is-active">
+<th scope="row">
+14
+</th>
+<td>
+<strong>8</strong><small>Write</small>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="cpu-inside">
+<h3>
+Inside the CPU
+</h3>
+<div class="cpu-token cpu-token--instruction">
+<span>Current instruction</span><strong>STORE 14</strong>
+</div>
+<div class="cpu-token cpu-token--data">
+<span>Working value</span><strong>8</strong>
+</div>
+</div>
+</div>
+<p class="cpu-transfer">
+Execute: copy 8 from working storage to address 14. These three instructions are complete.
+</p>
+
+</div>
+
+<div data-walkthrough-controls hidden>
+<button type="button" class="lesson-secondary-action" data-walkthrough-prev>Previous step</button>
+<button type="button" class="primary-link" data-walkthrough-next>Next step</button>
+<button type="button" class="lesson-secondary-action" data-walkthrough-reset>Restart</button>
+<p data-walkthrough-status role="status" aria-live="polite" aria-atomic="true">
+</p>
+</div>
+</div>
+
+<p class="cpu-caption cpu-revision-note">
+Addresses and values are shown in denary. The working value starts at 0 for this example. Each step shows a stage, not a clock tick. A stage can take several clock ticks.
+</p>
+
+</section>
+
+<section id="branches" class="lesson-section panel" data-lesson-section>
+
+<p class="eyebrow">
+Change the order
+</p>
+
+<h2>
+A branch selects a different next instruction
+</h2>
+
+<p>
+Instructions normally run in sequence. A branch or jump can select another instruction address.
+</p>
+
+<div class="cpu-flow">
+<div class="cpu-token cpu-token--instruction">
+<span>Current instruction</span><strong>JUMP 200</strong>
+</div>
+<div class="cpu-arrow">
+<b aria-hidden="true">→</b><span>Next fetch</span>
+</div>
+<div class="cpu-token cpu-token--instruction">
+<span>Address 200</span><strong>LOAD 12</strong>
+</div>
+</div>
+
+<p class="cpu-key">
+A wrong next address can cause the CPU to repeat or skip work.
+</p>
+
+</section>
+
+<section id="working-storage" class="lesson-section panel" data-lesson-section>
+
+<p class="eyebrow">
+Keep values ready
+</p>
+
+<h2>
+Registers provide working storage inside the CPU
+</h2>
+
+<p>
+A register is a small, fast storage location inside the CPU. Registers keep instructions, addresses and values ready for use.
+</p>
+
+<div class="cpu-inside">
+<h3>
+CPU working storage
+</h3>
+<div class="cpu-three">
+<div class="cpu-token cpu-token--instruction">
+<span>An instruction</span><strong>ADD 13</strong>
+</div>
+<div class="cpu-token cpu-token--address">
+<span>An address</span><strong>202</strong>
+</div>
+<div class="cpu-token cpu-token--data">
+<span>A value</span><strong>5</strong>
+</div>
+</div>
+</div>
+<p>
+The <a href="registers-and-their-functions.html?context=btec-level-3-unit-2">registers lesson</a> explains which register holds each item.
+</p>
+
+</section>
+
+<section id="mistakes" class="lesson-section panel" data-lesson-section>
+
+<p class="eyebrow">
+Check the meaning
+</p>
+
+<h2>
+Decode and execute are different
+</h2>
+
+<div class="cpu-flow">
+<div class="cpu-token cpu-token--instruction">
+<span>Decode ADD 13</span><strong>Identify ADD</strong><small>Control unit identifies the operation</small>
+</div>
+<div class="cpu-arrow">
+<b aria-hidden="true">→</b><span>Then</span>
+</div>
+<div class="cpu-token cpu-token--data">
+<span>Execute ADD 13</span><strong>5 + 3 = 8</strong><small>ALU performs the addition</small>
+</div>
+</div>
+
+<p class="cpu-key">
+One program uses many instruction cycles. One cycle does not run the whole program.
+</p>
+
+</section>
+
+<section id="quiz" class="lesson-section panel" data-lesson-section>
+
+<p class="eyebrow">
+Quick quiz
+</p>
+
+<h2>
+Check your understanding
+</h2>
+
+<p class="quiz-intro">
+Answer all 8 questions, then check your score. Your choices save in this browser.
+</p>
+
+<form id="lesson-quiz" class="quiz-form" data-no-slide-advance>
+
+<fieldset class="quiz-question" data-question="q1" data-answer="b" data-success="Correct. The CPU fetches an instruction, decodes it, then executes it." data-feedback="The CPU fetches an instruction, decodes it, then executes it.">
+<legend>
+1. Which sequence is correct?
+</legend>
+<ul class="quiz-answer-list">
+<li>
+<label class="quiz-answer"><input type="radio" name="q1" value="a"><span>Fetch → execute → decode</span></label>
+</li>
+<li>
+<label class="quiz-answer"><input type="radio" name="q1" value="b"><span>Fetch → decode → execute</span></label>
+</li>
+<li>
+<label class="quiz-answer"><input type="radio" name="q1" value="c"><span>Decode → fetch → execute</span></label>
+</li>
+</ul>
+<p class="quiz-feedback-note" data-question-feedback>
+</p>
+</fieldset>
+
+<fieldset class="quiz-question" data-question="q2" data-answer="a" data-success="Correct. Fetch brings the next instruction into the CPU." data-feedback="Fetch brings the next instruction into the CPU.">
+<legend>
+2. What enters the CPU during the fetch stage?
+</legend>
+<ul class="quiz-answer-list">
+<li>
+<label class="quiz-answer"><input type="radio" name="q2" value="a"><span>The next instruction</span></label>
+</li>
+<li>
+<label class="quiz-answer"><input type="radio" name="q2" value="b"><span>The final result of the whole program</span></label>
+</li>
+<li>
+<label class="quiz-answer"><input type="radio" name="q2" value="c"><span>Every instruction at once</span></label>
+</li>
+</ul>
+<p class="quiz-feedback-note" data-question-feedback>
+</p>
+</fieldset>
+
+<fieldset class="quiz-question" data-question="q3" data-answer="c" data-success="Correct. The control unit identifies the operation and prepares the required control signals." data-feedback="The control unit identifies the operation and prepares the required control signals.">
+<legend>
+3. Which component decodes the instruction?
+</legend>
+<ul class="quiz-answer-list">
+<li>
+<label class="quiz-answer"><input type="radio" name="q3" value="a"><span>Main memory</span></label>
+</li>
+<li>
+<label class="quiz-answer"><input type="radio" name="q3" value="b"><span>The ALU</span></label>
+</li>
+<li>
+<label class="quiz-answer"><input type="radio" name="q3" value="c"><span>The control unit</span></label>
+</li>
+</ul>
+<p class="quiz-feedback-note" data-question-feedback>
+</p>
+</fieldset>
+
+<fieldset class="quiz-question" data-question="q4" data-answer="b" data-success="Correct. 13 is an address here. The value read from that address is 3." data-feedback="13 is an address here. The value read from that address is 3.">
+<legend>
+4. The working value is 5. Address 13 contains 3. What happens when ADD 13 executes?
+</legend>
+<ul class="quiz-answer-list">
+<li>
+<label class="quiz-answer"><input type="radio" name="q4" value="a"><span>The CPU adds 13 to 5</span></label>
+</li>
+<li>
+<label class="quiz-answer"><input type="radio" name="q4" value="b"><span>The ALU adds 3 to 5, giving 8</span></label>
+</li>
+<li>
+<label class="quiz-answer"><input type="radio" name="q4" value="c"><span>The working value stays at 5</span></label>
+</li>
+</ul>
+<p class="quiz-feedback-note" data-question-feedback>
+</p>
+</fieldset>
+
+<fieldset class="quiz-question" data-question="q5" data-answer="a" data-success="Correct. STORE 14 copies the working value to address 14." data-feedback="STORE 14 copies the working value to address 14.">
+<legend>
+5. What happens when STORE 14 executes with a working value of 8?
+</legend>
+<ul class="quiz-answer-list">
+<li>
+<label class="quiz-answer"><input type="radio" name="q5" value="a"><span>Memory address 14 receives 8</span></label>
+</li>
+<li>
+<label class="quiz-answer"><input type="radio" name="q5" value="b"><span>The CPU adds 14 to 8</span></label>
+</li>
+<li>
+<label class="quiz-answer"><input type="radio" name="q5" value="c"><span>Memory address 8 receives 14</span></label>
+</li>
+</ul>
+<p class="quiz-feedback-note" data-question-feedback>
+</p>
+</fieldset>
+
+<fieldset class="quiz-question" data-question="q6" data-answer="c" data-success="Correct. A branch can select a different next instruction address." data-feedback="A branch can select a different next instruction address.">
+<legend>
+6. A branch instruction changes which part of program flow?
+</legend>
+<ul class="quiz-answer-list">
+<li>
+<label class="quiz-answer"><input type="radio" name="q6" value="a"><span>The meaning of every instruction</span></label>
+</li>
+<li>
+<label class="quiz-answer"><input type="radio" name="q6" value="b"><span>The contents of every memory location</span></label>
+</li>
+<li>
+<label class="quiz-answer"><input type="radio" name="q6" value="c"><span>The address used for the next instruction fetch</span></label>
+</li>
+</ul>
+<p class="quiz-feedback-note" data-question-feedback>
+</p>
+</fieldset>
+
+<fieldset class="quiz-question" data-question="q7" data-answer="b" data-success="Correct. Registers hold the instructions, addresses and values the CPU is using." data-feedback="Registers hold the instructions, addresses and values the CPU is using.">
+<legend>
+7. What are registers?
+</legend>
+<ul class="quiz-answer-list">
+<li>
+<label class="quiz-answer"><input type="radio" name="q7" value="a"><span>Permanent storage for all program files</span></label>
+</li>
+<li>
+<label class="quiz-answer"><input type="radio" name="q7" value="b"><span>Small, fast storage locations inside the CPU</span></label>
+</li>
+<li>
+<label class="quiz-answer"><input type="radio" name="q7" value="c"><span>Another name for the whole of RAM</span></label>
+</li>
+</ul>
+<p class="quiz-feedback-note" data-question-feedback>
+</p>
+</fieldset>
+
+<fieldset class="quiz-question" data-question="q8" data-answer="a" data-success="Correct. The CPU repeats the cycle for each instruction as the program runs." data-feedback="The CPU repeats the cycle for each instruction as the program runs.">
+<legend>
+8. Why does the CPU repeat the instruction cycle?
+</legend>
+<ul class="quiz-answer-list">
+<li>
+<label class="quiz-answer"><input type="radio" name="q8" value="a"><span>A program contains many instructions that must be fetched, decoded and executed</span></label>
+</li>
+<li>
+<label class="quiz-answer"><input type="radio" name="q8" value="b"><span>The CPU must restart the computer after each instruction</span></label>
+</li>
+<li>
+<label class="quiz-answer"><input type="radio" name="q8" value="c"><span>Decode only works after the whole program has executed</span></label>
+</li>
+</ul>
+<p class="quiz-feedback-note" data-question-feedback>
+</p>
+</fieldset>
+
+<div class="quiz-actions">
+<button class="primary-link" type="submit">Check score</button><button class="lesson-secondary-action" type="button" data-action="reset-quiz">Reset quiz</button>
+</div>
+
+<p class="quiz-result" data-role="quiz-result" aria-live="polite">
+Your answers save automatically on this device.
+</p>
+</form>
+</section>
+
+<section id="exam-practice" class="lesson-section panel" data-lesson-section>
+
+<p class="eyebrow">
+Written practice
+</p>
+
+<h2>
+Explain the process
+</h2>
+
+<p class="exam-response-note">
+These are practice questions with answer guides. Draft answers save in this browser.
+</p>
+
+<article class="exam-card">
+<div class="exam-meta">
+<span class="exam-pill">4 marks</span><span class="exam-pill">Explain</span>
+</div>
+
+<h3>
+Question 1
+</h3>
+<p>
+A CPU must add a value from memory to its working value. Explain what happens during fetch, decode and execute.
+</p>
+
+<div class="exam-response-wrap">
+<label class="exam-response-label" for="answer-cycle-v2-stages">Your answer</label>
+<textarea class="exam-response" id="answer-cycle-v2-stages" data-exam-response="cycle-v2-stages" placeholder="Explain what happens and why it matters.">
+</textarea>
+</div>
+
+<details class="exam-guidance">
+<summary>
+Show answer guide
+</summary>
+<div class="exam-guidance-body">
+<ul class="exam-points">
+<li>
+Fetch brings the addition instruction from memory into the CPU.
+</li>
+<li>
+The control unit decodes the instruction to identify addition and the required operand.
+</li>
+<li>
+During execute, the required value is read and the ALU performs the addition.
+</li>
+<li>
+The result is kept in working storage for later use.
+</li>
+</ul>
+</div>
+</details>
+</article>
+
+<div data-slide-break>
+</div>
+
+<article class="exam-card">
+<div class="exam-meta">
+<span class="exam-pill">4 marks</span><span class="exam-pill">Explain</span>
+</div>
+
+<h3>
+Question 2
+</h3>
+<p>
+A program should LOAD a value, ADD a second value, then STORE the result. After the addition, the CPU fetches ADD again instead of STORE. Explain the effect and why the next instruction address matters.
+</p>
+
+<div class="exam-response-wrap">
+<label class="exam-response-label" for="answer-cycle-v2-flow">Your answer</label>
+<textarea class="exam-response" id="answer-cycle-v2-flow" data-exam-response="cycle-v2-flow" placeholder="Explain what happens and why it matters.">
+</textarea>
+</div>
+
+<details class="exam-guidance">
+<summary>
+Show answer guide
+</summary>
+<div class="exam-guidance-body">
+<ul class="exam-points">
+<li>
+The CPU decodes and executes the addition again.
+</li>
+<li>
+The working value changes again, so the intended result is lost.
+</li>
+<li>
+STORE has not executed, so the result has not been copied to the intended memory location.
+</li>
+<li>
+The correct next instruction address keeps the program in its intended sequence.
+</li>
+</ul>
+</div>
+</details>
+</article>
+
+</section>
+</main>
         <aside class="lesson-rail">
-          <section class="lesson-rail-card panel glossary-card">
-            <p class="eyebrow">Glossary</p>
-            <h2>Quick glossary</h2>
-            <dl class="glossary-list">
-              <div class="glossary-item">
-                <dt>Instruction cycle</dt>
-                <dd>
-                  The repeated fetch, decode, and execute process used by the
-                  CPU.
-                </dd>
-              </div>
-              <div class="glossary-item">
-                <dt>Fetch</dt>
-                <dd>
-                  The stage where the next instruction is brought from memory
-                  into the CPU.
-                </dd>
-              </div>
-              <div class="glossary-item">
-                <dt>Decode</dt>
-                <dd>
-                  The stage where the control unit interprets the instruction.
-                </dd>
-              </div>
-              <div class="glossary-item">
-                <dt>Execute</dt>
-                <dd>The stage where the instruction is carried out.</dd>
-              </div>
-              <div class="glossary-item">
-                <dt>Program counter</dt>
-                <dd>
-                  A register that stores the address of the next instruction to
-                  fetch.
-                </dd>
-              </div>
-              <div class="glossary-item">
-                <dt>MAR</dt>
-                <dd>
-                  Memory address register, which holds the memory address being
-                  accessed.
-                </dd>
-              </div>
-              <div class="glossary-item">
-                <dt>MDR</dt>
-                <dd>
-                  Memory data register, which holds the data or instruction
-                  being transferred to or from memory.
-                </dd>
-              </div>
-              <div class="glossary-item">
-                <dt>Instruction register</dt>
-                <dd>
-                  A register that holds the current instruction while it is
-                  decoded and executed.
-                </dd>
-              </div>
-            </dl>
-          </section>
+<section class="lesson-rail-card panel glossary-card">
+<p class="eyebrow">
+Glossary
+</p>
+<h2>
+Key terms
+</h2>
+<dl class="glossary-list">
+<div class="glossary-item">
+<dt>Instruction</dt><dd>A command that tells the CPU what action to carry out.</dd>
+</div>
+<div class="glossary-item">
+<dt>Fetch</dt><dd>Read the next instruction into the CPU.</dd>
+</div>
+<div class="glossary-item">
+<dt>Decode</dt><dd>Interpret the instruction in the control unit.</dd>
+</div>
+<div class="glossary-item">
+<dt>Execute</dt><dd>Carry out the instruction.</dd>
+</div>
+<div class="glossary-item">
+<dt>Opcode</dt><dd>The part of an instruction that specifies the operation.</dd>
+</div>
+<div class="glossary-item">
+<dt>Operand</dt><dd>A value, address or register used by an instruction.</dd>
+</div>
+<div class="glossary-item">
+<dt>Register</dt><dd>A small, fast storage location inside the CPU.</dd>
+</div>
+</dl>
+</section>
+<section class="lesson-rail-card panel revision-card">
+<p class="eyebrow">
+Remember
+</p>
+<h2>
+Keep the meaning clear
+</h2>
+<p>
+Fetch gets it. Decode identifies the action. Execute carries it out.
+</p>
 
-          <section class="lesson-rail-card panel revision-card">
-            <p class="eyebrow">Remember</p>
-            <h2>Fetch needs the right register story</h2>
-            <ul class="memory-list">
-              <li>PC means next instruction address.</li>
-              <li>MAR means address to access now.</li>
-              <li>MDR means data or instruction in transit.</li>
-              <li>IR means current instruction being decoded or executed.</li>
-              <li>Branch instructions can change the next PC value.</li>
-            </ul>
-          </section>
+</section>
+</aside>
+</div>
 
-          <!-- <section class="lesson-rail-card panel">
-            <p class="eyebrow">Sponsored Space</p>
-            <h2>Sidebar ad slot</h2>
-            <p>
-              This rail still leaves room for a future advert or promoted
-              resource without cutting into the lesson flow.
-            </p>
-            <div
-              class="ad-placeholder ad-placeholder-vertical"
-              aria-label="Future vertical advertisement space"
-            >
-              <strong>Sidebar ad slot</strong>
-              <span>Reserved for a future desktop placement.</span>
-            </div>
-          </section> -->
-        </aside>
-      </div>
-
-      <section
+<section
         class="lesson-sequence panel"
         aria-labelledby="lesson-sequence-heading"
       >
-        <p class="eyebrow">Keep Going</p>
-        <h2 id="lesson-sequence-heading">Previous and next lesson</h2>
-        <div class="sequence-grid" data-role="lesson-sequence"></div>
-      </section>
-    </div>
 
-    <div
+<p class="eyebrow">
+Keep Going
+</p>
+
+<h2 id="lesson-sequence-heading">
+Previous and next lesson
+</h2>
+
+<div class="sequence-grid" data-role="lesson-sequence">
+</div>
+
+</section>
+
+</div>
+
+<div
       class="teacher-controls panel"
       data-role="teacher-controls"
       data-no-slide-advance
@@ -1221,7 +1918,9 @@
       <button type="button" class="slide-button" data-action="prev-slide">
         Previous
       </button>
-      <p class="slide-status" data-role="slide-status">Slide 1 of 13</p>
+<p class="slide-status" data-role="slide-status">
+Slide 1
+</p>
       <button type="button" class="slide-button" data-action="next-slide">
         Next
       </button>
@@ -1232,6 +1931,6 @@
       >
         Exit slides
       </button>
-    </div>
+</div>
   </body>
 </html>

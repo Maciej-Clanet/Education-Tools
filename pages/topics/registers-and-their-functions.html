@@ -8,7 +8,7 @@
     </title>
     <meta
       name="description"
-      content="Revise CPU registers and their functions with clear explanations of general purpose and special registers, exam traps, exam-style practice, and a short end-of-lesson quiz."
+      content="See how CPU registers hold addresses, instructions and values. Trace a fetch, an addition and a memory write."
     />
     <meta
       property="og:title"
@@ -16,7 +16,7 @@
     />
     <meta
       property="og:description"
-      content="Revise CPU registers and their functions with clear explanations of general purpose and special registers, exam traps, exam-style practice, and a short end-of-lesson quiz."
+      content="See how CPU registers hold addresses, instructions and values. Trace a fetch, an addition and a memory write."
     />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Education Tools" />
@@ -26,6 +26,8 @@
     <link rel="stylesheet" href="../../css/components.css" />
     <link rel="stylesheet" href="../../css/theme.css" />
     <link rel="stylesheet" href="../../css/pages/lesson.css" />
+    <link rel="stylesheet" href="../../css/lesson-walkthrough.css" />
+    <link rel="stylesheet" href="../../css/cpu-lessons.css" />
     <link
       rel="stylesheet"
       href="../../css/pages/registers-and-their-functions.css"
@@ -38,52 +40,70 @@
     ></script>
   </head>
   <body>
-    <div class="page-shell">
+<div class="page-shell">
       <header class="lesson-hero panel panel-accent">
-        <p class="eyebrow">Registers and Register Handling</p>
+<p class="eyebrow">
+Registers and Register Handling
+</p>
         <nav class="breadcrumb" aria-label="Breadcrumb">
-          <ol class="breadcrumb-list">
-            <li><a href="../../index.html">Home</a></li>
-            <li>
+<ol class="breadcrumb-list">
+
+<li>
+<a href="../../index.html">Home</a>
+</li>
+
+<li>
               <a
                 href="../units/btec-level-3-unit-2.html#section-b"
                 data-role="breadcrumb-unit-link"
                 >Unit 2: Computer Systems</a
               >
-            </li>
-            <li aria-current="page">Registers and their functions</li>
-          </ol>
+</li>
+
+<li aria-current="page">
+Registers and their functions
+</li>
+
+</ol>
         </nav>
 
-        <div class="lesson-header-row">
-          <div>
-            <h1>Registers and their functions</h1>
-            <p class="lesson-hero-text">
-              Learn what CPU registers are, why they are so fast, and how
-              general purpose and special purpose registers support the
-              instruction cycle and overall processor performance.
-            </p>
-            <p class="lesson-hero-support">
+<div class="lesson-header-row">
+
+<div>
+
+<h1>
+Registers and their functions
+</h1>
+
+<p class="lesson-hero-text">
+See how CPU registers hold addresses, instructions and values. Trace a fetch, an addition and a memory write.
+</p>
+
+<p class="lesson-hero-support">
               In the current lesson context, this sits inside
               <span data-role="context-label"
                 >BTEC Level 3 Computing Unit 2</span
               >.
-            </p>
-          </div>
-        </div>
+</p>
 
-        <div class="lesson-meta-grid">
-          <article class="lesson-meta-card">
+</div>
+
+</div>
+
+<div class="lesson-meta-grid">
+
+<article class="lesson-meta-card">
             <strong>Unit area</strong>
             <span>B3 Registers and register handling</span>
-          </article>
-          <article class="lesson-meta-card">
-            <strong>Main focus</strong>
-            <span>General purpose and special purpose CPU registers</span>
-          </article>
-        </div>
+</article>
 
-        <div class="lesson-hero-actions">
+<article class="lesson-meta-card">
+            <strong>Main focus</strong><span>Register functions, data transfers and performance</span>
+</article>
+
+</div>
+
+<div class="lesson-hero-actions">
           <a class="primary-link" href="../../index.html"
             >Back to home search</a
           >
@@ -102,1030 +122,2647 @@
           >
             Teacher slides
           </button>
-        </div>
+</div>
       </header>
 
-      <noscript>
-        <p class="panel lesson-sequence">
-          Interactive quiz scoring, teacher slides, and the register inspector
-          need JavaScript, but the lesson notes still work without it.
-        </p>
-      </noscript>
+<noscript>
+<p class="panel lesson-sequence">
+Quiz scoring and Teacher Slides need JavaScript. All explanations and walkthrough steps are available below.
+</p>
+</noscript>
 
-      <div class="lesson-layout">
+<div class="lesson-layout">
         <aside class="lesson-sidebar panel">
-          <p class="eyebrow">Jump To</p>
+<p class="eyebrow">
+Jump To
+</p>
           <nav class="section-nav" aria-label="Lesson sections">
-            <a href="#overview" data-section-link>Overview</a>
-            <a href="#registers" data-section-link>Registers</a>
-            <a href="#special-registers" data-section-link>Special registers</a>
-            <a href="#register-inspector" data-section-link>Register inspector</a>
-            <a href="#compare" data-section-link>Compare and choose</a>
-            <a href="#mistakes" data-section-link>Common mistakes</a>
-            <a href="#quiz" data-section-link>Quick quiz</a>
-            <a href="#exam-practice" data-section-link>Exam-style practice</a>
-          </nav>
+<a href="#overview" data-section-link>The task</a>
+<a href="#registers" data-section-link>What is a register?</a>
+<a href="#special-registers" data-section-link>PC, MAR, MDR and IR</a>
+<a href="#fetch-trace" data-section-link>Fetch walkthrough</a>
+<a href="#accumulator" data-section-link>Accumulator</a>
+<a href="#add-trace" data-section-link>Addition walkthrough</a>
+<a href="#store-trace" data-section-link>Store walkthrough</a>
+<a href="#general-purpose" data-section-link>General purpose registers</a>
+<a href="#performance" data-section-link>Performance</a>
+<a href="#register-inspector" data-section-link>Reference table</a>
+<a href="#compare" data-section-link>Register practice</a>
+<a href="#quiz" data-section-link>Quick quiz</a>
+<a href="#exam-practice" data-section-link>Written practice</a>
+</nav>
         </aside>
-
         <main class="lesson-main" data-role="lesson-main">
-          <section
-            id="overview"
-            class="lesson-section lesson-section--overview panel"
-            data-lesson-section
-          >
-            <p class="eyebrow">Overview</p>
-            <h2>What you should know by the end of this lesson</h2>
-            <p class="lesson-section-copy">
-              Registers are very small, very fast storage locations inside the
-              CPU. Exam questions often test whether you can name the correct
-              register, explain what information it holds, and connect that
-              function to the instruction cycle or overall CPU performance.
-            </p>
+<template data-teacher-opener>
+<h2>
+Registers and their functions
+</h2>
+<p>
+Where does the CPU keep the information it needs?
+</p>
+<ul>
+<li>
+Explain each register’s role.
+</li>
+<li>
+Trace instruction and data transfers.
+</li>
+<li>
+Link registers to CPU performance.
+</li>
+</ul>
+</template>
 
-            <div class="register-overview-map" aria-label="Registers overview">
-              <article class="register-map-card register-map-card--cpu">
-                <span
-                  class="register-map-icon register-map-icon--cpu"
-                  aria-hidden="true"
-                ></span>
-                <span class="register-badge">Inside CPU</span>
-                <h3>Registers</h3>
-                <p>
-                  Tiny storage locations close to the control unit and ALU, used
-                  for active instructions, addresses, and values.
-                </p>
-              </article>
-              <article class="register-map-card register-map-card--memory">
-                <span
-                  class="register-map-icon register-map-icon--memory"
-                  aria-hidden="true"
-                ></span>
-                <span class="register-badge">Bridge</span>
-                <h3>Memory access</h3>
-                <p>
-                  The MAR and MDR help the CPU send addresses to memory and
-                  receive or write data.
-                </p>
-              </article>
-              <article class="register-map-card register-map-card--work">
-                <span
-                  class="register-map-icon register-map-icon--work"
-                  aria-hidden="true"
-                ></span>
-                <span class="register-badge">Working values</span>
-                <h3>Fast processing</h3>
-                <p>
-                  The accumulator and general purpose registers keep temporary
-                  values ready for immediate CPU use.
-                </p>
-              </article>
-            </div>
+<section id="overview" class="lesson-section panel" data-lesson-section>
 
-            <div class="lesson-intro-grid">
-              <article class="lesson-card">
-                <h3>Learning goals</h3>
-                <ul class="lesson-list">
-                  <li>
-                    Define a register and explain why it is faster than main
-                    memory.
-                  </li>
-                  <li>Describe the role of general purpose registers.</li>
-                  <li>Name the key special registers used in Unit 2.</li>
-                  <li>
-                    Explain how register use supports processor performance.
-                  </li>
-                </ul>
-              </article>
+<p class="eyebrow">
+The same program
+</p>
 
-              <article class="lesson-card">
-                <h3>Quick memory hooks</h3>
-                <ul class="memory-list">
-                  <li>
-                    <strong>Register:</strong> tiny, fast storage inside the
-                    CPU.
-                  </li>
-                  <li><strong>MAR:</strong> memory address to visit.</li>
-                  <li><strong>MDR:</strong> data being transferred.</li>
-                  <li><strong>PC:</strong> address of the next instruction.</li>
-                </ul>
-              </article>
+<h2>
+What must the CPU keep track of?
+</h2>
 
-              <article class="lesson-card">
-                <h3>Where they appear</h3>
-                <p>
-                  Registers matter whenever the CPU fetches, decodes, executes,
-                  stores temporary values, or communicates with main memory.
-                </p>
-              </article>
-            </div>
-          </section>
+<p>
+Our program loads 5, adds 3, then stores 8. As it runs, the CPU must keep several different items ready.
+</p>
 
-          <section
-            id="registers"
-            class="lesson-section lesson-section--registers panel"
-            data-lesson-section
-          >
-            <p class="eyebrow">Register Basics</p>
-            <h2>Registers give the CPU fast working storage</h2>
-            <p class="lesson-section-copy">
-              A register is a storage location inside the CPU itself. Because
-              registers are built into the processor, they can be accessed much
-              faster than RAM. That speed matters because the CPU is constantly
-              reading instructions, holding temporary values, and moving data.
-            </p>
+<div class="cpu-three">
+<div class="cpu-token cpu-token--instruction">
+<span>What to do now</span><strong>ADD 13</strong>
+</div>
+<div class="cpu-token cpu-token--address">
+<span>Where to go next</span><strong>202</strong>
+</div>
+<div class="cpu-token cpu-token--data">
+<span>Value in use</span><strong>5</strong>
+</div>
+</div>
+<p class="cpu-key">
+Different registers keep these items separate.
+</p>
 
-            <div class="register-speed-visual" aria-label="CPU storage speed">
-              <article class="speed-node speed-node--registers">
-                <span class="register-badge">Fastest</span>
-                <strong>Registers</strong>
-                <span>Inside the CPU, used for active work.</span>
-              </article>
-              <span class="speed-arrow" aria-hidden="true">then</span>
-              <article class="speed-node speed-node--cache">
-                <span class="register-badge">Fast</span>
-                <strong>Cache</strong>
-                <span>Small memory close to the CPU.</span>
-              </article>
-              <span class="speed-arrow" aria-hidden="true">then</span>
-              <article class="speed-node speed-node--ram">
-                <span class="register-badge">Slower</span>
-                <strong>RAM</strong>
-                <span>Main memory, larger but further away.</span>
-              </article>
-            </div>
+<p>
+Use the <a href="instruction-cycle.html?context=btec-level-3-unit-2">instruction cycle lesson</a> to review fetch, decode and execute.
+</p>
 
-            <div class="example-strip" aria-label="Register features">
-              <span class="example-chip"
-                ><strong>Small</strong> hold only a limited amount of data</span
-              >
-              <span class="example-chip"
-                ><strong>Fast</strong> quicker than accessing main memory</span
-              >
-              <span class="example-chip"
-                ><strong>Temporary</strong> used while processing is
-                happening</span
-              >
-            </div>
+</section>
 
-            <div class="register-family-board" aria-label="Register families">
-              <article class="register-family-card register-family-card--general">
-                <h3>General purpose registers</h3>
-                <p>
-                  Flexible temporary storage for values a program is actively
-                  using, such as operands or intermediate results.
-                </p>
-                <span class="family-tag">Flexible role</span>
-              </article>
-              <article class="register-family-card register-family-card--special">
-                <h3>Special purpose registers</h3>
-                <p>
-                  Fixed-purpose storage for specific CPU jobs, such as holding
-                  the next instruction address or data moving to memory.
-                </p>
-                <span class="family-tag">Precise role</span>
-              </article>
-            </div>
+<section id="registers" class="lesson-section panel" data-lesson-section>
 
-            <div class="term-grid">
-              <article class="term-card">
-                <strong>Why they matter</strong>
-                <span>
-                  The CPU needs immediate access to important values without
-                  waiting for slower memory.
-                </span>
-              </article>
-              <article class="term-card">
-                <strong>General purpose registers</strong>
-                <span>
-                  Hold temporary data and intermediate values while a program is
-                  running.
-                </span>
-              </article>
-              <article class="term-card">
-                <strong>Special purpose registers</strong>
-                <span>
-                  Hold very specific information such as addresses,
-                  instructions, or transferred data.
-                </span>
-              </article>
-              <article class="term-card">
-                <strong>Performance link</strong>
-                <span>
-                  Fast register access reduces how often the CPU must pause for
-                  slower memory operations.
-                </span>
-              </article>
-            </div>
+<p class="eyebrow">
+Working storage
+</p>
 
-            <article class="lesson-card">
-              <h3>General purpose registers</h3>
-              <p>
-                A general purpose register can hold temporary values that the
-                CPU is currently using. For example, it may store part of a
-                calculation result, a copied value, or data needed for the next
-                processing step.
-              </p>
-              <p>
-                In exam answers, the key point is flexibility: a general purpose
-                register is not tied to one single task like the MAR or program
-                counter.
-              </p>
-            </article>
-          </section>
+<h2>
+A register holds a small amount of information
+</h2>
 
-          <section
-            id="special-registers"
-            class="lesson-section lesson-section--special-registers panel"
-            data-lesson-section
-          >
-            <p class="eyebrow">Special Registers</p>
-            <h2>Each special register has a precise job</h2>
-            <p class="lesson-section-copy">
-              Pearson Unit 2 expects you to recognise the accumulator,
-              instruction register, memory address register, memory data
-              register, and program counter. Strong answers explain what each
-              one holds, not just its name.
-            </p>
+<p>
+Registers are very fast storage locations inside the CPU. They hold the information needed for current work.
+</p>
 
-            <div class="register-path-visual" aria-label="Register data path">
-              <article class="register-path-node register-path-node--pc">
-                <span class="register-badge">PC</span>
-                <strong>200</strong>
-                <span>Next instruction address</span>
-              </article>
-              <span class="register-path-arrow" aria-hidden="true">copy</span>
-              <article class="register-path-node register-path-node--mar">
-                <span class="register-badge">MAR</span>
-                <strong>200</strong>
-                <span>Address currently accessed</span>
-              </article>
-              <span class="register-path-arrow" aria-hidden="true">read</span>
-              <article class="register-path-node register-path-node--mdr">
-                <span class="register-badge">MDR</span>
-                <strong>LOAD 12</strong>
-                <span>Instruction or data moving from memory</span>
-              </article>
-              <span class="register-path-arrow" aria-hidden="true">store</span>
-              <article class="register-path-node register-path-node--ir">
-                <span class="register-badge">IR</span>
-                <strong>LOAD 12</strong>
-                <span>Current instruction to decode</span>
-              </article>
-            </div>
+<div class="cpu-inside">
+<h3>
+Inside the CPU
+</h3>
+<div class="cpu-three">
+<div class="cpu-token cpu-token--address">
+<span>Register</span><strong>One address</strong>
+</div>
+<div class="cpu-token cpu-token--instruction">
+<span>Register</span><strong>One instruction</strong>
+</div>
+<div class="cpu-token cpu-token--data">
+<span>Register</span><strong>One value</strong>
+</div>
+</div>
+</div>
+<p class="cpu-key">
+Registers have limited capacity. RAM holds the larger program and its data.
+</p>
 
-            <div class="alu-register-visual" aria-label="Accumulator and ALU">
-              <article class="alu-card">
-                <span class="register-badge">ALU</span>
-                <strong>5 + 3</strong>
-                <span>Arithmetic or logic operation</span>
-              </article>
-              <span class="register-path-arrow" aria-hidden="true">result</span>
-              <article class="alu-card alu-card--accumulator">
-                <span class="register-badge">ACC</span>
-                <strong>8</strong>
-                <span>Intermediate result held near the ALU</span>
-              </article>
-            </div>
+</section>
 
-            <div class="compare-table-wrap">
-              <table class="compare-table">
-                <thead>
-                  <tr>
-                    <th>Register</th>
-                    <th>Main function</th>
-                    <th>Typical exam wording</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td>Accumulator</td>
-                    <td>Stores intermediate arithmetic or logic results.</td>
-                    <td>Temporary result of a calculation</td>
-                  </tr>
-                  <tr>
-                    <td>Instruction Register</td>
-                    <td>
-                      Holds the current instruction while it is being decoded or
-                      executed.
-                    </td>
-                    <td>Current instruction</td>
-                  </tr>
-                  <tr>
-                    <td>Memory Address Register (MAR)</td>
-                    <td>
-                      Holds the address in memory that the CPU wants to access.
-                    </td>
-                    <td>Address to read from or write to</td>
-                  </tr>
-                  <tr>
-                    <td>Memory Data Register (MDR)</td>
-                    <td>Holds the data being transferred to or from memory.</td>
-                    <td>Data moving between CPU and memory</td>
-                  </tr>
-                  <tr>
-                    <td>Program Counter (PC)</td>
-                    <td>Holds the address of the next instruction to fetch.</td>
-                    <td>Address of next instruction</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
+<template data-teacher-divider>
+<h2>
+Follow one instruction
+</h2>
+<p>
+Start with the address. Then fetch its contents.
+</p>
+</template>
 
-            <div class="application-grid">
-              <article class="application-card">
-                <h3>During fetch</h3>
-                <p>
-                  The program counter gives the next instruction address, and
-                  the MAR uses that address to reach memory.
-                </p>
-              </article>
-              <article class="application-card">
-                <h3>During transfer</h3>
-                <p>
-                  The MDR carries the data or instruction that is moving between
-                  memory and the CPU.
-                </p>
-              </article>
-              <article class="application-card">
-                <h3>During processing</h3>
-                <p>
-                  The instruction register holds the current instruction while
-                  the accumulator or general purpose registers support the work.
-                </p>
-              </article>
-            </div>
+<section id="special-registers" class="lesson-section panel" data-lesson-section>
 
-            <article class="lesson-card">
-              <h3>Worked instruction-cycle example</h3>
-              <p>
-                Suppose the CPU is about to fetch the next instruction. The
-                <strong>program counter</strong> holds the address of that
-                instruction. The address is copied into the
-                <strong>MAR</strong>, memory is accessed, and the fetched
-                instruction moves back through the <strong>MDR</strong>. The
-                instruction is then placed in the
-                <strong>instruction register</strong> so the CPU can decode it.
-              </p>
-              <p>
-                If the instruction involves arithmetic, the
-                <strong>accumulator</strong> may then hold the intermediate
-                result while the calculation continues.
-              </p>
-            </article>
-          </section>
+<p class="eyebrow">
+Program counter · PC
+</p>
 
-          <section
-            id="register-inspector"
-            class="lesson-section lesson-section--simulation panel"
-            data-lesson-section
-          >
-            <p class="eyebrow">Interactive Inspector</p>
-            <h2>Pick a register and check what it actually holds</h2>
-            <p class="lesson-section-copy">
-              Use the inspector to practise the exact wording exam answers need:
-              register name, what it holds, when it is used, and the common
-              mistake to avoid.
-            </p>
+<h2>
+Keep the next instruction address
+</h2>
 
-            <div class="register-inspector" data-role="register-inspector">
-              <article class="inspector-panel inspector-panel--choices">
-                <h3>Choose a register</h3>
-                <div
-                  class="register-choice-grid"
-                  role="group"
-                  aria-label="Register choices"
-                >
-                  <button
-                    class="register-choice"
-                    type="button"
-                    data-register-choice="pc"
-                  >
-                    <strong>PC</strong>
-                    <span>Program counter</span>
-                  </button>
-                  <button
-                    class="register-choice"
-                    type="button"
-                    data-register-choice="mar"
-                  >
-                    <strong>MAR</strong>
-                    <span>Memory address register</span>
-                  </button>
-                  <button
-                    class="register-choice"
-                    type="button"
-                    data-register-choice="mdr"
-                  >
-                    <strong>MDR</strong>
-                    <span>Memory data register</span>
-                  </button>
-                  <button
-                    class="register-choice"
-                    type="button"
-                    data-register-choice="ir"
-                  >
-                    <strong>IR</strong>
-                    <span>Instruction register</span>
-                  </button>
-                  <button
-                    class="register-choice"
-                    type="button"
-                    data-register-choice="acc"
-                  >
-                    <strong>ACC</strong>
-                    <span>Accumulator</span>
-                  </button>
-                  <button
-                    class="register-choice"
-                    type="button"
-                    data-register-choice="gpr"
-                  >
-                    <strong>GPR</strong>
-                    <span>General purpose register</span>
-                  </button>
-                </div>
-              </article>
+<p>
+The PC holds the <strong>address of the next instruction to fetch</strong>.
+</p>
 
-              <article class="inspector-panel inspector-panel--result">
-                <div class="register-result-header">
-                  <span class="register-badge" data-role="register-kind">
-                    Special purpose
-                  </span>
-                  <h3 data-role="register-name">Program counter</h3>
-                </div>
-                <div class="register-detail-grid">
-                  <div class="register-detail-card">
-                    <strong>Holds</strong>
-                    <p data-role="register-holds">
-                      The address of the next instruction to fetch.
-                    </p>
-                  </div>
-                  <div class="register-detail-card">
-                    <strong>Used when</strong>
-                    <p data-role="register-use">
-                      The CPU begins the next fetch stage of the instruction
-                      cycle.
-                    </p>
-                  </div>
-                  <div class="register-detail-card">
-                    <strong>Example value</strong>
-                    <p data-role="register-example">200</p>
-                  </div>
-                  <div class="register-detail-card register-detail-card--trap">
-                    <strong>Watch out</strong>
-                    <p data-role="register-trap">
-                      The PC holds an address, not the instruction itself.
-                    </p>
-                  </div>
-                </div>
-              </article>
-            </div>
-          </section>
+<div class="cpu-flow">
+<div class="cpu-token cpu-token--address">
+<span>Program counter (PC)</span><strong>200</strong>
+</div>
+<div class="cpu-arrow">
+<b aria-hidden="true">→</b><span>Select next instruction</span>
+</div>
+<div class="cpu-token cpu-token--instruction">
+<span>Memory address 200</span><strong>LOAD 12</strong>
+</div>
+</div>
 
-          <section
-            id="compare"
-            class="lesson-section lesson-section--compare panel"
-            data-lesson-section
-          >
-            <p class="eyebrow">Comparison</p>
-            <h2>Choose the right register explanation for the question</h2>
-            <p class="lesson-section-copy">
-              The most common weakness in register questions is naming a
-              register without saying what it holds. A stronger answer explains
-              the type of information stored and where it fits in processing.
-            </p>
+<p class="cpu-key">
+The PC holds 200. It does not hold <code>LOAD 12</code>.
+</p>
 
-            <div class="compare-table-wrap">
-              <table class="compare-table">
-                <thead>
-                  <tr>
-                    <th>Question focus</th>
-                    <th>Best register answer</th>
-                    <th>Why it fits</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td>Next instruction address</td>
-                    <td>Program counter</td>
-                    <td>It stores where the CPU fetches from next.</td>
-                  </tr>
-                  <tr>
-                    <td>Address being accessed now</td>
-                    <td>MAR</td>
-                    <td>It points to the exact memory location in use.</td>
-                  </tr>
-                  <tr>
-                    <td>Data being transferred</td>
-                    <td>MDR</td>
-                    <td>It carries the data or instruction in transit.</td>
-                  </tr>
-                  <tr>
-                    <td>Instruction currently being decoded</td>
-                    <td>Instruction register</td>
-                    <td>It stores the current instruction inside the CPU.</td>
-                  </tr>
-                  <tr>
-                    <td>Temporary result of a calculation</td>
-                    <td>Accumulator or general purpose register</td>
-                    <td>It keeps a working value close to the ALU.</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
+</section>
 
-            <div class="lesson-intro-grid">
-              <article class="lesson-card">
-                <h3>Mention performance when...</h3>
-                <p>
-                  The question asks why registers matter or why CPUs can work so
-                  quickly on active data.
-                </p>
-              </article>
-              <article class="lesson-card">
-                <h3>Mention the instruction cycle when...</h3>
-                <p>
-                  The question asks how the CPU fetches, stores, or processes
-                  instructions and data.
-                </p>
-              </article>
-              <article class="lesson-card">
-                <h3>Exam reminder</h3>
-                <p>
-                  MAR means address, MDR means data. Those two are often tested
-                  together because students mix them up.
-                </p>
-              </article>
-            </div>
-          </section>
+<section id="mar" class="lesson-section panel" data-lesson-section>
 
-          <section
-            id="mistakes"
-            class="lesson-section lesson-section--mistakes panel"
-            data-lesson-section
-          >
-            <p class="eyebrow">Exam Traps</p>
-            <h2>Common mistakes students make with registers</h2>
-            <p class="lesson-section-copy">
-              Register questions are often easy to lose marks on because several
-              names sound similar. These are the mix-ups that come up most often
-              in written answers.
-            </p>
+<p class="eyebrow">
+Memory address register · MAR
+</p>
 
-            <div class="trap-grid">
-              <article class="trap-card">
-                <h3>Mixing up MAR and MDR</h3>
-                <p>
-                  Students often say both hold "memory stuff" without separating
-                  address from data.
-                </p>
-                <ul class="trap-list">
-                  <li>MAR holds the memory location.</li>
-                  <li>MDR holds the value moving to or from that location.</li>
-                </ul>
-                <p class="trap-fix">
-                  <strong>Fix:</strong> Use the exact words
-                  <code>address</code> and <code>data</code> in your answer.
-                </p>
-              </article>
+<h2>
+Choose the memory location to access
+</h2>
 
-              <article class="trap-card">
-                <h3>
-                  Confusing the program counter with the current instruction
-                </h3>
-                <p>
-                  The program counter does not store the whole instruction. It
-                  stores where the next instruction is located.
-                </p>
-                <ul class="trap-list">
-                  <li>PC holds the next instruction address.</li>
-                  <li>Instruction register holds the current instruction.</li>
-                </ul>
-                <p class="trap-fix">
-                  <strong>Fix:</strong> Link the PC to fetching and the
-                  instruction register to decoding or execution.
-                </p>
-              </article>
+<p>
+The MAR holds the address for a memory read or write. During fetch, the CPU copies the address from the PC into the MAR.
+</p>
 
-              <article class="trap-card">
-                <h3>Forgetting why registers improve performance</h3>
-                <p>
-                  Some answers list register names correctly but never explain
-                  why the CPU uses them.
-                </p>
-                <ul class="trap-list">
-                  <li>Registers are inside the CPU and very fast to access.</li>
-                  <li>They reduce constant trips to slower main memory.</li>
-                </ul>
-                <p class="trap-fix">
-                  <strong>Fix:</strong> Add one sentence about speed or reduced
-                  memory access when the question allows it.
-                </p>
-              </article>
-            </div>
-          </section>
+<div class="cpu-flow">
+<div class="cpu-token cpu-token--address">
+<span>Memory address register (MAR)</span><strong>200</strong>
+</div>
+<div class="cpu-arrow">
+<b aria-hidden="true">→</b><span>Address to read</span>
+</div>
+<div class="cpu-token cpu-token--address">
+<span>Memory location</span><strong>200</strong><small>Contains LOAD 12</small>
+</div>
+</div>
 
-          <section
-            id="quiz"
-            class="lesson-section lesson-section--quiz panel"
-            data-lesson-section
-          >
-            <p class="eyebrow">Quiz</p>
-            <h2>Check your understanding</h2>
-            <p class="quiz-intro">
-              Answer all five questions, then check your score. Your choices and
-              best score save in this browser so you can revisit the lesson
-              later.
-            </p>
+<p class="cpu-key">
+MAR = where to read or write.
+</p>
 
-            <form id="lesson-quiz" class="quiz-form">
-              <fieldset
-                class="quiz-question"
-                data-question="q1"
-                data-answer="b"
-                data-success="Correct. Registers are very fast storage locations inside the CPU."
-                data-feedback="Registers are small, fast CPU storage locations used while processing is happening."
-              >
-                <legend>1. What is a register?</legend>
-                <ul class="quiz-answer-list">
-                  <li>
-                    <label class="quiz-answer">
-                      <input type="radio" name="q1" value="a" />
-                      <span>A permanent file on secondary storage</span>
-                    </label>
-                  </li>
-                  <li>
-                    <label class="quiz-answer">
-                      <input type="radio" name="q1" value="b" />
-                      <span>A small, fast storage location inside the CPU</span>
-                    </label>
-                  </li>
-                  <li>
-                    <label class="quiz-answer">
-                      <input type="radio" name="q1" value="c" />
-                      <span>A cable used to transfer data between devices</span>
-                    </label>
-                  </li>
-                </ul>
-                <p class="quiz-feedback-note" data-question-feedback></p>
-              </fieldset>
+</section>
 
-              <fieldset
-                class="quiz-question"
-                data-question="q2"
-                data-answer="a"
-                data-success="Correct. The program counter stores the address of the next instruction."
-                data-feedback="The program counter points to where the CPU should fetch the next instruction from."
-              >
-                <legend>
-                  2. Which register stores the address of the next instruction?
-                </legend>
-                <ul class="quiz-answer-list">
-                  <li>
-                    <label class="quiz-answer">
-                      <input type="radio" name="q2" value="a" />
-                      <span>Program counter</span>
-                    </label>
-                  </li>
-                  <li>
-                    <label class="quiz-answer">
-                      <input type="radio" name="q2" value="b" />
-                      <span>Memory data register</span>
-                    </label>
-                  </li>
-                  <li>
-                    <label class="quiz-answer">
-                      <input type="radio" name="q2" value="c" />
-                      <span>Accumulator</span>
-                    </label>
-                  </li>
-                </ul>
-                <p class="quiz-feedback-note" data-question-feedback></p>
-              </fieldset>
+<section id="mdr" class="lesson-section panel" data-lesson-section>
 
-              <fieldset
-                class="quiz-question"
-                data-question="q3"
-                data-answer="c"
-                data-success="Correct. The MAR stores the memory address being accessed."
-                data-feedback="MAR stands for memory address register, so it holds the address rather than the data itself."
-              >
-                <legend>3. What does the MAR hold?</legend>
-                <ul class="quiz-answer-list">
-                  <li>
-                    <label class="quiz-answer">
-                      <input type="radio" name="q3" value="a" />
-                      <span>The current instruction being decoded</span>
-                    </label>
-                  </li>
-                  <li>
-                    <label class="quiz-answer">
-                      <input type="radio" name="q3" value="b" />
-                      <span>The data being transferred to memory</span>
-                    </label>
-                  </li>
-                  <li>
-                    <label class="quiz-answer">
-                      <input type="radio" name="q3" value="c" />
-                      <span
-                        >The address in memory to read from or write to</span
-                      >
-                    </label>
-                  </li>
-                </ul>
-                <p class="quiz-feedback-note" data-question-feedback></p>
-              </fieldset>
+<p class="eyebrow">
+Memory data register · MDR
+</p>
 
-              <fieldset
-                class="quiz-question"
-                data-question="q4"
-                data-answer="b"
-                data-success="Correct. The accumulator commonly stores intermediate calculation results."
-                data-feedback="The accumulator is closely linked to arithmetic and logic work inside the CPU."
-              >
-                <legend>
-                  4. Which register is most closely linked to holding an
-                  intermediate calculation result?
-                </legend>
-                <ul class="quiz-answer-list">
-                  <li>
-                    <label class="quiz-answer">
-                      <input type="radio" name="q4" value="a" />
-                      <span>Program counter</span>
-                    </label>
-                  </li>
-                  <li>
-                    <label class="quiz-answer">
-                      <input type="radio" name="q4" value="b" />
-                      <span>Accumulator</span>
-                    </label>
-                  </li>
-                  <li>
-                    <label class="quiz-answer">
-                      <input type="radio" name="q4" value="c" />
-                      <span>Instruction register</span>
-                    </label>
-                  </li>
-                </ul>
-                <p class="quiz-feedback-note" data-question-feedback></p>
-              </fieldset>
+<h2>
+Hold the value transferred to or from memory
+</h2>
 
-              <fieldset
-                class="quiz-question"
-                data-question="q5"
-                data-answer="a"
-                data-success="Correct. Registers help performance because they are fast and reduce repeated access to slower memory."
-                data-feedback="The strongest performance explanation links register speed to fewer slower memory accesses."
-              >
-                <legend>5. Why do registers help CPU performance?</legend>
-                <ul class="quiz-answer-list">
-                  <li>
-                    <label class="quiz-answer">
-                      <input type="radio" name="q5" value="a" />
-                      <span
-                        >They give the CPU fast access to active values without
-                        always using slower main memory</span
-                      >
-                    </label>
-                  </li>
-                  <li>
-                    <label class="quiz-answer">
-                      <input type="radio" name="q5" value="b" />
-                      <span>They replace the need for RAM completely</span>
-                    </label>
-                  </li>
-                  <li>
-                    <label class="quiz-answer">
-                      <input type="radio" name="q5" value="c" />
-                      <span
-                        >They permanently store all program files inside the
-                        CPU</span
-                      >
-                    </label>
-                  </li>
-                </ul>
-                <p class="quiz-feedback-note" data-question-feedback></p>
-              </fieldset>
+<p>
+When memory is read, the returned contents enter the MDR. Those contents can be an instruction or a data value.
+</p>
 
-              <div class="quiz-actions">
-                <button class="primary-link" type="submit">Check score</button>
-                <button
-                  class="lesson-secondary-action"
-                  type="button"
-                  data-action="reset-quiz"
-                >
-                  Reset quiz
-                </button>
-              </div>
+<div class="cpu-flow">
+<div class="cpu-token cpu-token--instruction">
+<span>Memory address 200</span><strong>LOAD 12</strong>
+</div>
+<div class="cpu-arrow">
+<b aria-hidden="true">→</b><span>Read contents</span>
+</div>
+<div class="cpu-token cpu-token--instruction">
+<span>MDR</span><strong>LOAD 12</strong>
+</div>
+</div>
 
-              <p class="quiz-result" data-role="quiz-result" aria-live="polite">
-                Your answers save automatically on this device once you start.
-              </p>
-            </form>
-          </section>
+<p class="cpu-key">
+MDR = what is being transferred. It also holds data sent to memory during a write.
+</p>
 
-          <section
-            id="exam-practice"
-            class="lesson-section lesson-section--exam-practice panel"
-            data-lesson-section
-          >
-            <p class="eyebrow">Exam-Style Practice</p>
-            <h2>Try longer answers like the ones used in written papers</h2>
-            <p class="lesson-section-copy">
-              These questions need fuller explanations than the quick quiz. Type
-              your answers straight into the page, then compare your ideas with
-              the answer guide.
-            </p>
-            <p class="exam-response-note">
-              Draft answers save automatically in this browser.
-            </p>
+</section>
 
-            <div class="exam-grid">
-              <article class="exam-card">
-                <div class="exam-meta">
-                  <span class="exam-pill">4 marks</span>
-                  <span class="exam-pill">Explain</span>
-                </div>
-                <h3>Question 1</h3>
-                <p>
-                  Explain the different roles of the MAR and MDR when the CPU
-                  fetches data from main memory.
-                </p>
-                <div class="exam-response-wrap">
-                  <label class="exam-response-label" for="exam-response-1">
-                    Your answer
-                  </label>
-                  <textarea
-                    id="exam-response-1"
-                    class="exam-response"
-                    data-exam-response="question-1"
-                    placeholder="Write a short exam-style explanation here."
-                  ></textarea>
-                </div>
-                <details class="exam-guidance">
-                  <summary>Show answer guide</summary>
-                  <div class="exam-guidance-body">
-                    <p>A strong answer clearly separates address from data.</p>
-                    <ul class="exam-points">
-                      <li>
-                        The MAR stores the memory address that the CPU wants to
-                        access.
-                      </li>
-                      <li>Main memory is read using that address.</li>
-                      <li>
-                        The MDR stores the data that is returned from memory.
-                      </li>
-                      <li>
-                        So the MAR points to the location, while the MDR carries
-                        the value.
-                      </li>
-                    </ul>
-                  </div>
-                </details>
-              </article>
+<section id="ir" class="lesson-section panel" data-lesson-section>
 
-              <article class="exam-card">
-                <div class="exam-meta">
-                  <span class="exam-pill">5 marks</span>
-                  <span class="exam-pill">Explain and justify</span>
-                </div>
-                <h3>Question 2</h3>
-                <p>
-                  Explain why registers are important for CPU performance, using
-                  at least one general purpose register and one special purpose
-                  register in your answer.
-                </p>
-                <div class="exam-response-wrap">
-                  <label class="exam-response-label" for="exam-response-2">
-                    Your answer
-                  </label>
-                  <textarea
-                    id="exam-response-2"
-                    class="exam-response"
-                    data-exam-response="question-2"
-                    placeholder="Explain the performance link clearly and use register examples."
-                  ></textarea>
-                </div>
-                <details class="exam-guidance">
-                  <summary>Show answer guide</summary>
-                  <div class="exam-guidance-body">
-                    <p>
-                      The best answers link register function to speed and CPU
-                      workflow.
-                    </p>
-                    <ul class="exam-points">
-                      <li>
-                        Registers are inside the CPU, so they are much faster to
-                        access than RAM.
-                      </li>
-                      <li>
-                        A general purpose register can keep a temporary working
-                        value ready for immediate use.
-                      </li>
-                      <li>
-                        A special register such as the PC, MAR, or MDR supports
-                        fast instruction and data movement.
-                      </li>
-                      <li>
-                        This reduces delays caused by repeatedly accessing
-                        slower main memory.
-                      </li>
-                      <li>
-                        Faster access to active values helps the CPU complete
-                        the instruction cycle more efficiently.
-                      </li>
-                    </ul>
-                  </div>
-                </details>
-              </article>
-            </div>
-          </section>
-        </main>
+<p class="eyebrow">
+Instruction register · IR
+</p>
 
+<h2>
+Keep the current instruction
+</h2>
+
+<p>
+The fetched instruction is copied from the MDR into the instruction register. The control unit decodes the instruction held here.
+</p>
+
+<div class="cpu-flow">
+<div class="cpu-token cpu-token--instruction">
+<span>MDR</span><strong>LOAD 12</strong>
+</div>
+<div class="cpu-arrow">
+<b aria-hidden="true">→</b><span>Copy instruction</span>
+</div>
+<div class="cpu-token cpu-token--instruction">
+<span>IR</span><strong>LOAD 12</strong><small>Current instruction</small>
+</div>
+</div>
+
+<p class="cpu-key">
+The IR keeps the instruction while the MDR is used for later data transfers.
+</p>
+
+</section>
+
+<section id="fetch-trace" class="lesson-section panel" data-lesson-section>
+
+<p class="eyebrow">
+Fetch walkthrough
+</p>
+
+<h2>
+Follow one transfer at a time
+</h2>
+
+<p>
+Start with PC = 200. Predict the next register value before you step forward.
+</p>
+
+<div class="cpu-walkthrough" id="fetch-walkthrough" data-lesson-walkthrough data-no-slide-advance>
+
+<div data-walkthrough-step="Ready to fetch">
+
+<div class="cpu-trace-board">
+<div class="cpu-inside">
+<h3>
+Inside the CPU
+</h3>
+<div class="cpu-register-bank">
+<div class="cpu-register is-active">
+<span>PC <small>Next instruction address</small></span><strong>200</strong>
+</div>
+<div class="cpu-register">
+<span>MAR <small>Memory address to access</small></span><strong>—</strong>
+</div>
+<div class="cpu-register">
+<span>MDR <small>Value transferred</small></span><strong>—</strong>
+</div>
+<div class="cpu-register">
+<span>IR <small>Current instruction</small></span><strong>—</strong>
+</div>
+</div>
+</div>
+<div>
+<table class="cpu-memory">
+<caption>
+Main memory (RAM)
+</caption>
+<thead>
+<tr>
+<th scope="col">
+Address
+</th>
+<th scope="col">
+Contents
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">
+200
+</th>
+<td>
+<strong>LOAD 12</strong>
+</td>
+</tr>
+<tr>
+<th scope="row">
+201
+</th>
+<td>
+<strong>ADD 13</strong>
+</td>
+</tr>
+<tr>
+<th scope="row">
+202
+</th>
+<td>
+<strong>STORE 14</strong>
+</td>
+</tr>
+<tr>
+<th scope="row">
+12
+</th>
+<td>
+<strong>5</strong>
+</td>
+</tr>
+<tr>
+<th scope="row">
+13
+</th>
+<td>
+<strong>3</strong>
+</td>
+</tr>
+<tr>
+<th scope="row">
+14
+</th>
+<td>
+<strong>Not set</strong>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="cpu-transfer">
+PC = 200 identifies the next instruction. A dash means no relevant value is shown.
+</p>
+
+</div>
+
+<div data-walkthrough-step="Copy the address">
+
+<div class="cpu-trace-board">
+<div class="cpu-inside">
+<h3>
+Inside the CPU
+</h3>
+<div class="cpu-register-bank">
+<div class="cpu-register is-active">
+<span>PC <small>Next instruction address</small></span><strong>200</strong>
+</div>
+<div class="cpu-register is-active">
+<span>MAR <small>Memory address to access</small></span><strong>200</strong>
+</div>
+<div class="cpu-register">
+<span>MDR <small>Value transferred</small></span><strong>—</strong>
+</div>
+<div class="cpu-register">
+<span>IR <small>Current instruction</small></span><strong>—</strong>
+</div>
+</div>
+</div>
+<div>
+<table class="cpu-memory">
+<caption>
+Main memory (RAM)
+</caption>
+<thead>
+<tr>
+<th scope="col">
+Address
+</th>
+<th scope="col">
+Contents
+</th>
+</tr>
+</thead>
+<tbody>
+<tr class="is-active">
+<th scope="row">
+200
+</th>
+<td>
+<strong>LOAD 12</strong><small>Read</small>
+</td>
+</tr>
+<tr>
+<th scope="row">
+201
+</th>
+<td>
+<strong>ADD 13</strong>
+</td>
+</tr>
+<tr>
+<th scope="row">
+202
+</th>
+<td>
+<strong>STORE 14</strong>
+</td>
+</tr>
+<tr>
+<th scope="row">
+12
+</th>
+<td>
+<strong>5</strong>
+</td>
+</tr>
+<tr>
+<th scope="row">
+13
+</th>
+<td>
+<strong>3</strong>
+</td>
+</tr>
+<tr>
+<th scope="row">
+14
+</th>
+<td>
+<strong>Not set</strong>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="cpu-transfer">
+PC → MAR: copy address 200. The PC still holds 200.
+</p>
+
+</div>
+
+<div data-walkthrough-step="Read the instruction">
+
+<div class="cpu-trace-board">
+<div class="cpu-inside">
+<h3>
+Inside the CPU
+</h3>
+<div class="cpu-register-bank">
+<div class="cpu-register">
+<span>PC <small>Next instruction address</small></span><strong>200</strong>
+</div>
+<div class="cpu-register is-active">
+<span>MAR <small>Memory address to access</small></span><strong>200</strong>
+</div>
+<div class="cpu-register is-active">
+<span>MDR <small>Value transferred</small></span><strong>LOAD 12</strong>
+</div>
+<div class="cpu-register">
+<span>IR <small>Current instruction</small></span><strong>—</strong>
+</div>
+</div>
+</div>
+<div>
+<table class="cpu-memory">
+<caption>
+Main memory (RAM)
+</caption>
+<thead>
+<tr>
+<th scope="col">
+Address
+</th>
+<th scope="col">
+Contents
+</th>
+</tr>
+</thead>
+<tbody>
+<tr class="is-active">
+<th scope="row">
+200
+</th>
+<td>
+<strong>LOAD 12</strong><small>Read</small>
+</td>
+</tr>
+<tr>
+<th scope="row">
+201
+</th>
+<td>
+<strong>ADD 13</strong>
+</td>
+</tr>
+<tr>
+<th scope="row">
+202
+</th>
+<td>
+<strong>STORE 14</strong>
+</td>
+</tr>
+<tr>
+<th scope="row">
+12
+</th>
+<td>
+<strong>5</strong>
+</td>
+</tr>
+<tr>
+<th scope="row">
+13
+</th>
+<td>
+<strong>3</strong>
+</td>
+</tr>
+<tr>
+<th scope="row">
+14
+</th>
+<td>
+<strong>Not set</strong>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="cpu-transfer">
+Memory[200] → MDR: read LOAD 12 from memory. The instruction remains in memory.
+</p>
+
+</div>
+
+<div data-walkthrough-step="Keep the instruction">
+
+<div class="cpu-trace-board">
+<div class="cpu-inside">
+<h3>
+Inside the CPU
+</h3>
+<div class="cpu-register-bank">
+<div class="cpu-register">
+<span>PC <small>Next instruction address</small></span><strong>200</strong>
+</div>
+<div class="cpu-register">
+<span>MAR <small>Memory address to access</small></span><strong>200</strong>
+</div>
+<div class="cpu-register is-active">
+<span>MDR <small>Value transferred</small></span><strong>LOAD 12</strong>
+</div>
+<div class="cpu-register is-active">
+<span>IR <small>Current instruction</small></span><strong>LOAD 12</strong>
+</div>
+</div>
+</div>
+<div>
+<table class="cpu-memory">
+<caption>
+Main memory (RAM)
+</caption>
+<thead>
+<tr>
+<th scope="col">
+Address
+</th>
+<th scope="col">
+Contents
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">
+200
+</th>
+<td>
+<strong>LOAD 12</strong>
+</td>
+</tr>
+<tr>
+<th scope="row">
+201
+</th>
+<td>
+<strong>ADD 13</strong>
+</td>
+</tr>
+<tr>
+<th scope="row">
+202
+</th>
+<td>
+<strong>STORE 14</strong>
+</td>
+</tr>
+<tr>
+<th scope="row">
+12
+</th>
+<td>
+<strong>5</strong>
+</td>
+</tr>
+<tr>
+<th scope="row">
+13
+</th>
+<td>
+<strong>3</strong>
+</td>
+</tr>
+<tr>
+<th scope="row">
+14
+</th>
+<td>
+<strong>Not set</strong>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="cpu-transfer">
+MDR → IR: copy LOAD 12 into the instruction register, ready for decoding.
+</p>
+
+</div>
+
+<div data-walkthrough-step="Prepare the next address">
+
+<div class="cpu-trace-board">
+<div class="cpu-inside">
+<h3>
+Inside the CPU
+</h3>
+<div class="cpu-register-bank">
+<div class="cpu-register is-active">
+<span>PC <small>Next instruction address</small></span><strong>201</strong>
+</div>
+<div class="cpu-register">
+<span>MAR <small>Memory address to access</small></span><strong>200</strong>
+</div>
+<div class="cpu-register">
+<span>MDR <small>Value transferred</small></span><strong>LOAD 12</strong>
+</div>
+<div class="cpu-register">
+<span>IR <small>Current instruction</small></span><strong>LOAD 12</strong>
+</div>
+</div>
+</div>
+<div>
+<table class="cpu-memory">
+<caption>
+Main memory (RAM)
+</caption>
+<thead>
+<tr>
+<th scope="col">
+Address
+</th>
+<th scope="col">
+Contents
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">
+200
+</th>
+<td>
+<strong>LOAD 12</strong>
+</td>
+</tr>
+<tr>
+<th scope="row">
+201
+</th>
+<td>
+<strong>ADD 13</strong>
+</td>
+</tr>
+<tr>
+<th scope="row">
+202
+</th>
+<td>
+<strong>STORE 14</strong>
+</td>
+</tr>
+<tr>
+<th scope="row">
+12
+</th>
+<td>
+<strong>5</strong>
+</td>
+</tr>
+<tr>
+<th scope="row">
+13
+</th>
+<td>
+<strong>3</strong>
+</td>
+</tr>
+<tr>
+<th scope="row">
+14
+</th>
+<td>
+<strong>Not set</strong>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="cpu-transfer">
+PC ← 201: select the following instruction. IR still holds LOAD 12, which is the current instruction.
+</p>
+
+</div>
+
+<div data-walkthrough-controls hidden>
+<button type="button" class="lesson-secondary-action" data-walkthrough-prev>Previous step</button>
+<button type="button" class="primary-link" data-walkthrough-next>Next step</button>
+<button type="button" class="lesson-secondary-action" data-walkthrough-reset>Restart</button>
+<p data-walkthrough-status role="status" aria-live="polite" aria-atomic="true">
+</p>
+</div>
+</div>
+
+<p class="cpu-caption">
+This model uses one address per instruction. The PC advances during fetch; the exact order of internal operations can differ between CPUs. These steps are not clock timings.
+</p>
+
+</section>
+
+<template data-teacher-divider>
+<h2>
+Use the instruction
+</h2>
+<p>
+Keep a working value, then update or store it.
+</p>
+</template>
+
+<section id="accumulator" class="lesson-section panel" data-lesson-section>
+
+<p class="eyebrow">
+Accumulator · ACC
+</p>
+
+<h2>
+Keep the working result
+</h2>
+
+<p>
+In this simple CPU model, the accumulator holds a working value and the results from the ALU.
+</p>
+
+<div class="cpu-flow">
+<div class="cpu-token cpu-token--data">
+<span>ACC before ADD</span><strong>5</strong>
+</div>
+<div class="cpu-arrow">
+<b aria-hidden="true">→</b><span>ALU adds 3</span>
+</div>
+<div class="cpu-token cpu-token--data">
+<span>ACC after ADD</span><strong>8</strong>
+</div>
+</div>
+
+<p class="cpu-key">
+<code>LOAD 12</code> put 5 in ACC. <code>ADD 13</code> replaces it with 8.
+</p>
+
+<p class="cpu-caption">
+Other CPU designs can use general purpose registers for this work.
+</p>
+
+</section>
+
+<section id="add-trace" class="lesson-section panel" data-lesson-section>
+
+<p class="eyebrow">
+Execute an addition
+</p>
+
+<h2>
+The address and the value take different paths
+</h2>
+
+<p>
+The program has loaded 5 and fetched <code>ADD 13</code>. The PC now holds 202.
+</p>
+
+<div class="cpu-walkthrough" id="add-walkthrough" data-lesson-walkthrough data-no-slide-advance>
+
+<div data-walkthrough-step="Decode ADD 13">
+
+<div class="cpu-trace-board">
+<div class="cpu-inside">
+<h3>
+Inside the CPU
+</h3>
+<div class="cpu-register-bank">
+<div class="cpu-register">
+<span>PC <small>Next instruction address</small></span><strong>202</strong>
+</div>
+<div class="cpu-register">
+<span>MAR <small>Memory address to access</small></span><strong>201</strong>
+</div>
+<div class="cpu-register">
+<span>MDR <small>Value transferred</small></span><strong>ADD 13</strong>
+</div>
+<div class="cpu-register is-active">
+<span>IR <small>Current instruction</small></span><strong>ADD 13</strong>
+</div>
+<div class="cpu-register">
+<span>ACC <small>Working result</small></span><strong>5</strong>
+</div>
+</div>
+</div>
+<div>
+<table class="cpu-memory">
+<caption>
+Main memory (RAM)
+</caption>
+<thead>
+<tr>
+<th scope="col">
+Address
+</th>
+<th scope="col">
+Contents
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">
+200
+</th>
+<td>
+<strong>LOAD 12</strong>
+</td>
+</tr>
+<tr>
+<th scope="row">
+201
+</th>
+<td>
+<strong>ADD 13</strong>
+</td>
+</tr>
+<tr>
+<th scope="row">
+202
+</th>
+<td>
+<strong>STORE 14</strong>
+</td>
+</tr>
+<tr>
+<th scope="row">
+12
+</th>
+<td>
+<strong>5</strong>
+</td>
+</tr>
+<tr>
+<th scope="row">
+13
+</th>
+<td>
+<strong>3</strong>
+</td>
+</tr>
+<tr>
+<th scope="row">
+14
+</th>
+<td>
+<strong>Not set</strong>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="cpu-transfer">
+ADD 13 is already fetched. The control unit decodes IR: add the value at address 13 to ACC.
+</p>
+
+</div>
+
+<div data-walkthrough-step="Select the data address">
+
+<div class="cpu-trace-board">
+<div class="cpu-inside">
+<h3>
+Inside the CPU
+</h3>
+<div class="cpu-register-bank">
+<div class="cpu-register">
+<span>PC <small>Next instruction address</small></span><strong>202</strong>
+</div>
+<div class="cpu-register is-active">
+<span>MAR <small>Memory address to access</small></span><strong>13</strong>
+</div>
+<div class="cpu-register">
+<span>MDR <small>Value transferred</small></span><strong>ADD 13</strong>
+</div>
+<div class="cpu-register is-active">
+<span>IR <small>Current instruction</small></span><strong>ADD 13</strong>
+</div>
+<div class="cpu-register">
+<span>ACC <small>Working result</small></span><strong>5</strong>
+</div>
+</div>
+</div>
+<div>
+<table class="cpu-memory">
+<caption>
+Main memory (RAM)
+</caption>
+<thead>
+<tr>
+<th scope="col">
+Address
+</th>
+<th scope="col">
+Contents
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">
+200
+</th>
+<td>
+<strong>LOAD 12</strong>
+</td>
+</tr>
+<tr>
+<th scope="row">
+201
+</th>
+<td>
+<strong>ADD 13</strong>
+</td>
+</tr>
+<tr>
+<th scope="row">
+202
+</th>
+<td>
+<strong>STORE 14</strong>
+</td>
+</tr>
+<tr>
+<th scope="row">
+12
+</th>
+<td>
+<strong>5</strong>
+</td>
+</tr>
+<tr class="is-active">
+<th scope="row">
+13
+</th>
+<td>
+<strong>3</strong><small>Read</small>
+</td>
+</tr>
+<tr>
+<th scope="row">
+14
+</th>
+<td>
+<strong>Not set</strong>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="cpu-transfer">
+Operand address 13 → MAR. PC stays at 202; it still identifies the next instruction.
+</p>
+
+</div>
+
+<div data-walkthrough-step="Read the data">
+
+<div class="cpu-trace-board">
+<div class="cpu-inside">
+<h3>
+Inside the CPU
+</h3>
+<div class="cpu-register-bank">
+<div class="cpu-register">
+<span>PC <small>Next instruction address</small></span><strong>202</strong>
+</div>
+<div class="cpu-register is-active">
+<span>MAR <small>Memory address to access</small></span><strong>13</strong>
+</div>
+<div class="cpu-register is-active">
+<span>MDR <small>Value transferred</small></span><strong>3</strong>
+</div>
+<div class="cpu-register">
+<span>IR <small>Current instruction</small></span><strong>ADD 13</strong>
+</div>
+<div class="cpu-register">
+<span>ACC <small>Working result</small></span><strong>5</strong>
+</div>
+</div>
+</div>
+<div>
+<table class="cpu-memory">
+<caption>
+Main memory (RAM)
+</caption>
+<thead>
+<tr>
+<th scope="col">
+Address
+</th>
+<th scope="col">
+Contents
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">
+200
+</th>
+<td>
+<strong>LOAD 12</strong>
+</td>
+</tr>
+<tr>
+<th scope="row">
+201
+</th>
+<td>
+<strong>ADD 13</strong>
+</td>
+</tr>
+<tr>
+<th scope="row">
+202
+</th>
+<td>
+<strong>STORE 14</strong>
+</td>
+</tr>
+<tr>
+<th scope="row">
+12
+</th>
+<td>
+<strong>5</strong>
+</td>
+</tr>
+<tr class="is-active">
+<th scope="row">
+13
+</th>
+<td>
+<strong>3</strong><small>Read</small>
+</td>
+</tr>
+<tr>
+<th scope="row">
+14
+</th>
+<td>
+<strong>Not set</strong>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="cpu-transfer">
+Memory[13] → MDR: read 3. IR still holds ADD 13.
+</p>
+
+</div>
+
+<div data-walkthrough-step="Add the values">
+
+<div class="cpu-trace-board">
+<div class="cpu-inside">
+<h3>
+Inside the CPU
+</h3>
+<div class="cpu-register-bank">
+<div class="cpu-register">
+<span>PC <small>Next instruction address</small></span><strong>202</strong>
+</div>
+<div class="cpu-register">
+<span>MAR <small>Memory address to access</small></span><strong>13</strong>
+</div>
+<div class="cpu-register is-active">
+<span>MDR <small>Value transferred</small></span><strong>3</strong>
+</div>
+<div class="cpu-register">
+<span>IR <small>Current instruction</small></span><strong>ADD 13</strong>
+</div>
+<div class="cpu-register is-active">
+<span>ACC <small>Working result</small></span><strong>8</strong>
+</div>
+</div>
+<div class="cpu-alu">
+<span>ALU</span><strong>5 + 3 = 8</strong>
+</div>
+</div>
+<div>
+<table class="cpu-memory">
+<caption>
+Main memory (RAM)
+</caption>
+<thead>
+<tr>
+<th scope="col">
+Address
+</th>
+<th scope="col">
+Contents
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">
+200
+</th>
+<td>
+<strong>LOAD 12</strong>
+</td>
+</tr>
+<tr>
+<th scope="row">
+201
+</th>
+<td>
+<strong>ADD 13</strong>
+</td>
+</tr>
+<tr>
+<th scope="row">
+202
+</th>
+<td>
+<strong>STORE 14</strong>
+</td>
+</tr>
+<tr>
+<th scope="row">
+12
+</th>
+<td>
+<strong>5</strong>
+</td>
+</tr>
+<tr>
+<th scope="row">
+13
+</th>
+<td>
+<strong>3</strong>
+</td>
+</tr>
+<tr>
+<th scope="row">
+14
+</th>
+<td>
+<strong>Not set</strong>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="cpu-transfer">
+The ALU adds ACC (5) and MDR (3). The result 8 replaces the old ACC value.
+</p>
+
+</div>
+
+<div data-walkthrough-controls hidden>
+<button type="button" class="lesson-secondary-action" data-walkthrough-prev>Previous step</button>
+<button type="button" class="primary-link" data-walkthrough-next>Next step</button>
+<button type="button" class="lesson-secondary-action" data-walkthrough-reset>Restart</button>
+<p data-walkthrough-status role="status" aria-live="polite" aria-atomic="true">
+</p>
+</div>
+</div>
+
+</section>
+
+<section id="store-trace" class="lesson-section panel" data-lesson-section>
+
+<p class="eyebrow">
+Execute a store
+</p>
+
+<h2>
+Use MAR and MDR to write to memory
+</h2>
+
+<p>
+The addition is complete and <code>STORE 14</code> has been fetched. ACC holds 8.
+</p>
+
+<div class="cpu-walkthrough" id="store-walkthrough" data-lesson-walkthrough data-no-slide-advance>
+
+<div data-walkthrough-step="Decode STORE 14">
+
+<div class="cpu-trace-board">
+<div class="cpu-inside">
+<h3>
+Inside the CPU
+</h3>
+<div class="cpu-register-bank">
+<div class="cpu-register">
+<span>PC <small>Next instruction address</small></span><strong>203</strong>
+</div>
+<div class="cpu-register">
+<span>MAR <small>Memory address to access</small></span><strong>202</strong>
+</div>
+<div class="cpu-register">
+<span>MDR <small>Value transferred</small></span><strong>STORE 14</strong>
+</div>
+<div class="cpu-register is-active">
+<span>IR <small>Current instruction</small></span><strong>STORE 14</strong>
+</div>
+<div class="cpu-register">
+<span>ACC <small>Working result</small></span><strong>8</strong>
+</div>
+</div>
+</div>
+<div>
+<table class="cpu-memory">
+<caption>
+Main memory (RAM)
+</caption>
+<thead>
+<tr>
+<th scope="col">
+Address
+</th>
+<th scope="col">
+Contents
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">
+200
+</th>
+<td>
+<strong>LOAD 12</strong>
+</td>
+</tr>
+<tr>
+<th scope="row">
+201
+</th>
+<td>
+<strong>ADD 13</strong>
+</td>
+</tr>
+<tr>
+<th scope="row">
+202
+</th>
+<td>
+<strong>STORE 14</strong>
+</td>
+</tr>
+<tr>
+<th scope="row">
+12
+</th>
+<td>
+<strong>5</strong>
+</td>
+</tr>
+<tr>
+<th scope="row">
+13
+</th>
+<td>
+<strong>3</strong>
+</td>
+</tr>
+<tr>
+<th scope="row">
+14
+</th>
+<td>
+<strong>Not set</strong>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="cpu-transfer">
+STORE 14 is already fetched. The control unit decodes IR: copy ACC to memory address 14.
+</p>
+
+</div>
+
+<div data-walkthrough-step="Select the destination">
+
+<div class="cpu-trace-board">
+<div class="cpu-inside">
+<h3>
+Inside the CPU
+</h3>
+<div class="cpu-register-bank">
+<div class="cpu-register">
+<span>PC <small>Next instruction address</small></span><strong>203</strong>
+</div>
+<div class="cpu-register is-active">
+<span>MAR <small>Memory address to access</small></span><strong>14</strong>
+</div>
+<div class="cpu-register">
+<span>MDR <small>Value transferred</small></span><strong>STORE 14</strong>
+</div>
+<div class="cpu-register is-active">
+<span>IR <small>Current instruction</small></span><strong>STORE 14</strong>
+</div>
+<div class="cpu-register">
+<span>ACC <small>Working result</small></span><strong>8</strong>
+</div>
+</div>
+</div>
+<div>
+<table class="cpu-memory">
+<caption>
+Main memory (RAM)
+</caption>
+<thead>
+<tr>
+<th scope="col">
+Address
+</th>
+<th scope="col">
+Contents
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">
+200
+</th>
+<td>
+<strong>LOAD 12</strong>
+</td>
+</tr>
+<tr>
+<th scope="row">
+201
+</th>
+<td>
+<strong>ADD 13</strong>
+</td>
+</tr>
+<tr>
+<th scope="row">
+202
+</th>
+<td>
+<strong>STORE 14</strong>
+</td>
+</tr>
+<tr>
+<th scope="row">
+12
+</th>
+<td>
+<strong>5</strong>
+</td>
+</tr>
+<tr>
+<th scope="row">
+13
+</th>
+<td>
+<strong>3</strong>
+</td>
+</tr>
+<tr>
+<th scope="row">
+14
+</th>
+<td>
+<strong>Not set</strong>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="cpu-transfer">
+Operand address 14 → MAR: choose where the result will be written.
+</p>
+
+</div>
+
+<div data-walkthrough-step="Prepare the value">
+
+<div class="cpu-trace-board">
+<div class="cpu-inside">
+<h3>
+Inside the CPU
+</h3>
+<div class="cpu-register-bank">
+<div class="cpu-register">
+<span>PC <small>Next instruction address</small></span><strong>203</strong>
+</div>
+<div class="cpu-register">
+<span>MAR <small>Memory address to access</small></span><strong>14</strong>
+</div>
+<div class="cpu-register is-active">
+<span>MDR <small>Value transferred</small></span><strong>8</strong>
+</div>
+<div class="cpu-register">
+<span>IR <small>Current instruction</small></span><strong>STORE 14</strong>
+</div>
+<div class="cpu-register is-active">
+<span>ACC <small>Working result</small></span><strong>8</strong>
+</div>
+</div>
+</div>
+<div>
+<table class="cpu-memory">
+<caption>
+Main memory (RAM)
+</caption>
+<thead>
+<tr>
+<th scope="col">
+Address
+</th>
+<th scope="col">
+Contents
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">
+200
+</th>
+<td>
+<strong>LOAD 12</strong>
+</td>
+</tr>
+<tr>
+<th scope="row">
+201
+</th>
+<td>
+<strong>ADD 13</strong>
+</td>
+</tr>
+<tr>
+<th scope="row">
+202
+</th>
+<td>
+<strong>STORE 14</strong>
+</td>
+</tr>
+<tr>
+<th scope="row">
+12
+</th>
+<td>
+<strong>5</strong>
+</td>
+</tr>
+<tr>
+<th scope="row">
+13
+</th>
+<td>
+<strong>3</strong>
+</td>
+</tr>
+<tr>
+<th scope="row">
+14
+</th>
+<td>
+<strong>Not set</strong>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="cpu-transfer">
+ACC → MDR: copy the value 8. ACC still holds 8.
+</p>
+
+</div>
+
+<div data-walkthrough-step="Write the result">
+
+<div class="cpu-trace-board">
+<div class="cpu-inside">
+<h3>
+Inside the CPU
+</h3>
+<div class="cpu-register-bank">
+<div class="cpu-register">
+<span>PC <small>Next instruction address</small></span><strong>203</strong>
+</div>
+<div class="cpu-register is-active">
+<span>MAR <small>Memory address to access</small></span><strong>14</strong>
+</div>
+<div class="cpu-register is-active">
+<span>MDR <small>Value transferred</small></span><strong>8</strong>
+</div>
+<div class="cpu-register">
+<span>IR <small>Current instruction</small></span><strong>STORE 14</strong>
+</div>
+<div class="cpu-register">
+<span>ACC <small>Working result</small></span><strong>8</strong>
+</div>
+</div>
+</div>
+<div>
+<table class="cpu-memory">
+<caption>
+Main memory (RAM)
+</caption>
+<thead>
+<tr>
+<th scope="col">
+Address
+</th>
+<th scope="col">
+Contents
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">
+200
+</th>
+<td>
+<strong>LOAD 12</strong>
+</td>
+</tr>
+<tr>
+<th scope="row">
+201
+</th>
+<td>
+<strong>ADD 13</strong>
+</td>
+</tr>
+<tr>
+<th scope="row">
+202
+</th>
+<td>
+<strong>STORE 14</strong>
+</td>
+</tr>
+<tr>
+<th scope="row">
+12
+</th>
+<td>
+<strong>5</strong>
+</td>
+</tr>
+<tr>
+<th scope="row">
+13
+</th>
+<td>
+<strong>3</strong>
+</td>
+</tr>
+<tr class="is-active">
+<th scope="row">
+14
+</th>
+<td>
+<strong>8</strong><small>Write</small>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="cpu-transfer">
+MDR → Memory[MAR]: write 8 to address 14. The three-instruction example is complete.
+</p>
+
+</div>
+
+<div data-walkthrough-controls hidden>
+<button type="button" class="lesson-secondary-action" data-walkthrough-prev>Previous step</button>
+<button type="button" class="primary-link" data-walkthrough-next>Next step</button>
+<button type="button" class="lesson-secondary-action" data-walkthrough-reset>Restart</button>
+<p data-walkthrough-status role="status" aria-live="polite" aria-atomic="true">
+</p>
+</div>
+</div>
+
+</section>
+
+<section id="pc-branch" class="lesson-section panel" data-lesson-section>
+
+<p class="eyebrow">
+Change the next address
+</p>
+
+<h2>
+A branch replaces the PC value
+</h2>
+
+<p>
+For this separate example, replace the instruction at address 202 with <code>JUMP 200</code>. Fetch advances PC to 203. Execute then loads 200 into PC.
+</p>
+
+<div class="cpu-flow">
+<div class="cpu-token cpu-token--address">
+<span>PC after sequential fetch</span><strong>203</strong>
+</div>
+<div class="cpu-arrow">
+<b aria-hidden="true">→</b><span>Execute JUMP 200</span>
+</div>
+<div class="cpu-token cpu-token--address">
+<span>PC after jump</span><strong>200</strong>
+</div>
+</div>
+
+<p class="cpu-key">
+The PC usually advances to the following instruction. A branch can select a different address.
+</p>
+
+</section>
+
+<template data-teacher-divider>
+<h2>
+Other register uses
+</h2>
+<p>
+Connect working storage to performance.
+</p>
+</template>
+
+<section id="general-purpose" class="lesson-section panel" data-lesson-section>
+
+<p class="eyebrow">
+General purpose registers
+</p>
+
+<h2>
+Keep values for different tasks
+</h2>
+
+<p>
+A general purpose register has no single fixed role such as “next instruction address”. A program can use it for temporary data, operands or addresses.
+</p>
+
+<div class="cpu-three">
+<div class="cpu-token cpu-token--data">
+<span>Example R1</span><strong>5</strong><small>An operand</small>
+</div>
+<div class="cpu-token cpu-token--data">
+<span>Example R2</span><strong>3</strong><small>A loop counter</small>
+</div>
+<div class="cpu-token cpu-token--address">
+<span>Example R3</span><strong>14</strong><small>An address</small>
+</div>
+</div>
+<p class="cpu-key">
+R1, R2 and R3 are example names. Their use depends on the instruction set and program.
+</p>
+
+</section>
+
+<section id="families" class="lesson-section panel" data-lesson-section>
+
+<p class="eyebrow">
+Two types
+</p>
+
+<h2>
+Separate flexible storage from specific jobs
+</h2>
+
+<div class="cpu-two">
+<article class="cpu-card">
+<h3>
+General purpose
+</h3>
+<p>
+Can hold different working values as the program requires.
+</p>
+<p>
+<strong>Example:</strong> R1 holds a number for a calculation.
+</p>
+</article>
+<article class="cpu-card">
+<h3>
+Special purpose
+</h3>
+<p>
+Has a particular role in the CPU.
+</p>
+<p>
+<strong>Examples:</strong> PC, MAR, MDR, IR and accumulator.
+</p>
+</article>
+</div>
+<p class="cpu-key">
+Explain the role. Do not only list the register names.
+</p>
+
+</section>
+
+<section id="performance" class="lesson-section panel" data-lesson-section>
+
+<p class="eyebrow">
+Why speed matters
+</p>
+
+<h2>
+Keep a reused value close to the ALU
+</h2>
+
+<p>
+A loop adds to a running total many times. Keeping that total in a register avoids a load and store for the total on every addition.
+</p>
+
+<div class="cpu-two">
+<article class="cpu-card">
+<h3>
+Keep the total in memory
+</h3>
+<ol>
+<li>
+Read the total.
+</li>
+<li>
+Add the next value.
+</li>
+<li>
+Write the total back.
+</li>
+<li>
+Repeat.
+</li>
+</ol>
+</article>
+<article class="cpu-card">
+<h3>
+Keep the total in a register
+</h3>
+<ol>
+<li>
+Load the total once.
+</li>
+<li>
+Add each value to the register.
+</li>
+<li>
+Store the final total.
+</li>
+</ol>
+</article>
+</div>
+<p class="cpu-key">
+Fewer memory accesses can reduce waiting. Register capacity is limited, so RAM is still needed.
+</p>
+
+<p class="cpu-caption">
+Cache may speed up memory accesses too. A register directly holds a working item; cache holds copies of memory data or instructions.
+</p>
+
+</section>
+
+<section id="register-inspector" class="lesson-section panel" data-lesson-section>
+
+<p class="eyebrow">
+Reference
+</p>
+
+<h2>
+Link each name to its purpose
+</h2>
+
+<div class="cpu-table-wrap" tabindex="0" role="region" aria-label="Register reference">
+<table class="cpu-reference">
+<caption>
+Example snapshot: the ADD operand has just been read
+</caption>
+<thead>
+<tr>
+<th scope="col">
+Register
+</th>
+<th scope="col">
+What it holds
+</th>
+<th scope="col">
+Example
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">
+PC
+</th>
+<td>
+Next instruction address
+</td>
+<td>
+202
+</td>
+</tr>
+<tr>
+<th scope="row">
+MAR
+</th>
+<td>
+Address for a memory read or write
+</td>
+<td>
+13
+</td>
+</tr>
+<tr>
+<th scope="row">
+MDR
+</th>
+<td>
+Data or instruction transferred to or from memory
+</td>
+<td>
+3
+</td>
+</tr>
+<tr>
+<th scope="row">
+IR
+</th>
+<td>
+Current instruction being decoded or executed
+</td>
+<td>
+ADD 13
+</td>
+</tr>
+<tr>
+<th scope="row">
+ACC
+</th>
+<td>
+Working value or intermediate ALU result
+</td>
+<td>
+5
+</td>
+</tr>
+<tr>
+<th scope="row">
+General purpose
+</th>
+<td>
+Temporary data, operands or addresses
+</td>
+<td>
+An operand or loop counter
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="cpu-caption">
+The first five rows show the teaching CPU just before the addition. The general purpose row shows a separate possible use.
+</p>
+
+</section>
+
+<section id="compare" class="lesson-section panel" data-lesson-section>
+
+<p class="eyebrow">
+Use the register names
+</p>
+
+<h2>
+Choose the register and explain why
+</h2>
+
+<p>
+Use the diagram beside each case. Close it when you are ready to answer without help.
+</p>
+
+<div class="cpu-walkthrough" id="register-cases" data-lesson-walkthrough data-no-slide-advance>
+
+<div data-walkthrough-step="Case 1">
+
+<div class="cpu-practice-case">
+<article class="cpu-case" data-paired-scenario="next">
+<h3>
+Which register holds 202 after ADD 13 has been fetched?
+</h3>
+<div class="cpu-two">
+<div>
+<label for="next-register">Register</label><select id="next-register" data-choice="type"><option value="">Choose…</option><option value="pc">PC</option><option value="mar">MAR</option><option value="mdr">MDR</option><option value="ir">IR</option><option value="acc">ACC</option></select>
+</div>
+<div>
+<label for="next-reason">Reason</label><select id="next-reason" data-choice="reason"><option value="">Choose…</option><option value="address">It holds the next instruction address.</option><option value="location">It holds the memory address being accessed.</option><option value="transfer">It holds the value transferred from memory.</option><option value="instruction">It holds the current instruction.</option><option value="result">It holds the working result.</option></select>
+</div>
+</div>
+<div class="cpu-case-actions" hidden>
+<button type="button" class="primary-link" data-check-pair>Check choices</button><button type="button" class="lesson-secondary-action" data-reset-pair>Reset choices</button>
+</div>
+<p data-pair-feedback role="status" aria-live="polite">
+</p>
+<noscript>
+<p>
+PC holds the address of the next instruction, 202.
+</p>
+
+</noscript>
+</article>
+<details class="cpu-practice-reference" open>
+<summary>CPU and memory reference</summary>
+<p class="cpu-reference-stage">After fetching ADD 13</p>
+<div class="cpu-practice-map">
+<div class="cpu-inside">
+<h4>CPU registers</h4>
+<div class="cpu-register-bank">
+<div class="cpu-register"><span>PC</span><strong>202</strong></div>
+<div class="cpu-register"><span>MAR</span><strong>201</strong></div>
+<div class="cpu-register"><span>MDR</span><strong>ADD 13</strong></div>
+<div class="cpu-register"><span>IR</span><strong>ADD 13</strong></div>
+<div class="cpu-register"><span>ACC</span><strong>5</strong></div>
+</div>
+</div>
+<table class="cpu-memory">
+<caption>Relevant memory locations</caption>
+<thead><tr><th scope="col">Address</th><th scope="col">Contents</th></tr></thead>
+<tbody>
+<tr><th scope="row">201</th><td><strong>ADD 13</strong></td></tr>
+<tr><th scope="row">202</th><td><strong>STORE 14</strong></td></tr>
+<tr><th scope="row">13</th><td><strong>3</strong></td></tr>
+</tbody>
+</table>
+</div>
+</details>
+</div>
+</div>
+
+<div data-walkthrough-step="Case 2">
+
+<div class="cpu-practice-case">
+<article class="cpu-case" data-paired-scenario="read">
+<h3>
+Memory address 13 returns the value 3. Which register receives 3?
+</h3>
+<div class="cpu-two">
+<div>
+<label for="read-register">Register</label><select id="read-register" data-choice="type"><option value="">Choose…</option><option value="pc">PC</option><option value="mar">MAR</option><option value="mdr">MDR</option><option value="ir">IR</option><option value="acc">ACC</option></select>
+</div>
+<div>
+<label for="read-reason">Reason</label><select id="read-reason" data-choice="reason"><option value="">Choose…</option><option value="address">It holds the next instruction address.</option><option value="location">It holds the memory address being accessed.</option><option value="transfer">It holds the value transferred from memory.</option><option value="instruction">It holds the current instruction.</option><option value="result">It holds the working result.</option></select>
+</div>
+</div>
+<div class="cpu-case-actions" hidden>
+<button type="button" class="primary-link" data-check-pair>Check choices</button><button type="button" class="lesson-secondary-action" data-reset-pair>Reset choices</button>
+</div>
+<p data-pair-feedback role="status" aria-live="polite">
+</p>
+<noscript>
+<p>
+MDR receives the data read from memory. MAR holds 13.
+</p>
+
+</noscript>
+</article>
+<details class="cpu-practice-reference" open>
+<summary>CPU and memory reference</summary>
+<p class="cpu-reference-stage">After reading the value at address 13</p>
+<div class="cpu-practice-map">
+<div class="cpu-inside">
+<h4>CPU registers</h4>
+<div class="cpu-register-bank">
+<div class="cpu-register"><span>PC</span><strong>202</strong></div>
+<div class="cpu-register"><span>MAR</span><strong>13</strong></div>
+<div class="cpu-register"><span>MDR</span><strong>3</strong></div>
+<div class="cpu-register"><span>IR</span><strong>ADD 13</strong></div>
+<div class="cpu-register"><span>ACC</span><strong>5</strong></div>
+</div>
+</div>
+<table class="cpu-memory">
+<caption>Relevant memory locations</caption>
+<thead><tr><th scope="col">Address</th><th scope="col">Contents</th></tr></thead>
+<tbody>
+<tr><th scope="row">201</th><td><strong>ADD 13</strong></td></tr>
+<tr><th scope="row">202</th><td><strong>STORE 14</strong></td></tr>
+<tr><th scope="row">13</th><td><strong>3</strong></td></tr>
+</tbody>
+</table>
+</div>
+</details>
+</div>
+</div>
+
+<div data-walkthrough-step="Case 3">
+
+<div class="cpu-practice-case">
+<article class="cpu-case" data-paired-scenario="current">
+<h3>
+The MDR now holds 3. Which register still holds ADD 13?
+</h3>
+<div class="cpu-two">
+<div>
+<label for="current-register">Register</label><select id="current-register" data-choice="type"><option value="">Choose…</option><option value="pc">PC</option><option value="mar">MAR</option><option value="mdr">MDR</option><option value="ir">IR</option><option value="acc">ACC</option></select>
+</div>
+<div>
+<label for="current-reason">Reason</label><select id="current-reason" data-choice="reason"><option value="">Choose…</option><option value="address">It holds the next instruction address.</option><option value="location">It holds the memory address being accessed.</option><option value="transfer">It holds the value transferred from memory.</option><option value="instruction">It holds the current instruction.</option><option value="result">It holds the working result.</option></select>
+</div>
+</div>
+<div class="cpu-case-actions" hidden>
+<button type="button" class="primary-link" data-check-pair>Check choices</button><button type="button" class="lesson-secondary-action" data-reset-pair>Reset choices</button>
+</div>
+<p data-pair-feedback role="status" aria-live="polite">
+</p>
+<noscript>
+<p>
+IR keeps the current instruction while MDR is used for the operand.
+</p>
+
+</noscript>
+</article>
+<details class="cpu-practice-reference" open>
+<summary>CPU and memory reference</summary>
+<p class="cpu-reference-stage">After reading the value at address 13</p>
+<div class="cpu-practice-map">
+<div class="cpu-inside">
+<h4>CPU registers</h4>
+<div class="cpu-register-bank">
+<div class="cpu-register"><span>PC</span><strong>202</strong></div>
+<div class="cpu-register"><span>MAR</span><strong>13</strong></div>
+<div class="cpu-register"><span>MDR</span><strong>3</strong></div>
+<div class="cpu-register"><span>IR</span><strong>ADD 13</strong></div>
+<div class="cpu-register"><span>ACC</span><strong>5</strong></div>
+</div>
+</div>
+<table class="cpu-memory">
+<caption>Relevant memory locations</caption>
+<thead><tr><th scope="col">Address</th><th scope="col">Contents</th></tr></thead>
+<tbody>
+<tr><th scope="row">201</th><td><strong>ADD 13</strong></td></tr>
+<tr><th scope="row">202</th><td><strong>STORE 14</strong></td></tr>
+<tr><th scope="row">13</th><td><strong>3</strong></td></tr>
+</tbody>
+</table>
+</div>
+</details>
+</div>
+</div>
+
+<div data-walkthrough-controls hidden>
+<button type="button" class="lesson-secondary-action" data-walkthrough-prev>Previous step</button>
+<button type="button" class="primary-link" data-walkthrough-next>Next step</button>
+<button type="button" class="lesson-secondary-action" data-walkthrough-reset>Restart</button>
+<p data-walkthrough-status role="status" aria-live="polite" aria-atomic="true">
+</p>
+</div>
+</div>
+
+</section>
+
+<section id="mistakes" class="lesson-section panel" data-lesson-section>
+
+<p class="eyebrow">
+Check the meaning
+</p>
+
+<h2>
+An address is not its contents
+</h2>
+
+<div class="cpu-flow">
+<div class="cpu-token cpu-token--address">
+<span>MAR</span><strong>13</strong><small>Where to read</small>
+</div>
+<div class="cpu-arrow">
+<b aria-hidden="true">→</b><span>Read</span>
+</div>
+<div class="cpu-token cpu-token--data">
+<span>MDR</span><strong>3</strong><small>Value returned</small>
+</div>
+</div>
+
+<p class="cpu-key">
+PC = next instruction address. IR = current instruction.
+</p>
+
+<p>
+The accumulator holds the result. The ALU performs the calculation.
+</p>
+
+</section>
+
+<section id="quiz" class="lesson-section panel" data-lesson-section>
+
+<p class="eyebrow">
+Quick quiz
+</p>
+
+<h2>
+Check your understanding
+</h2>
+
+<p class="quiz-intro">
+Answer all 10 questions, then check your score. Your choices save in this browser.
+</p>
+
+<form id="lesson-quiz" class="quiz-form" data-no-slide-advance>
+
+<fieldset class="quiz-question" data-question="q1" data-answer="a" data-success="Correct. Registers provide small, fast working storage inside the CPU." data-feedback="Registers provide small, fast working storage inside the CPU.">
+<legend>
+1. What is a register?
+</legend>
+<ul class="quiz-answer-list">
+<li>
+<label class="quiz-answer"><input type="radio" name="q1" value="a"><span>A small, fast storage location inside the CPU</span></label>
+</li>
+<li>
+<label class="quiz-answer"><input type="radio" name="q1" value="b"><span>A permanent copy of all program files</span></label>
+</li>
+<li>
+<label class="quiz-answer"><input type="radio" name="q1" value="c"><span>The whole of main memory</span></label>
+</li>
+</ul>
+<p class="quiz-feedback-note" data-question-feedback>
+</p>
+</fieldset>
+
+<fieldset class="quiz-question" data-question="q2" data-answer="c" data-success="Correct. The PC holds the address of the next instruction to fetch." data-feedback="The PC holds the address of the next instruction to fetch.">
+<legend>
+2. Which value belongs in the PC?
+</legend>
+<ul class="quiz-answer-list">
+<li>
+<label class="quiz-answer"><input type="radio" name="q2" value="a"><span>The instruction ADD 13</span></label>
+</li>
+<li>
+<label class="quiz-answer"><input type="radio" name="q2" value="b"><span>The result 8</span></label>
+</li>
+<li>
+<label class="quiz-answer"><input type="radio" name="q2" value="c"><span>The next instruction address, 202</span></label>
+</li>
+</ul>
+<p class="quiz-feedback-note" data-question-feedback>
+</p>
+</fieldset>
+
+<fieldset class="quiz-question" data-question="q3" data-answer="b" data-success="Correct. MAR holds the address. MDR holds the contents transferred." data-feedback="MAR holds the address. MDR holds the contents transferred.">
+<legend>
+3. The CPU reads value 3 from address 13. Which pair is correct?
+</legend>
+<ul class="quiz-answer-list">
+<li>
+<label class="quiz-answer"><input type="radio" name="q3" value="a"><span>MAR = 3, MDR = 13</span></label>
+</li>
+<li>
+<label class="quiz-answer"><input type="radio" name="q3" value="b"><span>MAR = 13, MDR = 3</span></label>
+</li>
+<li>
+<label class="quiz-answer"><input type="radio" name="q3" value="c"><span>MAR = ADD 13, MDR = 202</span></label>
+</li>
+</ul>
+<p class="quiz-feedback-note" data-question-feedback>
+</p>
+</fieldset>
+
+<fieldset class="quiz-question" data-question="q4" data-answer="c" data-success="Correct. IR holds the current instruction during decode and execute." data-feedback="IR holds the current instruction during decode and execute.">
+<legend>
+4. Which register keeps ADD 13 while the MDR receives the value 3?
+</legend>
+<ul class="quiz-answer-list">
+<li>
+<label class="quiz-answer"><input type="radio" name="q4" value="a"><span>PC</span></label>
+</li>
+<li>
+<label class="quiz-answer"><input type="radio" name="q4" value="b"><span>ACC</span></label>
+</li>
+<li>
+<label class="quiz-answer"><input type="radio" name="q4" value="c"><span>IR</span></label>
+</li>
+</ul>
+<p class="quiz-feedback-note" data-question-feedback>
+</p>
+</fieldset>
+
+<fieldset class="quiz-question" data-question="q5" data-answer="a" data-success="Correct. The accumulator holds the working result from the ALU." data-feedback="The accumulator holds the working result from the ALU.">
+<legend>
+5. The ALU adds 5 and 3 in the teaching model. Where is 8 kept?
+</legend>
+<ul class="quiz-answer-list">
+<li>
+<label class="quiz-answer"><input type="radio" name="q5" value="a"><span>ACC</span></label>
+</li>
+<li>
+<label class="quiz-answer"><input type="radio" name="q5" value="b"><span>PC</span></label>
+</li>
+<li>
+<label class="quiz-answer"><input type="radio" name="q5" value="c"><span>MAR</span></label>
+</li>
+</ul>
+<p class="quiz-feedback-note" data-question-feedback>
+</p>
+</fieldset>
+
+<fieldset class="quiz-question" data-question="q6" data-answer="b" data-success="Correct. A general purpose register provides flexible working storage." data-feedback="A general purpose register provides flexible working storage.">
+<legend>
+6. Which statement describes a general purpose register?
+</legend>
+<ul class="quiz-answer-list">
+<li>
+<label class="quiz-answer"><input type="radio" name="q6" value="a"><span>It always holds the next instruction address</span></label>
+</li>
+<li>
+<label class="quiz-answer"><input type="radio" name="q6" value="b"><span>It can hold temporary data, operands or addresses</span></label>
+</li>
+<li>
+<label class="quiz-answer"><input type="radio" name="q6" value="c"><span>It can only hold the current instruction</span></label>
+</li>
+</ul>
+<p class="quiz-feedback-note" data-question-feedback>
+</p>
+</fieldset>
+
+<fieldset class="quiz-question" data-question="q7" data-answer="c" data-success="Correct. Keeping a value in a register can reduce slower memory accesses. RAM is still needed." data-feedback="Keeping a value in a register can reduce slower memory accesses. RAM is still needed.">
+<legend>
+7. Why can keeping a running total in a register improve speed?
+</legend>
+<ul class="quiz-answer-list">
+<li>
+<label class="quiz-answer"><input type="radio" name="q7" value="a"><span>It removes every memory access</span></label>
+</li>
+<li>
+<label class="quiz-answer"><input type="radio" name="q7" value="b"><span>It makes the clock rate unlimited</span></label>
+</li>
+<li>
+<label class="quiz-answer"><input type="radio" name="q7" value="c"><span>It avoids repeated reads and writes of that total in memory</span></label>
+</li>
+</ul>
+<p class="quiz-feedback-note" data-question-feedback>
+</p>
+</fieldset>
+
+<fieldset class="quiz-question" data-question="q8" data-answer="a" data-success="Correct. The branch target replaces the next instruction address in the PC." data-feedback="The branch target replaces the next instruction address in the PC.">
+<legend>
+8. What happens to the PC when JUMP 200 executes?
+</legend>
+<ul class="quiz-answer-list">
+<li>
+<label class="quiz-answer"><input type="radio" name="q8" value="a"><span>It is loaded with 200</span></label>
+</li>
+<li>
+<label class="quiz-answer"><input type="radio" name="q8" value="b"><span>It stores the text JUMP 200</span></label>
+</li>
+<li>
+<label class="quiz-answer"><input type="radio" name="q8" value="c"><span>It must increase by exactly one</span></label>
+</li>
+</ul>
+<p class="quiz-feedback-note" data-question-feedback>
+</p>
+</fieldset>
+
+<fieldset class="quiz-question" data-question="q9" data-answer="b" data-success="Correct. MAR identifies the write location and MDR holds the value sent to it." data-feedback="MAR identifies the write location and MDR holds the value sent to it.">
+<legend>
+9. Which transfer prepares a result of 8 for a store to address 14?
+</legend>
+<ul class="quiz-answer-list">
+<li>
+<label class="quiz-answer"><input type="radio" name="q9" value="a"><span>MAR = 8, MDR = 14</span></label>
+</li>
+<li>
+<label class="quiz-answer"><input type="radio" name="q9" value="b"><span>MAR = 14, MDR = 8</span></label>
+</li>
+<li>
+<label class="quiz-answer"><input type="radio" name="q9" value="c"><span>IR = 14, PC = 8</span></label>
+</li>
+</ul>
+<p class="quiz-feedback-note" data-question-feedback>
+</p>
+</fieldset>
+
+<fieldset class="quiz-question" data-question="q10" data-answer="c" data-success="Correct. The control unit needs the current instruction while memory transfers use MAR and MDR." data-feedback="The control unit needs the current instruction while memory transfers use MAR and MDR.">
+<legend>
+10. Why is the IR still needed after fetching?
+</legend>
+<ul class="quiz-answer-list">
+<li>
+<label class="quiz-answer"><input type="radio" name="q10" value="a"><span>It permanently saves the whole program</span></label>
+</li>
+<li>
+<label class="quiz-answer"><input type="radio" name="q10" value="b"><span>It chooses the clock speed</span></label>
+</li>
+<li>
+<label class="quiz-answer"><input type="radio" name="q10" value="c"><span>It keeps the current instruction while other registers handle data</span></label>
+</li>
+</ul>
+<p class="quiz-feedback-note" data-question-feedback>
+</p>
+</fieldset>
+
+<div class="quiz-actions">
+<button class="primary-link" type="submit">Check score</button><button class="lesson-secondary-action" type="button" data-action="reset-quiz">Reset quiz</button>
+</div>
+
+<p class="quiz-result" data-role="quiz-result" aria-live="polite">
+Your answers save automatically on this device.
+</p>
+</form>
+</section>
+
+<section id="exam-practice" class="lesson-section panel" data-lesson-section>
+
+<p class="eyebrow">
+Written practice
+</p>
+
+<h2>
+Explain the process
+</h2>
+
+<p class="exam-response-note">
+These are practice questions with answer guides. Draft answers save in this browser.
+</p>
+
+<article class="exam-card">
+<div class="exam-meta">
+<span class="exam-pill">4 marks</span><span class="exam-pill">Explain</span>
+</div>
+
+<h3>
+Question 1
+</h3>
+<p>
+Explain the different roles of the MAR and MDR when the CPU fetches data from main memory.
+</p>
+
+<div class="exam-response-wrap">
+<label class="exam-response-label" for="exam-response-1">Your answer</label>
+<textarea class="exam-response" id="exam-response-1" data-exam-response="question-1" placeholder="Explain what happens and why it matters.">
+</textarea>
+</div>
+
+<details class="exam-guidance">
+<summary>
+Show answer guide
+</summary>
+<div class="exam-guidance-body">
+<ul class="exam-points">
+<li>
+MAR holds the memory address the CPU must access.
+</li>
+<li>
+Memory is read at that address.
+</li>
+<li>
+MDR holds the data returned from memory.
+</li>
+<li>
+For example, MAR = 13 selects the location and MDR = 3 holds its contents.
+</li>
+</ul>
+</div>
+</details>
+</article>
+
+<div data-slide-break>
+</div>
+
+<article class="exam-card">
+<div class="exam-meta">
+<span class="exam-pill">5 marks</span><span class="exam-pill">Explain</span>
+</div>
+
+<h3>
+Question 2
+</h3>
+<p>
+Explain why registers are important for CPU performance, using at least one general purpose register and one special purpose register in your answer.
+</p>
+
+<div class="exam-response-wrap">
+<label class="exam-response-label" for="exam-response-2">Your answer</label>
+<textarea class="exam-response" id="exam-response-2" data-exam-response="question-2" placeholder="Explain what happens and why it matters.">
+</textarea>
+</div>
+
+<details class="exam-guidance">
+<summary>
+Show answer guide
+</summary>
+<div class="exam-guidance-body">
+<ul class="exam-points">
+<li>
+Registers give the CPU very fast access to a small amount of active information.
+</li>
+<li>
+A general purpose register can keep a reused operand ready for the ALU.
+</li>
+<li>
+The accumulator can keep a running result between calculations.
+</li>
+<li>
+Keeping these values in registers avoids repeated loads and stores of the same values.
+</li>
+<li>
+This can reduce memory waiting time. Capacity is limited, so registers do not replace RAM.
+</li>
+</ul>
+</div>
+</details>
+</article>
+
+<div data-slide-break>
+</div>
+
+<article class="exam-card">
+<div class="exam-meta">
+<span class="exam-pill">4 marks</span><span class="exam-pill">Explain</span>
+</div>
+
+<h3>
+Question 3
+</h3>
+<p>
+PC holds 200. Memory address 200 contains LOAD 12. Explain how the CPU fetches this instruction and prepares to fetch the instruction at address 201.
+</p>
+
+<div class="exam-response-wrap">
+<label class="exam-response-label" for="answer-registers-v2-fetch">Your answer</label>
+<textarea class="exam-response" id="answer-registers-v2-fetch" data-exam-response="registers-v2-fetch" placeholder="Explain what happens and why it matters.">
+</textarea>
+</div>
+
+<details class="exam-guidance">
+<summary>
+Show answer guide
+</summary>
+<div class="exam-guidance-body">
+<ul class="exam-points">
+<li>
+The address 200 is copied from PC to MAR.
+</li>
+<li>
+Memory is read at address 200; MDR receives LOAD 12.
+</li>
+<li>
+The instruction is copied from MDR to IR, ready for decoding.
+</li>
+<li>
+PC advances to 201. It holds the next instruction address while IR holds the current instruction.
+</li>
+</ul>
+</div>
+</details>
+</article>
+
+<div data-slide-break>
+</div>
+
+<article class="exam-card">
+<div class="exam-meta">
+<span class="exam-pill">4 marks</span><span class="exam-pill">Explain</span>
+</div>
+
+<h3>
+Question 4
+</h3>
+<p>
+ACC holds 8 and IR holds STORE 14. Explain how the CPU stores the result in memory.
+</p>
+
+<div class="exam-response-wrap">
+<label class="exam-response-label" for="answer-registers-v2-store">Your answer</label>
+<textarea class="exam-response" id="answer-registers-v2-store" data-exam-response="registers-v2-store" placeholder="Explain what happens and why it matters.">
+</textarea>
+</div>
+
+<details class="exam-guidance">
+<summary>
+Show answer guide
+</summary>
+<div class="exam-guidance-body">
+<ul class="exam-points">
+<li>
+The control unit decodes STORE 14.
+</li>
+<li>
+The destination address 14 is placed in MAR.
+</li>
+<li>
+The value 8 is copied from ACC to MDR.
+</li>
+<li>
+A memory write copies the MDR contents to the address held in MAR, so memory address 14 now contains 8.
+</li>
+</ul>
+</div>
+</details>
+</article>
+
+</section>
+</main>
         <aside class="lesson-rail">
-          <section class="lesson-rail-card panel glossary-card">
-            <p class="eyebrow">Glossary</p>
-            <h2>Quick glossary</h2>
-            <dl class="glossary-list">
-              <div class="glossary-item">
-                <dt>Register</dt>
-                <dd>A small, fast storage location inside the CPU.</dd>
-              </div>
-              <div class="glossary-item">
-                <dt>Accumulator</dt>
-                <dd>
-                  A register commonly used to hold intermediate arithmetic or
-                  logic results.
-                </dd>
-              </div>
-              <div class="glossary-item">
-                <dt>Instruction register</dt>
-                <dd>
-                  A register that holds the current instruction while it is
-                  being decoded or executed.
-                </dd>
-              </div>
-              <div class="glossary-item">
-                <dt>MAR</dt>
-                <dd>
-                  The memory address register holds the address being accessed.
-                </dd>
-              </div>
-              <div class="glossary-item">
-                <dt>MDR</dt>
-                <dd>
-                  The memory data register holds the data moving to or from
-                  memory.
-                </dd>
-              </div>
-              <div class="glossary-item">
-                <dt>Program counter</dt>
-                <dd>
-                  The register that stores the address of the next instruction.
-                </dd>
-              </div>
-            </dl>
-          </section>
+<section class="lesson-rail-card panel glossary-card">
+<p class="eyebrow">
+Glossary
+</p>
+<h2>
+Key terms
+</h2>
+<dl class="glossary-list">
+<div class="glossary-item">
+<dt>Register</dt><dd>A small, fast storage location inside the CPU.</dd>
+</div>
+<div class="glossary-item">
+<dt>PC</dt><dd>Program counter: next instruction address.</dd>
+</div>
+<div class="glossary-item">
+<dt>MAR</dt><dd>Memory address register: address for a memory access.</dd>
+</div>
+<div class="glossary-item">
+<dt>MDR</dt><dd>Memory data register: contents transferred to or from memory.</dd>
+</div>
+<div class="glossary-item">
+<dt>IR</dt><dd>Instruction register: current instruction.</dd>
+</div>
+<div class="glossary-item">
+<dt>ACC</dt><dd>Accumulator: working value or intermediate result.</dd>
+</div>
+<div class="glossary-item">
+<dt>General purpose</dt><dd>A register that can have different uses in a program.</dd>
+</div>
+</dl>
+</section>
+<section class="lesson-rail-card panel revision-card">
+<p class="eyebrow">
+Remember
+</p>
+<h2>
+Keep the meaning clear
+</h2>
+<p>
+MAR holds the address. MDR holds the contents. The ALU calculates; a register holds the result.
+</p>
 
-          <section class="lesson-rail-card panel revision-card">
-            <p class="eyebrow">Remember</p>
-            <h2>Name what the register holds</h2>
-            <ul class="memory-list">
-              <li>PC means next instruction address.</li>
-              <li>MAR means address now being accessed.</li>
-              <li>MDR means data now being transferred.</li>
-            </ul>
-          </section>
+</section>
+</aside>
+</div>
 
-          <!-- <section class="lesson-rail-card panel">
-            <p class="eyebrow">Sponsored Space</p>
-            <h2>Sidebar ad slot</h2>
-            <p>
-              This rail still leaves room for a future advert or promoted
-              resource without cutting into the lesson flow.
-            </p>
-            <div
-              class="ad-placeholder ad-placeholder-vertical"
-              aria-label="Future vertical advertisement space"
-            >
-              <strong>Sidebar ad slot</strong>
-              <span>Reserved for a future desktop placement.</span>
-            </div>
-          </section> -->
-        </aside>
-      </div>
-
-      <section
+<section
         class="lesson-sequence panel"
         aria-labelledby="lesson-sequence-heading"
       >
-        <p class="eyebrow">Keep Going</p>
-        <h2 id="lesson-sequence-heading">Previous and next lesson</h2>
-        <div class="sequence-grid" data-role="lesson-sequence"></div>
-      </section>
-    </div>
 
-    <div
+<p class="eyebrow">
+Keep Going
+</p>
+
+<h2 id="lesson-sequence-heading">
+Previous and next lesson
+</h2>
+
+<div class="sequence-grid" data-role="lesson-sequence">
+</div>
+
+</section>
+
+</div>
+
+<div
       class="teacher-controls panel"
       data-role="teacher-controls"
       data-no-slide-advance
@@ -1134,7 +2771,9 @@
       <button type="button" class="slide-button" data-action="prev-slide">
         Previous
       </button>
-      <p class="slide-status" data-role="slide-status">Slide 1 of 8</p>
+<p class="slide-status" data-role="slide-status">
+Slide 1
+</p>
       <button type="button" class="slide-button" data-action="next-slide">
         Next
       </button>
@@ -1145,6 +2784,6 @@
       >
         Exit slides
       </button>
-    </div>
+</div>
   </body>
 </html>
