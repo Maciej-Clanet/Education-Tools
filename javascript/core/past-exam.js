@@ -817,24 +817,40 @@ function renderFeedback(feedback) {
     : `${feedback.label} feedback: awaiting teacher marking`
   wrapper.append(heading)
 
-  if (feedback.comment) {
+  const hasSeparateReason = /^Reason for marks missed:/i.test(feedback.comment ?? "")
+  const formatPoints = (points) => {
+    const text = points
+      .map((point) => String(point).trim().replace(/[.;]+$/, ""))
+      .filter(Boolean)
+      .join("; ")
+    return text && !/[.!?…]$/.test(text) ? `${text}.` : text
+  }
+
+  const appendComment = () => {
+    if (!feedback.comment) return
     const comment = document.createElement("p")
     comment.className = "exam-feedback__comment"
     comment.textContent = feedback.comment
     wrapper.append(comment)
   }
 
+  // Existing imports retain their general comment; revised feedback separates
+  // credited evidence, the reason for lost marks, and next-time advice.
+  if (!hasSeparateReason) appendComment()
+
   if (feedback.matched.length > 0) {
     const matched = document.createElement("p")
     matched.className = "exam-feedback__matched"
-    matched.textContent = `Credit spotted: ${feedback.matched.join("; ")}.`
+    matched.textContent = `Credit spotted: ${formatPoints(feedback.matched)}`
     wrapper.append(matched)
   }
+
+  if (hasSeparateReason) appendComment()
 
   if (feedback.missed.length > 0) {
     const missed = document.createElement("p")
     missed.className = "exam-feedback__missed"
-    missed.textContent = `To improve: ${feedback.missed.join("; ")}.`
+    missed.textContent = `To improve: ${formatPoints(feedback.missed)}`
     wrapper.append(missed)
   }
 
